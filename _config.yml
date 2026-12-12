@@ -18,6 +18,15 @@ header_pages:
   - privacy.md
 product_name: "ひとり社長の仕事が速くなるプロンプト50"
 product_url: ""
+# 特定商取引法に基づく表記（tokushoho.md）。けいさんの確認後に埋め、ops/launch.md の手順で公開する
+tokushoho_ready: false
+seller:
+  name: "【確認待ち】販売者名"
+  manager: "【確認待ち】運営統括責任者"
+  address: "【確認待ち】所在地（または「請求があれば遅滞なく開示します」）"
+  phone: "【確認待ち】電話番号（または「請求があれば遅滞なく開示します」）"
+  email: "【確認待ち】問い合わせ用メールアドレス"
+  disclose_on_request: false
 exclude:
   - docs/
   - README.md

@@ -62,8 +62,8 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 - 価格: **980円（税込）**
 - 対応AI: ChatGPT / Claude / Gemini（無料版でも使えるものを中心に収録）
 
-{% if site.product_url and site.product_url != "" %}
-<p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード</span></p>
+{% if site.product_url and site.product_url != "" and site.tokushoho_ready %}
+<p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード（<a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>）</span></p>
 {% else %}
 <p class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span>販売開始まで少しお待ちください</span></p>
 {% endif %}

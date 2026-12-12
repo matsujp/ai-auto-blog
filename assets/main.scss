@@ -197,3 +197,6 @@ h1, h2, h3, .post-title, .post-card-title { word-break: auto-phrase; }
 /* minima の .highlighter-rouge .highlight { background:#eef } が濃い背景を上書きし、文字が読めなくなるのを防ぐ */
 .post-content .highlighter-rouge .highlight, .post-content pre.highlight { background: #0b1f1d; color: #e2f5ef; border-radius: 14px; }
 .post-content .highlight .err { color: inherit; background: none; }
+
+/* 特商法表記など、項目名＋内容の表 */
+.post-content .spec-table td:first-child { min-width: 6.5em; font-weight: 700; color: $teal-dark; word-break: auto-phrase; }
