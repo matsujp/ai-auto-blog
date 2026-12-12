@@ -143,7 +143,7 @@ No.20 よくある質問（FAQ）を作る
 - タイトル：ひとり事業の事務台帳｜請求・入金・経費・月次集計を1つのExcelで（Googleスプレッドシート対応）
 - 価格：1,480円　見出し画像：img/article-daicho.png
 - ハッシュタグ：#個人事業主 #フリーランス #請求書 #Excel #経費管理
-- 本文中の画像：img/body-daicho-invoice.png・body-daicho-monthly.png・body-daicho-chart.png（事務の道具箱の画面画像をPNGにしたもの）
+- 本文中の画像：img/note-body-daicho-invoice.png・note-body-daicho-monthly.png・note-body-daicho-chart.png（番号つきの説明入り。元の画面は body-daicho-*.png、作り直しは node ops/note/make-body-images.js）
 - 添付（有料ラインの下）：jimu-daicho.zip（完全版 v1.1 の xlsx）
 
 ### 無料部分
@@ -158,7 +158,7 @@ No.20 よくある質問（FAQ）を作る
 ・取引先別：請求件数・売上・未入金
 ・勘定科目の目安：迷いやすい支出の例
 
-（画像：請求台帳／月次集計／グラフ）※表示の金額はサンプルです
+（画像：note-body-daicho-invoice.png／note-body-daicho-monthly.png／note-body-daicho-chart.png の順に「■ できること」の下へ）※表示の金額はサンプルです
 
 ■ 計算の例
 ・96,000円（税抜）の報酬で源泉徴収「あり」→ 源泉徴収税 9,801円
