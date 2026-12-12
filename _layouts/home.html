@@ -41,7 +41,7 @@ layout: default
     <a class="post-card" href="{{ post.url | relative_url }}">
       <span class="post-card-meta">{{ post.date | date: site.minima.date_format }}{% if post.tags.first %}<span class="chip">{{ post.tags.first }}</span>{% endif %}</span>
       <span class="post-card-title">{{ post.title | escape }}</span>
-      <span class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 90 }}</span>
+      <span class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 160 }}</span>
       <span class="post-card-more">読む →</span>
     </a>
     {%- endfor -%}

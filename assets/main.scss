@@ -96,8 +96,9 @@ br.pc { display: inline; }
 .post-card-meta { font-size: .78em; color: $grey-color; display: flex; align-items: center; gap: 8px; }
 .post-card-meta .chip { margin: 0; }
 .post-card-title { font-weight: 700; font-size: 1.08em; line-height: 1.55; }
-.post-card-desc { font-size: .86em; color: #4b5563; line-height: 1.7; flex: 1; }
-.post-card-more { font-size: .85em; font-weight: 700; color: $teal; }
+/* 説明文は文字数で切らず、4行で「…」にする（単語の途中で切れないように） */
+.post-card-desc { font-size: .86em; color: #4b5563; line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.post-card-more { font-size: .85em; font-weight: 700; color: $teal; margin-top: auto; padding-top: 4px; }
 
 /* post */
 .post { max-width: 760px; margin: 0 auto; }
