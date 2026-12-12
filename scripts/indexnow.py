@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://matsujp.github.io/jitan-lab/"
 HOST = "matsujp.github.io"
 PAGES = {"index.md": "", "products.md": "products/", "about.md": "about/", "privacy.md": "privacy/"}
+# 記事の公開に合わせて中身が変わるページ（毎晩の再ビルドでも通知する）
+AUTO_PAGES = ["prompts/"]
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -30,6 +32,12 @@ def post_url(path):
         return f"{SITE}{y}/{mo}/{d}/{slug}/"
     if path in PAGES:
         return SITE + PAGES[path]
+    # 直下のほかの .md ページは front matter の permalink から（未公開・非公開はサイトマップで除外される）
+    if "/" not in path and path.endswith(".md") and os.path.exists(os.path.join(ROOT, path)):
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            m = re.search(r"^permalink:\s*/?(\S*)", f.read(3000), re.M)
+        if m:
+            return SITE + m.group(1).strip("\"'")
     return None
 
 
@@ -53,7 +61,7 @@ def main():
         out = subprocess.run(["git", "diff", "--name-only", a[1], a[2]], cwd=ROOT, capture_output=True, text=True).stdout
         urls = {u for u in (post_url(p) for p in out.split()) if u}
     elif a and a[0] == "schedule":
-        urls = {SITE} | {u for u in (post_url(os.path.relpath(p, ROOT)) for p in glob.glob(os.path.join(ROOT, "_posts", "*.md"))) if u and today in u}
+        urls = {SITE} | {SITE + x for x in AUTO_PAGES} | {u for u in (post_url(os.path.relpath(p, ROOT)) for p in glob.glob(os.path.join(ROOT, "_posts", "*.md"))) if u and today in u}
     live = sitemap_urls()
     urls = sorted(u for u in urls if u in live)  # 公開済み（サイトマップにある）ものだけ
     print("urls:", urls)
