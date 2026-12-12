@@ -191,7 +191,7 @@ br.pc { display: inline; }
 .footer-name { font-weight: 900; color: #fff; margin: 0; font-size: 1.1em; }
 .footer-desc { margin: 0; font-size: .85em; color: #94a3b8; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .88em; }
-.footer-links a { color: #e2e8f0; }
+.footer-links a { color: #e2e8f0; word-break: auto-phrase; }
 .copyright { font-size: .78em; color: #64748b; margin: 0; }
 .site-nav { margin-left: auto; }
 .site-nav .trigger { display: flex; align-items: center; }
@@ -270,3 +270,8 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 }
 /* PCで商品名が「プロンプト／50」と1語だけ次の行に落ちないよう、行の長さをそろえる */
 .product-title, .product-cta-title { text-wrap: balance; }
+
+/* 商品ページ：販売開始前のヒーローの補足（無料サンプルボタンの下） */
+.hero-note { margin: 12px 0 0; font-size: .86em; color: #4b5563; }
+.hero-note a { font-weight: 700; }
+@media screen and (max-width: 720px) { .hero-note a { display: inline-flex; align-items: center; min-height: 44px; } }

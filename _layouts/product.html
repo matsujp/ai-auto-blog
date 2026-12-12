@@ -22,7 +22,9 @@ layout: default
     {%- elsif site.note_product_url and site.note_product_url != "" %}
     <a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a>
     {%- else %}
-    <span class="btn btn-disabled btn-lg">準備中（近日公開）</span>
+    {%- comment -%}販売開始前：行き止まりの「準備中」ボタンではなく、無料サンプルへ案内して中身を知ってもらう{%- endcomment %}
+    <a class="btn btn-primary btn-lg" href="#free-samples">無料サンプル3本を読む</a>
+    <p class="hero-note">販売開始は近日です。{% if site.bluesky_url %}<a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでお知らせします</a>{% endif %}</p>
     {%- endif %}
   </div>
 </section>
