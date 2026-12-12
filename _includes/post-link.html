@@ -1,0 +1,7 @@
+{%- comment -%}
+公開済みの記事だけにリンクする。未来日付（まだ公開されていない）の記事なら何も出さない。
+  {% include post-link.html slug="claude-shigoto-tsukaikata" before="前の文" text="リンク文字" after="後の文" %}
+  li=true を付けると <li> で囲む（HTMLのリスト用）。text を省略すると記事タイトル。
+{%- endcomment -%}
+{%- assign _pl = site.posts | where: "slug", include.slug | first -%}
+{%- if _pl -%}{%- if include.li -%}<li>{%- endif -%}{{ include.before }}<a href="{{ _pl.url | relative_url }}">{{ include.text | default: _pl.title }}</a>{{ include.after }}{%- if include.li -%}</li>{%- endif -%}{%- endif -%}
