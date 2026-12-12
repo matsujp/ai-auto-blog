@@ -255,3 +255,12 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .copy-next-label { display: inline-block; margin-right: 8px; padding: 0 10px; border-radius: 999px; background: $amber; color: #1f1300; font-size: .8em; font-weight: 700; }
 .copy-next a { display: inline-block; font-weight: 700; word-break: auto-phrase; }
 @keyframes copy-next-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* 商品ページ：スマホで「50本・PDF＋テキスト・980円」を1行3列にそろえる */
+@media screen and (max-width: 520px) {
+  .product-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .product-facts li { min-width: 0; padding: 10px 6px; text-align: center; align-items: center; }
+  .product-facts strong { font-size: .95em; line-height: 1.4; word-break: auto-phrase; }
+}
+/* PCで商品名が「プロンプト／50」と1語だけ次の行に落ちないよう、行の長さをそろえる */
+.product-title, .product-cta-title { text-wrap: balance; }
