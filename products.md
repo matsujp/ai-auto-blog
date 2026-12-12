@@ -1,10 +1,10 @@
 ---
-layout: page
+layout: product
 title: 商品
 permalink: /products/
 description: "ひとり社長・個人事業主向けの業務プロンプト集（PDF）。ChatGPT・Claude・Gemini対応。"
 ---
-## {{ site.product_name }}（ChatGPT・Claude・Gemini対応）
+## どんなプロンプト集？
 
 ひとりで事業を回している方が、毎日の「書く・まとめる・考える」仕事をAIに任せるためのプロンプト集です。コピーして、[ ]の部分を書き換えて貼り付けるだけで使えます。
 
@@ -63,9 +63,9 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 - 対応AI: ChatGPT / Claude / Gemini（無料版でも使えるものを中心に収録）
 
 {% if site.product_url and site.product_url != "" %}
-<p><a href="{{ site.product_url }}" style="display:inline-block;padding:12px 24px;background:#2a7ae2;color:#fff;border-radius:6px;text-decoration:none">980円で購入する</a></p>
+<p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード</span></p>
 {% else %}
-<p><span style="display:inline-block;padding:12px 24px;background:#999;color:#fff;border-radius:6px">準備中（近日公開）</span></p>
+<p class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span>販売開始まで少しお待ちください</span></p>
 {% endif %}
 
 ### よくある質問

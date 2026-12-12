@@ -1,8 +1,8 @@
 {%- comment -%} 同じタグが多い記事を最大3件表示。足りなければ新しい記事で補う。 {%- endcomment -%}
 {%- assign shown = 0 -%}
 {%- assign picked = "" -%}
-<aside class="related-posts" style="border-top:1px solid #e8e8e8;margin-top:32px;padding-top:16px">
-  <h2 style="font-size:1.2em">あわせて読みたい</h2>
+<aside class="related-posts">
+  <h2>あわせて読みたい</h2>
   <ul>
   {%- for min_score in (1..3) reversed -%}
     {%- for post in site.posts -%}
@@ -29,5 +29,5 @@
     {%- assign picked = picked | append: key -%}
   {%- endfor -%}
   </ul>
-  <p style="margin:8px 0 0"><a href="{{ '/products/' | relative_url }}">業務プロンプト集「{{ site.product_name }}」を見る</a></p>
+  <p class="related-more"><a href="{{ '/products/' | relative_url }}">業務プロンプト集「{{ site.product_name }}」を見る</a></p>
 </aside>

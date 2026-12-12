@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="product-hero">
+  <div class="product-cover" aria-hidden="true">
+    <span class="cover-brand">時短ラボ</span>
+    <span class="cover-num">50</span>
+    <span class="cover-label">PROMPTS</span>
+    <span class="cover-sub">ひとり社長の仕事が<br>速くなるプロンプト</span>
+  </div>
+  <div class="product-hero-body">
+    <p class="hero-eyebrow">ChatGPT・Claude・Gemini対応</p>
+    <h1 class="product-title">{{ site.product_name }}</h1>
+    <p class="hero-lead">メール・見積・議事録・SNS・顧客対応まで。毎日の「書く・まとめる・考える」仕事を、コピペ1回で始められる50本の型にしました。</p>
+    <ul class="product-facts">
+      <li><strong>50本</strong><span>7分野</span></li>
+      <li><strong>PDF＋テキスト</strong><span>すぐ使える</span></li>
+      <li><strong>980円</strong><span>税込</span></li>
+    </ul>
+    {%- if site.product_url and site.product_url != "" %}
+    <a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a>
+    {%- else %}
+    <span class="btn btn-disabled btn-lg">準備中（近日公開）</span>
+    {%- endif %}
+  </div>
+</section>
+<article class="post product-body">
+  <div class="post-content">
+    {{ content }}
+  </div>
+</article>
