@@ -13,5 +13,11 @@ plugins:
 minima:
   date_format: "%Y年%m月%d日"
 header_pages:
+  - products.md
   - about.md
   - privacy.md
+product_name: "ひとり社長のためのAI業務プロンプト50"
+product_url: ""
+exclude:
+  - docs/
+  - README.md
