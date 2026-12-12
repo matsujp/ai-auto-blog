@@ -33,6 +33,11 @@ exclude:
   - ops/
   - scripts/
 logo: /assets/img/apple-touch-icon.png
+# 記事の構造化データ（BlogPosting）の author / publisher 名。サイト（組織）として出す。架空の人物名は使わない
+author:
+  name: 時短ラボ
+  type: Organization
+  url: https://matsujp.github.io/jitan-lab/about/
 bluesky_url: "https://bsky.app/profile/jitan-lab.bsky.social"
 defaults:
   - scope:
