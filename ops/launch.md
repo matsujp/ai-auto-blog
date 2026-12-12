@@ -11,6 +11,7 @@
 | 特商法ページ | tokushoho.md（/tokushoho/） | `published: false`。サイトには出ていない |
 | 購入完了後の案内ページ | thanks.md（/thanks/）：受け取り方・再送の連絡先・使い始め方。noindex・サイトマップなし | `published: false`。サイトには出ていない |
 | 商品PDF 第2版 | Drive ID 1YUTujQ00DkyOa526TVKyYF_QCEfLSB-t（A4・23ページ。全50本に使う場面とコツ） | 非公開（共有なし） |
+| テキスト版 第2版 | Drive ID 1R9ie3OSDf5WzwO9uAOCv0KfN8czFX2FV（PDFと同じ使う場面・コツ、コピー範囲の目印、目次・付録つき。BOM付きUTF-8） | 非公開（共有なし） |
 | Bluesky 告知文 | ops/sns/candidates.md の「D. 販売開始の告知」D1〜D3 | 販売開始待ち |
 | サイトの購入ボタン | `_config.yml` の product_url と tokushoho_ready が両方そろったときだけ表示 | 非表示 |
 
@@ -22,7 +23,7 @@
 ## 情報が届いたらやること
 1. `_config.yml` の `seller:` を埋める。所在地・電話を開示請求方式にする場合は該当欄を「請求があれば遅滞なく開示します」にして `disclose_on_request: true`。
 2. 購入者への受け渡しを用意する：
-   - 商品PDFとコピペ用テキスト（Drive／プロジェクトの product/prompts50.pdf・prompts50_copy.txt）を Drive の非公開フォルダに置き、「リンクを知っている全員が閲覧可」の共有リンクを作る。**リンクはリポジトリ（公開）に書かない。** Stripe 側だけに置く。
+   - 商品PDFとテキスト版（上の表の Drive ID の2ファイル。作り直すときはプロジェクトの product/src/build.py と build_txt.py。prompts50_copy.txt は原稿なので購入者には渡さない）を Drive の非公開フォルダに置き、「リンクを知っている全員が閲覧可」の共有リンクを作る。**リンクはリポジトリ（公開）に書かない。** Stripe 側だけに置く。
    - 決済リンクの完了メッセージを更新する：
      ```
      curl -u "$STRIPE_API_KEY:" https://api.stripe.com/v1/payment_links/plink_1UlqN80vijlSSNLbGKX90IPh \
