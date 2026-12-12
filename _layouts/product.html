@@ -19,6 +19,8 @@ layout: default
     </ul>
     {%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}
     <a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a>
+    {%- elsif site.note_product_url and site.note_product_url != "" %}
+    <a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a>
     {%- else %}
     <span class="btn btn-disabled btn-lg">準備中（近日公開）</span>
     {%- endif %}
@@ -30,8 +32,9 @@ layout: default
   </div>
 </article>
 {%- comment -%}
-商品の構造化データ（検索結果に価格を出すため）。販売開始（product_url と tokushoho_ready がそろう）まで出さない。
+商品の構造化データ（検索結果に価格を出すため）。販売開始（product_url と tokushoho_ready がそろう、または note_product_url が入る）まで出さない。
 {%- endcomment -%}
-{%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}
+{%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}{% assign on_sale = true %}{% elsif site.note_product_url and site.note_product_url != "" %}{% assign on_sale = true %}{% else %}{% assign on_sale = false %}{% endif %}
+{%- if on_sale %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ site.product_name | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"image":[{{ '/assets/img/product-cover.jpg' | absolute_url | jsonify }},{{ '/assets/img/product-page.jpg' | absolute_url | jsonify }}],"brand":{"@type":"Brand","name":{{ site.title | jsonify }}},"offers":{"@type":"Offer","url":{{ page.url | absolute_url | jsonify }},"price":"980","priceCurrency":"JPY","availability":"https://schema.org/InStock"}}</script>
 {%- endif %}

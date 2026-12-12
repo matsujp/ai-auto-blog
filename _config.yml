@@ -18,6 +18,8 @@ header_pages:
   - privacy.md
 product_name: "ひとり社長の仕事が速くなるプロンプト50"
 product_url: ""
+# note の記事URL（ops/note/）。自サイトの決済（product_url＋tokushoho_ready）が始まるまでの間、購入ボタンの行き先になる。決済と特商法の開示請求の窓口は note
+note_product_url: ""
 # 特定商取引法に基づく表記（tokushoho.md）。けいさんの確認後に埋め、ops/launch.md の手順で公開する
 tokushoho_ready: false
 seller:
