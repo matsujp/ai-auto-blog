@@ -16,7 +16,25 @@ layout: default
     {%- if page.description -%}<p class="post-lead">{{ page.description }}</p>{%- endif -%}
   </header>
   <div class="post-content e-content" itemprop="articleBody">
+    {%- comment -%} 見出し(h2)が5つ以上ある記事は、最初の見出しの直前に目次を出す {%- endcomment -%}
+    {%- assign h2s = content | split: '<h2 id="' -%}
+    {%- if h2s.size > 5 %}
+    {{ h2s[0] }}
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        {%- for p in h2s offset:1 -%}
+        {%- assign head = p | split: '</h2>' | first -%}
+        {%- assign hid = head | split: '">' | first -%}
+        {%- assign htext = head | remove_first: hid | remove_first: '">' | strip_html | strip -%}
+        <li><a href="#{{ hid }}">{{ htext }}</a></li>
+        {%- endfor -%}
+      </ol>
+    </nav>
+    {% for p in h2s offset:1 %}<h2 id="{{ p }}{% endfor %}
+    {%- else %}
     {{ content }}
+    {%- endif %}
   </div>
   {%- include related-posts.html -%}
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
