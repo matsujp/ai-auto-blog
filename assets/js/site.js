@@ -5,9 +5,16 @@
     if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done); }
     else { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
   }
+  // 記事ページだけ：最初にコピーしたプロンプトの下に、プロンプト集の案内を1回だけ出す
+  var tpl = document.getElementById('copy-next'), shown = false;
+  function showNext(pre) {
+    if (shown || !tpl) return; shown = true;
+    var box = pre.closest('.highlighter-rouge') || pre;
+    box.insertAdjacentElement('afterend', tpl.content.firstElementChild.cloneNode(true));
+  }
   document.querySelectorAll('.post-content pre').forEach(function (pre) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'コピー';
-    b.addEventListener('click', function () { var c = pre.querySelector('code') || pre; copy(c.innerText.trim(), b, 'コピー'); });
+    b.addEventListener('click', function () { var c = pre.querySelector('code') || pre; copy(c.innerText.trim(), b, 'コピー'); showNext(pre); });
     pre.appendChild(b);
   });
 })();
