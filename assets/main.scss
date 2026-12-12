@@ -38,7 +38,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.45; color: $ink; }
 /* header */
 .site-header { border-top: 0; border-bottom: 1px solid $line; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(8px); position: sticky; top: 0; z-index: 10; min-height: 64px; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none !important; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none !important; }
 .brand-mark { display: block; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-name { font-size: 1.25em; font-weight: 900; color: $ink; letter-spacing: .04em; }
@@ -261,6 +261,16 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
   .footer-group { gap: 0; }
   .footer-links a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; }
   .btn-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* タブレットなどタッチ操作の端末（721px以上）でも押しやすく（44px以上）。スマホは上の 720px 以下の指定 */
+@media screen and (min-width: 721px) and (pointer: coarse) {
+  .site-nav .page-link { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; }
+  .footer-links { gap: 0 22px; }
+  .footer-links a, .btn-link, .related-more a { display: inline-flex; align-items: center; min-height: 44px; }
+  .toc li { margin-bottom: 0; }
+  .toc a { box-sizing: border-box; min-height: 44px; padding: 8px 0; }
+  .prompt-group-title a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* プロンプトをコピーした直後の案内（記事ページ） */
