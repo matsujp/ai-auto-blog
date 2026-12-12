@@ -141,7 +141,7 @@ AIの文面はきれいですが、誰が書いても同じ印象になりがち
 3. 気になるところは「言い直しの一言」で直す
 4. 数字と固有名詞は送る前に自分で確認する
 
-{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" before="メール以外にどの仕事をAIに任せるか迷ったら、" text="個人事業主のAI業務効率化：まず任せるべき5つの仕事" after="も参考にしてください。" %}
+{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" before="メール以外にどの仕事をAIに任せるか迷ったら、" text="個人事業主のAI業務効率化：まず任せる5つの仕事" after="も参考にしてください。" %}
 
 日程調整、お詫び、初回の営業メールなど、よく使う型は下のプロンプト集にまとめています。収録内容から3本を無料で公開しているので、まずはそちらから試してみてください。
 
