@@ -190,9 +190,14 @@ br.pc { display: inline; }
 .footer-brand { display: flex; gap: 14px; align-items: center; }
 .footer-name { font-weight: 900; color: #fff; margin: 0; font-size: 1.1em; }
 .footer-desc { margin: 0; font-size: .85em; color: #94a3b8; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .88em; }
-.footer-links a { color: #e2e8f0; }
-.copyright { font-size: .78em; color: #64748b; margin: 0; }
+/* フッターのリンクは3つのまとまり（読む／商品・ツール／フォロー・規約）。PCは3列、スマホは2列 */
+.footer-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; font-size: .88em; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
+.footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.footer-group-title { margin: 0 0 4px; font-size: .78em; font-weight: 700; letter-spacing: .08em; color: #5eead4; }
+.footer-links a { color: #e2e8f0; text-decoration: none; line-height: 1.6; word-break: auto-phrase; }
+.footer-links a:hover { color: #fff; text-decoration: underline; }
+.footer-note { display: block; font-size: .85em; color: #94a3b8; }
+.copyright { font-size: .78em; color: #94a3b8; margin: 0; }
 .site-nav { margin-left: auto; }
 .site-nav .trigger { display: flex; align-items: center; }
 .site-nav .page-link:not(:last-child) { margin-right: 0; }
@@ -251,8 +256,10 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 
 /* スマホでフッターとテキストリンクを押しやすく（44px以上） */
 @media screen and (max-width: 720px) {
-  .footer-links { gap: 0 20px; }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  .footer-group:last-child { grid-column: 1 / -1; }
+  .footer-group { gap: 0; }
+  .footer-links a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; }
   .btn-link { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
