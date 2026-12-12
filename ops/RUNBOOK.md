@@ -14,7 +14,7 @@
 - リポジトリ: matsujp/jitan-lab。サイト: https://matsujp.github.io/jitan-lab/
 
 ## 朝タスク（毎日 7:40 JST）
-1. `git clone` 後、`docs/seo-plan.md` の掲載カレンダーから、状態が「公開済」でない最も古い日付の行（なければ今日以降で最初の行。カレンダーが尽きたらキーワード一覧の未使用A→B→Cから選び、カレンダーに4週間分追加）を今日の記事にする。
+1. `git clone` 後、`docs/seo-plan.md` の掲載カレンダーから、状態が「公開済」「予約済」のどちらでもない最も古い日付の行（なければ今日以降で最初の行。カレンダーが尽きたらキーワード一覧の未使用A→B→Cから選び、カレンダーに4週間分追加）を今日の記事にする。`_posts/` に同じキーワードの記事ファイルがすでにある行は作成済みなので飛ばす。
 2. 記事を書く：`_posts/<今日の日付>-<ローマ字スラッグ>.md`
    - front matter: layout: post / title（30〜40字、seo-plan のテンプレート）/ description（80〜120字）/ tags
    - 本文 2,000〜3,000字。悩みの共感 → 手順・考え方 → コピペで使えるプロンプト2〜3本（コードブロック、[ ]で置き換え箇所）→ 注意点 → まとめ
@@ -24,7 +24,7 @@
    - 既存記事と内容が重複しないこと（`grep` で確認）
 3. OGP画像（SNSでシェアされたときの画像）を作る：`node scripts/make-og.js`。新しい記事の `assets/og/<slug>.png` ができ、front matter に `image:` が入る。Bluesky のリンクカードもこの画像を使う。
    ビルド確認：`jekyll build --future`（無ければ `gem install jekyll -v 3.10.0 jekyll-feed jekyll-seo-tag jekyll-sitemap minima kramdown-parser-gfm`）。エラーなら直す。`_site` はコミットしない。
-4. `docs/seo-plan.md` の該当行に「（公開済）」を付け、キーワード一覧の状態欄も更新。
+4. `docs/seo-plan.md` の該当行に「（公開済）」（未来の日付で予約した記事は「（予約済）」）を付け、キーワード一覧の状態欄も更新。
 5. SNSキューを作る：`ops/sns/queue.json` に今日分を追加
    - `{"date":"<今日>","slot":"morning","text":"<記事の要点を1つ。140〜250字。最後に記事URL>","link":"<記事URL>","title":"<記事タイトル>","desc":"<description>"}`
    - `{"date":"<今日>","slot":"evening","text":"<すぐ使える小技1つ（プロンプト短文など）。リンクなし、140〜250字>"}`（その日の evening に E・G などの予約がすでに queue.json にあるときは追加しない。1日の投稿は朝1本・夜1本まで）
@@ -60,3 +60,4 @@
 - 2026-12-13: 記事のプロンプトをコピーした直後に、そのコードブロックの下へプロンプト集の案内を1回だけ出す（_layouts/post.html の template#copy-next と assets/js/site.js）。文面を変えるときは post.html を編集。
 - 2026-12-13: 固定ページにも専用のOGP画像を作れるようにした（front matter に og_title:／og_tag: を書いて `node scripts/make-og.js`）。/prompts/ に適用。
 - 2026-12-13: 年末年始の季節投稿 G1〜G3（事務の道具箱の営業日・支払期日・和暦）を 12/18・12/24・12/30 の夜に予約。朝タスクは、夜に予約がある日は小技を追加しない。E2・E3 は年明けに後ろ倒し。
+- 2026-12-13: seo-plan.md の状態欄を「公開済」（読める記事）と「予約済」（作成済みで日付が来たら自動公開）に分けた。朝タスクはどちらも作成済みとして扱う。
