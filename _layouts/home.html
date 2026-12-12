@@ -22,11 +22,14 @@ layout: default
   </div>
 </section>
 
+{%- comment -%}テーマごとの入口。slug の記事が公開済みならその記事へ、まだなら新着記事一覧へ{%- endcomment -%}
+{%- assign topic_list = "メール・連絡|返信・お断り・催促|chatgpt-email-reply-prompts;資料・議事録|要約・提案書・手順書|ai-gijiroku-youyaku-prompt;見積・請求・事務|文面づくり・経費整理|seisei-ai-mitsumori-seikyu-jimu;まず何から？|任せるべき5つの仕事|ai-gyomu-kouritsuka-kojin-jigyonushi" | split: ";" %}
 <section class="topics" aria-label="テーマ">
-  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>メール・連絡</strong><span>返信・お断り・催促</span></a>
-  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>資料・議事録</strong><span>要約・提案書・手順書</span></a>
-  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>見積・請求・事務</strong><span>文面づくり・経費整理</span></a>
-  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>集客・SNS</strong><span>投稿案・商品説明</span></a>
+  {%- for t in topic_list -%}
+  {%- assign f = t | split: "|" -%}
+  {%- assign tp = site.posts | where: "slug", f[2] | first -%}
+  <a class="topic" href="{% if tp %}{{ tp.url | relative_url }}{% else %}{{ '/' | relative_url }}#latest{% endif %}"><strong>{{ f[0] }}</strong><span>{{ f[1] }}</span></a>
+  {%- endfor -%}
 </section>
 
 {{ content }}
