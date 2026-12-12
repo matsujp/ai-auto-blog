@@ -8,7 +8,7 @@
 
 ## A. 予約記事の告知（リンク付き・公開日以降の朝または昼に）
 
-### A1 個人事業主のAI業務効率化（公開 12/13）｜状態：未使用
+### A1 個人事業主のAI業務効率化（公開 12/13）｜状態：使用予定(12/15 夜・queue.json)
 - link: https://matsujp.github.io/jitan-lab/2026/12/13/ai-gyomu-kouritsuka-kojin-jigyonushi/
 - text:
 ```
@@ -20,7 +20,7 @@ AIを仕事に使いたいけれど、何から任せればいいか迷ってい
 #個人事業主 #時短
 ```
 
-### A2 Claudeの使い方（公開 12/14）｜状態：未使用
+### A2 Claudeの使い方（公開 12/14）｜状態：使用予定(12/16 夜・queue.json)
 - link: https://matsujp.github.io/jitan-lab/2026/12/14/claude-shigoto-tsukaikata/
 - text:
 ```
@@ -32,7 +32,7 @@ ChatGPTとどちらが上かを考えるより、同じプロンプトを両方�
 #時短 #個人事業主
 ```
 
-### A3 議事録の要約（公開 12/15）｜状態：未使用
+### A3 議事録の要約（公開 12/15）｜状態：使用予定(12/17 夜・queue.json)
 - link: https://matsujp.github.io/jitan-lab/2026/12/15/ai-gijiroku-youyaku-prompt/
 - text:
 ```
@@ -44,7 +44,7 @@ ChatGPTとどちらが上かを考えるより、同じプロンプトを両方�
 #時短 #個人事業主
 ```
 
-### A4 見積書・請求まわりの事務（公開 12/16）｜状態：未使用
+### A4 見積書・請求まわりの事務（公開 12/16）｜状態：使用予定(12/19 夜・queue.json)
 - link: https://matsujp.github.io/jitan-lab/2026/12/16/seisei-ai-mitsumori-seikyu-jimu/
 - text:
 ```
