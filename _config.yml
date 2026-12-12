@@ -1,5 +1,5 @@
 title: 時短ラボ
-description: ひとりで働く人のための時短・仕組み化ノート。ツール活用と業務効率化の実践記録。
+description: ひとり社長・個人事業主の仕事を速くする実務ノウハウ。メール・資料・事務・集客の時短術を毎日更新。
 lang: ja
 timezone: Asia/Tokyo
 baseurl: "/jitan-lab"
@@ -13,5 +13,11 @@ plugins:
 minima:
   date_format: "%Y年%m月%d日"
 header_pages:
+  - products.md
   - about.md
   - privacy.md
+product_name: "ひとり社長の仕事が速くなるプロンプト50"
+product_url: ""
+exclude:
+  - docs/
+  - README.md
