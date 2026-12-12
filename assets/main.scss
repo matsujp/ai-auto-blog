@@ -227,6 +227,16 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 
 /* 特商法表記など、項目名＋内容の表 */
 .post-content .spec-table td:first-child { min-width: 6.5em; font-weight: 700; color: $teal-dark; word-break: auto-phrase; }
+/* スマホでは表を「分野＋内容」の縦並びカードにして、内容が細い列で何行にも折り返さないようにする */
+@media screen and (max-width: 600px) {
+  .post-content .spec-table, .post-content .spec-table tbody, .post-content .spec-table tr, .post-content .spec-table td { display: block; width: 100%; }
+  .post-content .spec-table { box-shadow: none; border-radius: 0; overflow: visible; }
+  .post-content .spec-table thead { display: none; }
+  .post-content .spec-table tr { box-sizing: border-box; margin: 0 0 10px; padding: 12px 16px; background: #fff; border: 1px solid $line; border-left: 4px solid $teal; border-radius: 12px; }
+  .post-content .spec-table tr:nth-child(even) { background: #fff; }
+  .post-content .spec-table td { border: 0; padding: 0; line-height: 1.8; word-break: auto-phrase; }
+  .post-content .spec-table td:first-child { min-width: 0; margin-bottom: 2px; }
+}
 
 /* 商品ページ：PDFの中身プレビュー */
 .pdf-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 12px 0 8px; }
