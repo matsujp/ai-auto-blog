@@ -64,6 +64,16 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 ```
 コツ：「向いていない人」を正直に書くと、かえって信頼されます。
 
+### 使い方は記事でも紹介しています
+収録している型の考え方や使うときの注意点は、ブログ記事で無料で読めます。
+
+<ul>
+{% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="メール返信（返信・お断り・催促）のプロンプト" %}
+{% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="議事録の要約（メモや文字起こしから共有メールまで）" %}
+{% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true text="見積書・請求まわりの事務（送付文・内訳・経費メモ）" %}
+{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true text="どの仕事からAIに任せるか（始め方3ステップ）" %}
+</ul>
+
 ### 価格と形式
 - 形式: PDF＋コピペ用テキスト（ダウンロード販売）
 - 価格: **980円（税込）**
