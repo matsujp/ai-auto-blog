@@ -63,6 +63,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.45; color: $ink; }
 .page-content { padding-top: 28px; }
 .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; padding: 40px 44px; margin-bottom: 28px; border-radius: 28px; background: radial-gradient(circle at 90% 10%, rgba(251,191,36,.25), transparent 40%), linear-gradient(135deg, $teal-soft, #fff 70%); border: 1px solid #d1f0ea; }
 .hero-eyebrow { color: $teal; font-weight: 700; font-size: .9em; margin-bottom: 8px; }
+.hero-eyebrow span { display: inline-block; } /* 「のた／めの」のような途中での折り返しを防ぐ */
 .hero-title { font-size: 2.3em; font-weight: 900; line-height: 1.35; margin-bottom: 16px; letter-spacing: .02em; }
 .hero-lead { color: #374151; margin-bottom: 24px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -186,8 +187,8 @@ br.pc { display: inline; }
 }
 
 /* プロンプトのコピーボタン（assets/js/site.js が付ける） */
-.post-content pre { position: relative; padding-top: 44px; }
-.copy-btn { position: absolute; top: 10px; right: 10px; padding: 4px 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font: 700 12px/1.6 $base-font-family; cursor: pointer; }
+.post-content pre { position: relative; padding-top: 62px; }
+.copy-btn { position: absolute; top: 8px; right: 8px; min-height: 44px; min-width: 76px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font: 700 12px/1.6 $base-font-family; cursor: pointer; }
 .copy-btn:hover { background: $teal; }
 .copy-btn.done { background: $amber; color: #1f1300; }
 
