@@ -2,28 +2,22 @@
 layout: default
 ---
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
-
   <header class="post-header">
+    {%- if page.tags.size > 0 -%}
+    <p class="post-tags">{% for t in page.tags limit:3 %}<span class="chip">{{ t }}</span>{% endfor %}</p>
+    {%- endif -%}
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    {%- assign chars = content | strip_html | size -%}
+    {%- assign minutes = chars | divided_by: 500 | plus: 1 -%}
     <p class="post-meta">
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        {{ page.date | date: date_format }}
-      </time>
-      {%- if page.author -%}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
-      {%- endif -%}</p>
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: site.minima.date_format }}</time>
+      <span>・約{{ minutes }}分で読めます</span>
+    </p>
+    {%- if page.description -%}<p class="post-lead">{{ page.description }}</p>{%- endif -%}
   </header>
-
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
-
   {%- include related-posts.html -%}
-
-  {%- if site.disqus.shortname -%}
-    {%- include disqus_comments.html -%}
-  {%- endif -%}
-
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>

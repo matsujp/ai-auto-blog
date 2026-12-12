@@ -23,3 +23,10 @@ exclude:
   - README.md
   - ops/
   - scripts/
+logo: /assets/img/apple-touch-icon.png
+bluesky_url: "https://bsky.app/profile/jitan-lab.bsky.social"
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-default.png

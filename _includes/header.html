@@ -1,0 +1,17 @@
+<header class="site-header" role="banner">
+  <div class="wrapper header-inner">
+    <a class="brand" rel="author" href="{{ '/' | relative_url }}">
+      <img class="brand-mark" src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="36" height="36">
+      <span class="brand-text"><span class="brand-name">{{ site.title | escape }}</span><span class="brand-tag">ひとり社長の仕事を速くする</span></span>
+    </a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger">
+      <label for="nav-trigger" class="menu-button" aria-label="メニュー"><span></span><span></span><span></span></label>
+      <div class="trigger">
+        <a class="page-link" href="{{ '/' | relative_url }}">記事一覧</a>
+        <a class="page-link" href="{{ '/about/' | relative_url }}">このサイトについて</a>
+        <a class="page-link nav-cta" href="{{ '/products/' | relative_url }}">プロンプト集</a>
+      </div>
+    </nav>
+  </div>
+</header>

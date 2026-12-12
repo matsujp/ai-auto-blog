@@ -1,0 +1,48 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">ひとり社長・個人事業主・フリーランスのための</p>
+    <h1 class="hero-title">書く・まとめる仕事を、<br class="pc"><span class="hl">もっと速く。</span></h1>
+    <p class="hero-lead">メール返信、見積・請求、議事録、SNS投稿。ChatGPT・Claude・Geminiにそのまま貼れる文例つきで、ひとりでも回る仕事の型を紹介します。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#latest">最新の記事を読む</a>
+      <a class="btn btn-ghost" href="{{ '/products/' | relative_url }}">プロンプト集を見る</a>
+    </div>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="hero-card-head"><span></span><span></span><span></span></div>
+    <pre>以下の箇条書きを、取引先に送る
+ビジネスメールにしてください。
+・関係性：何度か取引あり
+・口調：丁寧だが堅すぎない
+・件名も3案つけてください</pre>
+    <p class="hero-card-foot">コピペで使える文例を毎日更新</p>
+  </div>
+</section>
+
+<section class="topics" aria-label="テーマ">
+  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>メール・連絡</strong><span>返信・お断り・催促</span></a>
+  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>資料・議事録</strong><span>要約・提案書・手順書</span></a>
+  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>見積・請求・事務</strong><span>文面づくり・経費整理</span></a>
+  <a class="topic" href="{{ '/' | relative_url }}#latest"><strong>集客・SNS</strong><span>投稿案・商品説明</span></a>
+</section>
+
+{{ content }}
+
+<section id="latest" class="latest">
+  <h2 class="section-title">新着記事</h2>
+  <div class="post-grid">
+    {%- for post in site.posts -%}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <span class="post-card-meta">{{ post.date | date: site.minima.date_format }}{% if post.tags.first %}<span class="chip">{{ post.tags.first }}</span>{% endif %}</span>
+      <span class="post-card-title">{{ post.title | escape }}</span>
+      <span class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 90 }}</span>
+      <span class="post-card-more">読む →</span>
+    </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% include product-cta.html %}

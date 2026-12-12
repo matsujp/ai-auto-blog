@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="wrapper footer-inner">
+    <div class="footer-brand">
+      <img src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="40" height="40">
+      <div>
+        <p class="footer-name">{{ site.title | escape }}</p>
+        <p class="footer-desc">{{ site.description | escape }}</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="フッターメニュー">
+      <a href="{{ '/products/' | relative_url }}">プロンプト集</a>
+      <a href="{{ '/about/' | relative_url }}">このサイトについて</a>
+      <a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー・免責事項</a>
+      {%- if site.bluesky_url %}<a href="{{ site.bluesky_url }}" rel="me noopener" target="_blank">Bluesky</a>{% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+    <p class="copyright">© {{ 'now' | date: '%Y' }} {{ site.title | escape }}</p>
+  </div>
+</footer>

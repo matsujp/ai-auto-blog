@@ -1,9 +1,17 @@
-<div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:24px 0;background:#fafafa">
-<p style="margin:0 0 8px"><strong>📘 {{ site.product_name }}（ChatGPT・Claude・Gemini対応）</strong></p>
-<p style="margin:0 0 8px">メール・資料作成・営業・SNS・経理・顧客対応・企画の7分野で、コピペしてすぐ使えるプロンプトを50本まとめたPDFです。</p>
-{% if site.product_url and site.product_url != "" %}
-<p style="margin:0"><a href="{{ site.product_url }}">980円（税込）で購入する</a> / <a href="{{ '/products/' | relative_url }}">詳しく見る</a></p>
-{% else %}
-<p style="margin:0">近日販売開始予定です。<a href="{{ '/products/' | relative_url }}">無料サンプル3本と商品の詳細はこちら</a></p>
-{% endif %}
-</div>
+<aside class="product-cta">
+  <div class="product-cta-cover" aria-hidden="true">
+    <span class="cover-num">50</span><span class="cover-label">PROMPTS</span>
+  </div>
+  <div class="product-cta-body">
+    <p class="product-cta-eyebrow">コピペで使える業務プロンプト集</p>
+    <p class="product-cta-title">{{ site.product_name }}</p>
+    <p class="product-cta-text">メール・資料・営業・SNS・経理・顧客対応・企画の7分野、50本。ChatGPT・Claude・Geminiに対応したPDF＋テキスト版です。</p>
+    {%- if site.product_url and site.product_url != "" %}
+    <a class="btn btn-accent" href="{{ site.product_url }}">980円で購入する</a>
+    <a class="btn-link" href="{{ '/products/' | relative_url }}">内容を詳しく見る →</a>
+    {%- else %}
+    <a class="btn btn-primary" href="{{ '/products/' | relative_url }}">内容と無料サンプルを見る</a>
+    <span class="product-cta-note">近日販売開始</span>
+    {%- endif %}
+  </div>
+</aside>
