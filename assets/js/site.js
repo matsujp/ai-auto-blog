@@ -1,0 +1,13 @@
+// 記事内のコードブロック（プロンプト）にコピーボタンを付ける
+(function () {
+  function copy(text, btn, label) {
+    var done = function () { btn.textContent = 'コピーしました'; btn.classList.add('done'); setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 1800); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done); }
+    else { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  }
+  document.querySelectorAll('.post-content pre').forEach(function (pre) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'コピー';
+    b.addEventListener('click', function () { var c = pre.querySelector('code') || pre; copy(c.innerText.trim(), b, 'コピー'); });
+    pre.appendChild(b);
+  });
+})();

@@ -3,6 +3,7 @@ layout: post
 title: "個人事業主のAI業務効率化：まず任せるべき5つの仕事と始め方"
 description: "個人事業主・ひとり社長がChatGPTやClaudeで業務効率化するなら、どの仕事から任せるべきか。向いている仕事・向かない仕事の見分け方と、すぐ使えるプロンプトを紹介します。"
 tags: [個人事業主, 業務効率化, 生成AI, ChatGPT, Claude]
+image: /assets/og/ai-gyomu-kouritsuka-kojin-jigyonushi.png
 ---
 「AIで仕事が楽になるらしい」と聞いて使ってみたものの、結局あまり使わなくなった。そんな個人事業主の方は多いのではないでしょうか。原因の多くは、AIに向いていない仕事から試してしまうことです。
 
