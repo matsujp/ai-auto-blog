@@ -19,7 +19,7 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="AIで議事録を要約するプロンプト3選" %}
 </ul>
 
-すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から読めます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS]({{ '/feed.xml' | relative_url }})でも受け取れます。
+すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から、記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})から探せます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS]({{ '/feed.xml' | relative_url }})でも受け取れます。
 
 ## プロンプト集について
 
