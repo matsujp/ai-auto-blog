@@ -104,7 +104,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% elsif site.note_product_url and site.note_product_url != "" %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a><span>PDF＋テキスト版・お支払いと受け取りはnoteで行います（購入後すぐにダウンロード）</span></p>
 {% else %}
-<p class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span>販売開始は<a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Bluesky（@jitan-lab.bsky.social）</a>でお知らせします</span></p>
+<div class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span class="buy-box-note">販売開始のお知らせを受け取る</span><span class="presale-follow"><a class="btn btn-ghost" href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでフォロー</a><a class="btn btn-ghost" href="https://feedly.com/i/subscription/feed%2F{{ '/feed.xml' | absolute_url | url_encode }}" rel="noopener" target="_blank">Feedlyで購読（RSS）</a></span><span>それまでは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>をどうぞ</span></div>
 {% endif %}
 
 ### よくある質問
