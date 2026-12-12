@@ -27,7 +27,7 @@
      ```
 3. 決済リンクを有効にする：`curl -u "$STRIPE_API_KEY:" https://api.stripe.com/v1/payment_links/plink_1UlqN80vijlSSNLbGKX90IPh -d active=true`
 4. `tokushoho.md` の `published: false` を `true` に、`_config.yml` の `tokushoho_ready: true` と `product_url: "https://buy.stripe.com/5kQ5kvdzPg2OalVdmD04800"` を入れて PR→マージ。
-5. 公開後に確認：商品ページの購入ボタン → Stripe の決済画面が「980円」で開く、フッターに特商法表記が出る、/tokushoho/ に【確認待ち】が残っていない。
+5. 公開後に確認：商品ページの購入ボタン → Stripe の決済画面が「980円」で開く、フッターに特商法表記が出る、/tokushoho/ に【確認待ち】が残っていない。商品ページに Product の構造化データ（価格980円・在庫あり）が自動で出ていること（`curl -s https://matsujp.github.io/jitan-lab/products/ | grep '"@type":"Product"'`）。価格を変えたら _layouts/product.html の price も直す。
 6. 実行ログとダッシュボードの状態を「販売中」にする。Bluesky の商品告知は月曜 evening の枠で。
 
 ## 注意
