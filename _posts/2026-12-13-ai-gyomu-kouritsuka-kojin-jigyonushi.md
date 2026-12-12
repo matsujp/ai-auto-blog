@@ -98,6 +98,7 @@ image: /assets/og/ai-gyomu-kouritsuka-kojin-jigyonushi.png
 {% include post-link.html slug="claude-shigoto-tsukaikata" li=true text="Claudeの使い方（長い資料の要約・書き直し）" %}
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="議事録の要約（メモや文字起こしから共有メールまで）" %}
 {% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true text="見積書・請求まわりの事務（送付文・内訳・経費メモ）" %}
+{% if site.jimu_toolbox.live %}<li>請求書の作成や源泉徴収税・消費税の計算は、文章のAIより計算専用の道具が確実です：<a href="{{ site.jimu_toolbox.url }}">無料の事務ツール集（姉妹サイト「{{ site.jimu_toolbox.name }}」）</a></li>{% endif %}
 </ul>
 
 ## 続けるための小さな工夫
