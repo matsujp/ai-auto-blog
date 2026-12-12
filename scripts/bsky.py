@@ -71,7 +71,11 @@ def post(text, link=None, title=None, desc=None):
         rec["facets"] = f
     if link:
         ext = {"uri": link, "title": title or "", "description": desc or ""}
-        thumb = os.path.join(ROOT, "assets", "img", "og-default.png")
+        # 記事ごとのOGP画像（scripts/make-og.js で作成）を優先し、無ければサイト共通の画像
+        slug = urllib.parse.urlparse(link).path.rstrip("/").split("/")[-1]
+        thumb = os.path.join(ROOT, "assets", "og", slug + ".png")
+        if not slug or not os.path.exists(thumb):
+            thumb = os.path.join(ROOT, "assets", "img", "og-default.png")
         if os.path.exists(thumb):
             req = urllib.request.Request(PDS + "com.atproto.repo.uploadBlob", data=open(thumb, "rb").read(), method="POST")
             req.add_header("Content-Type", "image/png")

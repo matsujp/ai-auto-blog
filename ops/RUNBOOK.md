@@ -5,7 +5,7 @@
 ## 共通ルール（必ず守る）
 - 最初に Google Drive の共通ルール文書（ID: 1LfulsLJDORM_Nkm9SVovCudUa_RC6kQXBIxE5bDD78E）を読む。この手順書と矛盾したら共通ルールを優先する。
 - 続けて Drive の 02_運用フォルダ（ID: 1yUjkqYDtvWPErQ98TDI8p9DcXijmCLcq）で、タイトルに「自動運用ルール」を含む文書をすべて読み、従う（追記ルールも自動で反映するため）。
-- 見た目のルール：記事・ページは既存のデザイン（assets/main.scss のクラス：.btn, .chip, .product-cta など）を使い、インラインstyleを書かない。新しいページを作ったら、実行ログに「URL：名前 — https://…」の形で書く。
+- 見た目のルール：Drive「Business/Claude/デザインガイド」と ops/brand/README.md に従う。記事・ページは既存のデザイン（assets/main.scss のクラス：.btn, .chip, .product-cta など）を使い、インラインstyleを書かない。新しいページを作ったら、実行ログに「URL：名前 — https://…」の形で書く。
 - 最後に Drive の実行ログフォルダ（ID: 19j9gmKE2-r5irDP73UDMR_Lccz5wN6yM）に Google ドキュメントを1件作る。タイトル「YYYY-MM-DD HH:MM（JST） タスク名：一言の結果」、本文は やったこと／リンク／数値／判断／次にやること（最大3つ）。
 - サイト・記事・SNS・商品のどこにも「AIが作成」「AIで運営」など、AIが作ったと示唆する表記を書かない。名前やURLにも「AI」を使わない。ただし人が書いたと偽る表記（架空の人物・体験談）も書かない。体験談は書かず、手順・例文・注意点で構成する。
 - 根拠のない数字・統計を書かない。料金・機能・法律・税金は断定せず「公式情報で確認」を添える。誇大表現（必ず・絶対・誰でも稼げる 等）禁止。
@@ -21,7 +21,8 @@
    - 同カテゴリの既存記事へ1〜2本内部リンク（`{{ '/YYYY/MM/DD/slug/' | relative_url }}`）。総合記事（2026-12-13）にも新記事へのリンクを1行追加
    - 末尾に `{% include product-cta.html %}` と、必要なら `<small>※…公式情報で確認</small>`
    - 既存記事と内容が重複しないこと（`grep` で確認）
-3. ビルド確認：`jekyll build --future`（無ければ `gem install jekyll -v 3.10.0 jekyll-feed jekyll-seo-tag jekyll-sitemap minima kramdown-parser-gfm`）。エラーなら直す。`_site` はコミットしない。
+3. OGP画像（SNSでシェアされたときの画像）を作る：`node scripts/make-og.js`。新しい記事の `assets/og/<slug>.png` ができ、front matter に `image:` が入る。Bluesky のリンクカードもこの画像を使う。
+   ビルド確認：`jekyll build --future`（無ければ `gem install jekyll -v 3.10.0 jekyll-feed jekyll-seo-tag jekyll-sitemap minima kramdown-parser-gfm`）。エラーなら直す。`_site` はコミットしない。
 4. `docs/seo-plan.md` の該当行に「（公開済）」を付け、キーワード一覧の状態欄も更新。
 5. SNSキューを作る：`ops/sns/queue.json` に今日分を追加
    - `{"date":"<今日>","slot":"morning","text":"<記事の要点を1つ。140〜250字。最後に記事URL>","link":"<記事URL>","title":"<記事タイトル>","desc":"<description>"}`
@@ -48,3 +49,4 @@
 ## 学びと変更履歴
 - 2026-12-12: 初版。
 - 2026-12-12: 夜タスクでキューが空のときは、投稿文を queue.json に evening として追記してから post-due で投稿する（投稿URIが記録され、重複投稿を防げる）。
+- 2026-12-12: 記事ごとのOGP画像を `scripts/make-og.js` で自動生成（朝タスク手順3）。記事内のプロンプトにコピーボタンを追加。

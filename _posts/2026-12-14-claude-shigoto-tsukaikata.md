@@ -3,6 +3,7 @@ layout: post
 title: "Claudeの使い方：仕事で役立つ活用法と、長い資料を扱うときのプロンプト"
 description: "AnthropicのClaudeを仕事で使うための基本と活用例を紹介。長い文書の要約、文章の書き直し、資料の骨子づくりなど、個人事業主がすぐ試せるプロンプト付き。"
 tags: [Claude, 使い方, 業務効率化, プロンプト]
+image: /assets/og/claude-shigoto-tsukaikata.png
 ---
 ChatGPTと並んでよく名前を聞くようになったのが、Anthropic社のAI「Claude（クロード）」です。この記事では、Claudeを仕事で使い始めるための基本と、個人事業主が試しやすい活用法を紹介します。
 

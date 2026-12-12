@@ -184,3 +184,16 @@ br.pc { display: inline; }
   .hero-title { font-size: 1.5em; }
   .header-inner { position: relative; }
 }
+
+/* プロンプトのコピーボタン（assets/js/site.js が付ける） */
+.post-content pre { position: relative; padding-top: 44px; }
+.copy-btn { position: absolute; top: 10px; right: 10px; padding: 4px 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font: 700 12px/1.6 $base-font-family; cursor: pointer; }
+.copy-btn:hover { background: $teal; }
+.copy-btn.done { background: $amber; color: #1f1300; }
+
+/* 日本語の見出しを文節で折り返す（対応ブラウザのみ） */
+h1, h2, h3, .post-title, .post-card-title { word-break: auto-phrase; }
+
+/* minima の .highlighter-rouge .highlight { background:#eef } が濃い背景を上書きし、文字が読めなくなるのを防ぐ */
+.post-content .highlighter-rouge .highlight, .post-content pre.highlight { background: #0b1f1d; color: #e2f5ef; border-radius: 14px; }
+.post-content .highlight .err { color: inherit; background: none; }
