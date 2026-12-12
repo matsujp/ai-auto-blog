@@ -17,7 +17,7 @@ layout: default
       <li><strong>PDF＋テキスト</strong><span>すぐ使える</span></li>
       <li><strong>980円</strong><span>税込</span></li>
     </ul>
-    {%- if site.product_url and site.product_url != "" %}
+    {%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}
     <a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a>
     {%- else %}
     <span class="btn btn-disabled btn-lg">準備中（近日公開）</span>
