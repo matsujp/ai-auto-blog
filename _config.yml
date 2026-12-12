@@ -61,3 +61,8 @@ search_console_verification: "T326mb3QLlRQlt7lfHZsd7hetWhzQI8HixHbYZOwywE"
 bing_verification: ""
 # GoatCounter（無料・Cookieなし）のサイトコード。例：jitan-lab → https://jitan-lab.goatcounter.com
 goatcounter_code: ""
+# 構造化データ（Organization の sameAs）。同じ運営者の公式アカウントだけを並べる
+social:
+  name: 時短ラボ
+  links:
+    - https://bsky.app/profile/jitan-lab.bsky.social
