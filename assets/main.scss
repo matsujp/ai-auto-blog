@@ -220,3 +220,11 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .pdf-preview figure { margin: 0; }
 .pdf-preview img { width: 100%; height: auto; border-radius: 10px; border: 1px solid $line; box-shadow: 0 10px 24px rgba(15,118,110,.14); }
 .pdf-preview figcaption { font-size: .85em; color: $grey-color; margin-top: 6px; text-align: center; }
+
+/* 商品ページ：収録50本の一覧（開閉式） */
+.prompt-list { margin: 18px 0 8px; border: 1px solid $line; border-radius: 14px; background: #fff; }
+.prompt-list summary { cursor: pointer; padding: 12px 18px; min-height: 44px; font-weight: 700; color: $teal-dark; list-style-position: inside; }
+.prompt-list[open] summary { border-bottom: 1px solid $line; }
+.prompt-list-head { margin: 16px 18px 4px; font-weight: 700; font-size: .92em; color: $teal; }
+.prompt-list ol { margin: 0 18px 8px 2.6em; font-size: .92em; }
+.prompt-list ol li { margin: 2px 0; }
