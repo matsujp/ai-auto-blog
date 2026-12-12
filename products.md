@@ -2,7 +2,7 @@
 layout: page
 title: 商品
 permalink: /products/
-description: "ひとり社長・個人事業主向けのAI業務プロンプト集（PDF）。ChatGPT・Claude・Gemini対応。"
+description: "ひとり社長・個人事業主向けの業務プロンプト集（PDF）。ChatGPT・Claude・Gemini対応。"
 ---
 ## {{ site.product_name }}（ChatGPT・Claude・Gemini対応）
 
