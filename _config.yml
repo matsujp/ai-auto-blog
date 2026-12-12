@@ -21,3 +21,5 @@ product_url: ""
 exclude:
   - docs/
   - README.md
+  - ops/
+  - scripts/
