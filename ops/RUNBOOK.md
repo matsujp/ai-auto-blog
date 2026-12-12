@@ -52,3 +52,4 @@
 - 2026-12-12: 記事ごとのOGP画像を `scripts/make-og.js` で自動生成（朝タスク手順3）。記事内のプロンプトにコピーボタンを追加。
 - 2026-12-12: 集客ループが Bluesky の投稿候補を `ops/sns/candidates.md` に用意する（A=予約記事の告知、B=夜の小技、C=プロフィール・固定投稿案）。朝・夜タスクはキューが空のときここから使う。
 - 2026-12-12: デプロイ後に `scripts/indexnow.py` が更新ページを IndexNow（Bingなど）へ自動通知する（無料・登録不要）。キーはリポジトリ直下の32桁の .txt。消さないこと。
+- 2026-12-12: 計測の受け口を追加。`_config.yml` の search_console_verification / bing_verification / goatcounter_code に値を入れるだけで有効になる（空なら何も出力しない）。販売開始の手順は ops/launch.md。
