@@ -29,3 +29,9 @@ layout: default
     {{ content }}
   </div>
 </article>
+{%- comment -%}
+商品の構造化データ（検索結果に価格を出すため）。販売開始（product_url と tokushoho_ready がそろう）まで出さない。
+{%- endcomment -%}
+{%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ site.product_name | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"image":[{{ '/assets/img/product-cover.jpg' | absolute_url | jsonify }},{{ '/assets/img/product-page.jpg' | absolute_url | jsonify }}],"brand":{"@type":"Brand","name":{{ site.title | jsonify }}},"offers":{"@type":"Offer","url":{{ page.url | absolute_url | jsonify }},"price":"980","priceCurrency":"JPY","availability":"https://schema.org/InStock"}}</script>
+{%- endif %}
