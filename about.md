@@ -12,7 +12,7 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 
 ## はじめての方へおすすめの記事
 
-<ul>
+<ul class="prompt-links">
 {% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true text="個人事業主のAI業務効率化：まず任せる5つの仕事と始め方" %}
 {% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="ChatGPTでメール返信を時短するプロンプト3選" %}
 {% include post-link.html slug="claude-shigoto-tsukaikata" li=true text="Claudeの使い方：仕事での始め方と活用法" %}
@@ -25,4 +25,6 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 
 {% endif %}## プロンプト集について
 
-よく使う仕事の型を7分野50本にまとめた「[{{ site.product_name }}]({{ '/products/' | relative_url }})」もあります。収録内容から3本を無料サンプルとして公開しています。
+よく使う仕事の型を7分野50本にまとめたプロンプト集もあります。収録内容から3本を無料サンプルとして公開しています。
+
+{% include product-cta.html %}
