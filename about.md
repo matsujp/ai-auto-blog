@@ -21,6 +21,8 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 
 すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から、記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})から探せます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS]({{ '/feed.xml' | relative_url }})でも受け取れます。
 
-## プロンプト集について
+{% if site.jimu_toolbox.live %}請求書・見積書の作成や、源泉徴収税・消費税の計算は、姉妹サイト「[{{ site.jimu_toolbox.name }}]({{ site.jimu_toolbox.url }})」で登録なし・無料で使えます。文面はAI、計算は専用の道具、と分けて使うのがおすすめです。
+
+{% endif %}## プロンプト集について
 
 よく使う仕事の型を7分野50本にまとめた「[{{ site.product_name }}]({{ '/products/' | relative_url }})」もあります。収録内容から3本を無料サンプルとして公開しています。
