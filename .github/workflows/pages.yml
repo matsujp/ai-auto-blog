@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # 毎日 0:07 JST（15:07 UTC）に再ビルドし、日付の来た予約記事を公開する
+    - cron: "7 15 * * *"
 permissions:
   contents: read
   pages: write

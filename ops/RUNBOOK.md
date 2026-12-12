@@ -1,0 +1,47 @@
+# 時短ラボ 運用手順書（定期タスク用）
+
+この手順書は毎日の定期タスクが読み、そのとおりに実行する。改善が必要だと分かったら、この手順書自体を書き換えてよい（「学びと変更履歴」に1行残す）。
+
+## 共通ルール（必ず守る）
+- 最初に Google Drive の共通ルール文書（ID: 1LfulsLJDORM_Nkm9SVovCudUa_RC6kQXBIxE5bDD78E）を読む。この手順書と矛盾したら共通ルールを優先する。
+- 最後に Drive の実行ログフォルダ（ID: 19j9gmKE2-r5irDP73UDMR_Lccz5wN6yM）に Google ドキュメントを1件作る。タイトル「YYYY-MM-DD HH:MM（JST） タスク名：一言の結果」、本文は やったこと／リンク／数値／判断／次にやること（最大3つ）。
+- サイト・記事・SNS・商品のどこにも「AIが作成」「AIで運営」など、AIが作ったと示唆する表記を書かない。名前やURLにも「AI」を使わない。ただし人が書いたと偽る表記（架空の人物・体験談）も書かない。体験談は書かず、手順・例文・注意点で構成する。
+- 根拠のない数字・統計を書かない。料金・機能・法律・税金は断定せず「公式情報で確認」を添える。誇大表現（必ず・絶対・誰でも稼げる 等）禁止。
+- お金がかかる操作（有料API・広告・有料プラン）はしない。必要ならログの「次にやること」に書くだけにする。
+- PR は作成後すぐマージしてよい（けいさん承認済み）。main へ直接 push はしない。
+- リポジトリ: matsujp/jitan-lab。サイト: https://matsujp.github.io/jitan-lab/
+
+## 朝タスク（毎日 7:40 JST）
+1. `git clone` 後、`docs/seo-plan.md` の掲載カレンダーから、状態が「公開済」でない最も古い日付の行（なければ今日以降で最初の行。カレンダーが尽きたらキーワード一覧の未使用A→B→Cから選び、カレンダーに4週間分追加）を今日の記事にする。
+2. 記事を書く：`_posts/<今日の日付>-<ローマ字スラッグ>.md`
+   - front matter: layout: post / title（30〜40字、seo-plan のテンプレート）/ description（80〜120字）/ tags
+   - 本文 2,000〜3,000字。悩みの共感 → 手順・考え方 → コピペで使えるプロンプト2〜3本（コードブロック、[ ]で置き換え箇所）→ 注意点 → まとめ
+   - 同カテゴリの既存記事へ1〜2本内部リンク（`{{ '/YYYY/MM/DD/slug/' | relative_url }}`）。総合記事（2026-12-13）にも新記事へのリンクを1行追加
+   - 末尾に `{% include product-cta.html %}` と、必要なら `<small>※…公式情報で確認</small>`
+   - 既存記事と内容が重複しないこと（`grep` で確認）
+3. ビルド確認：`jekyll build --future`（無ければ `gem install jekyll -v 3.10.0 jekyll-feed jekyll-seo-tag jekyll-sitemap minima kramdown-parser-gfm`）。エラーなら直す。`_site` はコミットしない。
+4. `docs/seo-plan.md` の該当行に「（公開済）」を付け、キーワード一覧の状態欄も更新。
+5. SNSキューを作る：`ops/sns/queue.json` に今日分を追加
+   - `{"date":"<今日>","slot":"morning","text":"<記事の要点を1つ。140〜250字。最後に記事URL>","link":"<記事URL>","title":"<記事タイトル>","desc":"<description>"}`
+   - `{"date":"<今日>","slot":"evening","text":"<すぐ使える小技1つ（プロンプト短文など）。リンクなし、140〜250字>"}`
+   - 記事URL: `https://matsujp.github.io/jitan-lab/YYYY/MM/DD/<slug>/`。ハッシュタグは最大2つ（例 #個人事業主 #時短）。
+   - 商品告知は週1回（月曜の evening）だけ。売り込み比率は全投稿の1割以下。
+6. ブランチ `daily/<今日>` でコミット → PR 作成 → すぐマージ（`gh api -X PUT repos/matsujp/jitan-lab/pulls/<n>/merge -f merge_method=squash`）。
+7. マージ後、GitHub Pages のデプロイ完了を待つ必要はない（朝の投稿はリンクカード付きだが、公開が数分遅れても問題ない）。`python3 scripts/bsky.py post-due morning` を実行。
+8. 月曜のみ：週次の振り返り（下記）を行う。
+9. 実行ログを Drive に作成。
+
+## 夜タスク（毎日 19:40 JST）
+1. clone し、`python3 scripts/bsky.py post-due evening`。キューが空なら、既存記事から1つ小技を選んで `scripts/bsky.py post` で投稿。
+2. `python3 scripts/bsky.py stats 100 > ops/metrics/bsky-<今日>.json`
+3. `ops/sns/queue.json` と metrics をブランチ `metrics/<今日>` でPR→マージ。
+4. 実行ログを Drive に作成（フォロワー数・直近投稿の反応の合計を数値欄に）。
+
+## 週次の振り返り（月曜の朝タスク内）
+- 過去7日の `ops/metrics/` を比較し、反応（いいね＋リポスト＋返信）が多かった投稿の型・時間帯・話題を特定。
+- 次の1週間の投稿の5割を、反応が良かった型に寄せる。ここに「学び」として1行追記。
+- Search Console やアクセス解析が使えるようになったら（共通ルール文書や config に記載）、seo-plan の「計測と改善」の判断基準でリライト候補を Drive のバックログに追加する（リライト自体は改善ループ担当が行う）。
+- 商品告知を1本キューに入れる（月曜 evening）。
+
+## 学びと変更履歴
+- 2026-12-12: 初版。
