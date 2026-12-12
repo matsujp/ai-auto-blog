@@ -132,7 +132,7 @@ br.pc { display: inline; }
 .toc a { display: block; padding: 3px 0; color: $ink; text-decoration: none; word-break: auto-phrase; }
 @media screen and (max-width: 720px) { .toc li { margin-bottom: 0; } .toc a { box-sizing: border-box; min-height: 44px; padding: 8px 0; } } /* スマホで押しやすく（44px以上） */
 .toc a:hover { color: $teal; text-decoration: underline; }
-.post-content h2 { scroll-margin-top: 80px; } /* 固定ヘッダーに見出しが隠れないように */
+.post-content h2, .post-content h3 { scroll-margin-top: 80px; } /* 固定ヘッダーに見出しが隠れないように */
 .related-posts { margin-top: 40px; padding: 22px 24px; background: $bg-soft; border-radius: 18px; }
 .related-posts h2 { font-size: 1.1em; margin-bottom: 10px; }
 .related-posts ul { list-style: none; margin: 0; display: grid; gap: 10px; }
@@ -301,3 +301,11 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 }
 /* PCで商品名が「プロンプト／50」と1語だけ次の行に落ちないよう、行の長さをそろえる */
 .product-title, .product-cta-title { text-wrap: balance; }
+
+/* 商品ページ下の購入枠：販売開始前は「お知らせを受け取る」ボタン（Bluesky・RSS）と無料のプロンプト一覧へつなぐ */
+.buy-box .buy-box-note { margin-top: 8px; font-size: .95em; font-weight: 700; color: $ink; }
+.presale-follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.presale-follow .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; }
+@media screen and (max-width: 720px) {
+  .buy-box span:last-child a, .product-hero-note a { display: inline-flex; align-items: center; min-height: 44px; }
+}
