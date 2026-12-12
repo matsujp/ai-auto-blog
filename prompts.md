@@ -36,9 +36,10 @@ description: "メール返信・お断り・催促、議事録の要約、見積
 {%- if items != "" %}
 {%- assign n = items | split: '<li>' | size | minus: 1 -%}
 {%- assign total = total | plus: n %}
-<section class="related-posts">
-<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-<ul>{{ items }}</ul>
+<section class="prompt-group">
+<h2 class="prompt-group-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+<p class="prompt-group-meta"><span class="chip">{{ post.tags | first | default: "記事" }}</span>{{ post.date | date: "%Y年%-m月%-d日" }}・{{ n }}本</p>
+<ul class="prompt-links">{{ items }}</ul>
 </section>
 {%- endif -%}
 {% endfor %}
