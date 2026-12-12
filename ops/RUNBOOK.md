@@ -26,7 +26,7 @@
    - `{"date":"<今日>","slot":"evening","text":"<すぐ使える小技1つ（プロンプト短文など）。リンクなし、140〜250字>"}`
    - 記事URL: `https://matsujp.github.io/jitan-lab/YYYY/MM/DD/<slug>/`。ハッシュタグは最大2つ（例 #個人事業主 #時短）。
    - 商品告知は週1回（月曜の evening）だけ。売り込み比率は全投稿の1割以下。
-6. ブランチ `daily/<今日>` でコミット → PR 作成 → すぐマージ（`gh api -X PUT repos/matsujp/jitan-lab/pulls/<n>/merge -f merge_method=squash`）。
+6. セッションで指定された作業ブランチ（指定がなければ `daily/<今日>`。前回マージ済みなら最新の main から作り直す）でコミット → PR 作成 → すぐマージ（`gh api -X PUT repos/matsujp/jitan-lab/pulls/<n>/merge -f merge_method=squash`）。
 7. マージ後、GitHub Pages のデプロイ完了を待つ必要はない（朝の投稿はリンクカード付きだが、公開が数分遅れても問題ない）。`python3 scripts/bsky.py post-due morning` を実行。
 8. 月曜のみ：週次の振り返り（下記）を行う。
 9. 実行ログを Drive に作成。
@@ -34,7 +34,7 @@
 ## 夜タスク（毎日 19:40 JST）
 1. clone し、`python3 scripts/bsky.py post-due evening`。キューが空なら、既存記事から1つ小技を選んで `scripts/bsky.py post` で投稿。
 2. `python3 scripts/bsky.py stats 100 > ops/metrics/bsky-<今日>.json`
-3. `ops/sns/queue.json` と metrics をブランチ `metrics/<今日>` でPR→マージ。
+3. `ops/sns/queue.json` と metrics を、セッションで指定された作業ブランチ（指定がなければ `metrics/<今日>`）でPR→マージ。
 4. 実行ログを Drive に作成（フォロワー数・直近投稿の反応の合計を数値欄に）。
 
 ## 週次の振り返り（月曜の朝タスク内）
