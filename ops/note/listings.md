@@ -38,7 +38,7 @@
 ■ 無料で読めるもの
 ・ブログ（毎日更新）：https://matsujp.github.io/jitan-lab/
 ・無料のプロンプト一覧：https://matsujp.github.io/jitan-lab/prompts/
-・請求書や源泉徴収税の計算などの無料ツール：事務の道具箱（公開準備中）
+・請求書や源泉徴収税の計算などの無料ツール：事務の道具箱 https://matsujp.github.io/jimu-toolbox/
 
 ■ こんな方に
 ・メール返信や見積もりの文面づくりに毎日時間を取られている
@@ -48,7 +48,7 @@
 更新はBluesky（@jitan-lab.bsky.social）でもお知らせしています。
 ```
 
-（事務の道具箱が公開されたら「公開準備中」を URL https://matsujp.github.io/jimu-toolbox/ に差し替える）
+（2026-12-13：事務の道具箱の公開を確認し、URLに差し替え済み）
 
 ---
 
