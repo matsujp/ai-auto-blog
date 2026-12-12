@@ -16,6 +16,12 @@ image: /assets/og/hajimemashite.png
 ChatGPT・Claude・Geminiといったツールは、使い方の「型」を知っているかどうかで仕事の速さが大きく変わります。各記事では、コピーしてそのまま使える文例（プロンプト）を必ず載せます。
 
 ## 最初に読んでほしい記事
-- [ChatGPTでメール返信を時短する]({{ site.baseurl }}{% post_url 2026-12-12-chatgpt-email-reply-prompts %})
+<ul>
+{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true %}
+{% include post-link.html slug="chatgpt-email-reply-prompts" li=true %}
+{% include post-link.html slug="claude-shigoto-tsukaikata" li=true %}
+{% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true %}
+{% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true %}
+</ul>
 
 毎日1本ずつ更新していきます。

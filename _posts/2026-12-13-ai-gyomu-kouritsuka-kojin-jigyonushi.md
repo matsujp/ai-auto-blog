@@ -28,7 +28,7 @@ image: /assets/og/ai-gyomu-kouritsuka-kojin-jigyonushi.png
 最も効果を感じやすい仕事です。結論とトーンを伝えるだけで、丁寧な文面ができます。具体的なプロンプトは[ChatGPTでメール返信を時短する記事]({{ '/2026/12/12/chatgpt-email-reply-prompts/' | relative_url }})で紹介しています。
 
 ### 2. 打ち合わせメモの整理
-走り書きのメモを貼り付けて「決まったこと」「宿題」「次回までにやること」に分けてもらうだけで、議事録づくりがほぼ終わります。
+走り書きのメモを貼り付けて「決まったこと」「宿題」「次回までにやること」に分けてもらうだけで、議事録づくりがほぼ終わります。{% include post-link.html slug="ai-gijiroku-youyaku-prompt" before="具体的な手順とプロンプトは" text="AIで議事録を要約する記事" after="にまとめています。" %}
 
 ### 3. 商品・サービスの説明文
 自分のサービスの良さを言葉にするのは、意外と難しいものです。特徴を箇条書きで渡すと、お客様目線の説明文の候補をいくつも出してくれます。
@@ -71,6 +71,15 @@ image: /assets/og/ai-gyomu-kouritsuka-kojin-jigyonushi.png
 結論はあなたが決めず、私が決められるように整理してください。
 ```
 
+## 仕事別の詳しいやり方
+
+<ul>
+{% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="メール返信（返信・お断り・催促のプロンプト）" %}
+{% include post-link.html slug="claude-shigoto-tsukaikata" li=true text="Claudeの使い方（長い資料の要約・書き直し）" %}
+{% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="議事録の要約（メモや文字起こしから共有メールまで）" %}
+{% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true text="見積書・請求まわりの事務（送付文・内訳・経費メモ）" %}
+</ul>
+
 ## 続けるための小さな工夫
 
 - **よく使うプロンプトを1か所に保存する**：メモアプリに「AI用テンプレ」というページを作るだけで十分です。
@@ -85,7 +94,7 @@ image: /assets/og/ai-gyomu-kouritsuka-kojin-jigyonushi.png
 
 AIで業務効率化を進めるコツは、「形を整える仕事」から任せることです。判断は自分、作業はAIと役割を分ければ、ひとりでも回せる仕事の量が増えていきます。
 
-7分野50本の型をまとめたプロンプト集も準備中です。
+7分野50本の型をまとめたプロンプト集もあります。収録内容から3本を無料サンプルとして公開しているので、まずはそちらから試してみてください。
 
 {% include product-cta.html %}
 
