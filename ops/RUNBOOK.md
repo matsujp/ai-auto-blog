@@ -35,7 +35,7 @@
 9. 実行ログを Drive に作成。
 
 ## 夜タスク（毎日 19:40 JST）
-1. clone し、`python3 scripts/bsky.py post-due evening`。キューが空なら、既存記事から1つ小技を選んで `scripts/bsky.py post` で投稿。
+1. clone し、`python3 scripts/bsky.py post-due evening`。キューが空なら、`ops/sns/candidates.md` の「B. 単体で役立つ小技」から未使用のものを1つ queue.json に移して投稿（使ったら状態を「使用済(日付)」に）。候補もなければ既存記事から小技を選ぶ。
 2. `python3 scripts/bsky.py stats 100 > ops/metrics/bsky-<今日>.json`
 3. `ops/sns/queue.json` と metrics を、セッションで指定された作業ブランチ（指定がなければ `metrics/<今日>`）でPR→マージ。
 4. 実行ログを Drive に作成（フォロワー数・直近投稿の反応の合計を数値欄に）。
@@ -50,3 +50,4 @@
 - 2026-12-12: 初版。
 - 2026-12-12: 夜タスクでキューが空のときは、投稿文を queue.json に evening として追記してから post-due で投稿する（投稿URIが記録され、重複投稿を防げる）。
 - 2026-12-12: 記事ごとのOGP画像を `scripts/make-og.js` で自動生成（朝タスク手順3）。記事内のプロンプトにコピーボタンを追加。
+- 2026-12-12: 集客ループが Bluesky の投稿候補を `ops/sns/candidates.md` に用意する（A=予約記事の告知、B=夜の小技、C=プロフィール・固定投稿案）。朝・夜タスクはキューが空のときここから使う。
