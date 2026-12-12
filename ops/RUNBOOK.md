@@ -27,7 +27,7 @@
 4. `docs/seo-plan.md` の該当行に「（公開済）」を付け、キーワード一覧の状態欄も更新。
 5. SNSキューを作る：`ops/sns/queue.json` に今日分を追加
    - `{"date":"<今日>","slot":"morning","text":"<記事の要点を1つ。140〜250字。最後に記事URL>","link":"<記事URL>","title":"<記事タイトル>","desc":"<description>"}`
-   - `{"date":"<今日>","slot":"evening","text":"<すぐ使える小技1つ（プロンプト短文など）。リンクなし、140〜250字>"}`
+   - `{"date":"<今日>","slot":"evening","text":"<すぐ使える小技1つ（プロンプト短文など）。リンクなし、140〜250字>"}`（その日の evening に E・G などの予約がすでに queue.json にあるときは追加しない。1日の投稿は朝1本・夜1本まで）
    - 記事URL: `https://matsujp.github.io/jitan-lab/YYYY/MM/DD/<slug>/`。ハッシュタグは最大2つ（例 #個人事業主 #時短）。
    - 商品告知は週1回（月曜の evening）だけ。売り込み比率は全投稿の1割以下。
 6. セッションで指定された作業ブランチ（指定がなければ `daily/<今日>`。前回マージ済みなら最新の main から作り直す）でコミット → PR 作成 → すぐマージ（`gh api -X PUT repos/matsujp/jitan-lab/pulls/<n>/merge -f merge_method=squash`）。
@@ -59,3 +59,4 @@
 - 2026-12-13: 無料のプロンプト一覧 /prompts/ を追加（記事の「プロンプト1：〜」の h2 と「すぐ使えるプロンプト◯つ」の下の h3 から自動で作る）。新しい記事もこの見出しの型で書けば自動で載る。トップ・フッター・商品ページからリンク。
 - 2026-12-13: 記事のプロンプトをコピーした直後に、そのコードブロックの下へプロンプト集の案内を1回だけ出す（_layouts/post.html の template#copy-next と assets/js/site.js）。文面を変えるときは post.html を編集。
 - 2026-12-13: 固定ページにも専用のOGP画像を作れるようにした（front matter に og_title:／og_tag: を書いて `node scripts/make-og.js`）。/prompts/ に適用。
+- 2026-12-13: 年末年始の季節投稿 G1〜G3（事務の道具箱の営業日・支払期日・和暦）を 12/18・12/24・12/30 の夜に予約。朝タスクは、夜に予約がある日は小技を追加しない。E2・E3 は年明けに後ろ倒し。
