@@ -58,3 +58,4 @@
 - 2026-12-13: 姉妹サイト「事務の道具箱」への記事内の案内 `{% include sister-cta.html %}`（jimu_toolbox.live が true のときだけ表示）。請求・見積・入金の話題の記事に1か所だけ入れる。Bluesky の紹介文は candidates.md の E。
 - 2026-12-13: 無料のプロンプト一覧 /prompts/ を追加（記事の「プロンプト1：〜」の h2 と「すぐ使えるプロンプト◯つ」の下の h3 から自動で作る）。新しい記事もこの見出しの型で書けば自動で載る。トップ・フッター・商品ページからリンク。
 - 2026-12-13: 記事のプロンプトをコピーした直後に、そのコードブロックの下へプロンプト集の案内を1回だけ出す（_layouts/post.html の template#copy-next と assets/js/site.js）。文面を変えるときは post.html を編集。
+- 2026-12-13: 固定ページにも専用のOGP画像を作れるようにした（front matter に og_title:／og_tag: を書いて `node scripts/make-og.js`）。/prompts/ に適用。
