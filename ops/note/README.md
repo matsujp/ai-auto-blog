@@ -29,7 +29,7 @@
   - icon.png 660×660（推奨330×330以上）／header.png 1920×1006／各見出し画像 1280×670
 
 ## 開設の手順（けいさん：約10分）
-1. https://note.com/signup で登録（メールは事業用の kei.matsu.ai@gmail.com）。表示名「時短ラボ」、note ID は `jitan_lab`（使えなければ `jitanlab`）。
+1. https://note.com/signup で登録（メールは事業用の kei.matsu.ai@gmail.com）。表示名「時短ラボ」、note ID は `jitanlab`（jitan_lab は使用済みだったため。https://note.com/jitanlab として開設済み）。
 2. アカウント設定 → お受取先口座 を登録（売上の振込先。本人しか入力できない）。
 3. ここまで終わったら知らせてもらう。以降（プロフィール・画像・記事・マガジンの作成と公開）はこちらで Chrome から進める。Chrome がつながっていなければ、listings.md を上から順に貼り付けるだけで済むようにしてある。
 
