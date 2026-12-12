@@ -3,6 +3,7 @@
  * 記事ごとのOGP画像（1200×630）を作る。SNSでシェアされたときやBlueskyのリンクカードに出る画像。
  *   node scripts/make-og.js           # 画像がない記事だけ作り、front matter に image: を追記
  *   node scripts/make-og.js --force   # 全記事を作り直す（デザインを変えたとき）
+ * 固定ページ（リポジトリ直下の .md）は front matter に og_title: があるものだけ作る（タグは og_tag:）。画像名はファイル名。
  * 見た目は ops/brand/README.md の配色（ティール×アンバー、Noto Sans JP）に合わせている。
  * フォントは初回に GitHub の google/fonts から ~/.cache/jitan-lab-fonts に取得（OFL）。
  */
@@ -63,14 +64,19 @@ function html(title, tag) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   const tmp = path.join(os.tmpdir(), 'jitan-og.html');
   const dir = path.join(ROOT, '_posts');
-  for (const name of fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort()) {
-    const file = path.join(dir, name);
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort().map(f => path.join(dir, f))
+    .concat(fs.readdirSync(ROOT).filter(f => f.endsWith('.md')).sort().map(f => path.join(ROOT, f)));
+  const val = (fm, key) => ((fm.match(new RegExp('^' + key + ':\\s*(.*)$', 'm')) || [])[1] || '').trim().replace(/^["']|["']$/g, '');
+  for (const file of files) {
+    const name = path.basename(file);
+    const isPage = path.dirname(file) === ROOT;
     const src = fs.readFileSync(file, 'utf8');
     const m = src.match(/^---\n([\s\S]*?)\n---\n/);
     if (!m) continue;
     const fm = m[1];
-    const title = ((fm.match(/^title:\s*(.*)$/m) || [])[1] || '').trim().replace(/^["']|["']$/g, '');
-    const tag = (((fm.match(/^tags:\s*\[(.*)\]/m) || [])[1] || '').split(',')[0] || '').trim().replace(/^["']|["']$/g, '');
+    if (isPage && !val(fm, 'og_title')) continue;
+    const title = isPage ? val(fm, 'og_title') : val(fm, 'title');
+    const tag = isPage ? val(fm, 'og_tag') : (((fm.match(/^tags:\s*\[(.*)\]/m) || [])[1] || '').split(',')[0] || '').trim().replace(/^["']|["']$/g, '');
     const slug = name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
     const rel = `/assets/og/${slug}.png`;
     const out = path.join(ROOT, rel);
