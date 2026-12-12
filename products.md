@@ -2,6 +2,7 @@
 layout: product
 title: "業務プロンプト集「ひとり社長の仕事が速くなるプロンプト50」"
 permalink: /products/
+image: /assets/og/products.png
 description: "ひとり社長・個人事業主向けの業務プロンプト集。メール・資料・営業・SNS・経理・顧客対応・企画の7分野50本をPDF＋テキストで。ChatGPT・Claude・Gemini対応、無料サンプル3本を公開中。"
 ---
 ## どんなプロンプト集？
@@ -82,7 +83,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% if site.product_url and site.product_url != "" and site.tokushoho_ready %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード（<a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>）</span></p>
 {% else %}
-<p class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span>販売開始まで少しお待ちください</span></p>
+<p class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span>販売開始は<a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Bluesky（@jitan-lab.bsky.social）</a>でお知らせします</span></p>
 {% endif %}
 
 ### よくある質問
