@@ -70,8 +70,15 @@ def post(text, link=None, title=None, desc=None):
     if f:
         rec["facets"] = f
     if link:
-        rec["embed"] = {"$type": "app.bsky.embed.external",
-                        "external": {"uri": link, "title": title or "", "description": desc or ""}}
+        ext = {"uri": link, "title": title or "", "description": desc or ""}
+        thumb = os.path.join(ROOT, "assets", "img", "og-default.png")
+        if os.path.exists(thumb):
+            req = urllib.request.Request(PDS + "com.atproto.repo.uploadBlob", data=open(thumb, "rb").read(), method="POST")
+            req.add_header("Content-Type", "image/png")
+            req.add_header("Authorization", "Bearer " + tok)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                ext["thumb"] = json.load(r)["blob"]
+        rec["embed"] = {"$type": "app.bsky.embed.external", "external": ext}
     r = call("com.atproto.repo.createRecord", {"repo": did, "collection": "app.bsky.feed.post", "record": rec}, tok)
     return r["uri"]
 
