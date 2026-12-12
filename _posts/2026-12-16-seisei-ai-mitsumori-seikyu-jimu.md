@@ -7,7 +7,7 @@ image: /assets/og/seisei-ai-mitsumori-seikyu-jimu.png
 ---
 見積もりや請求、経費の整理といった事務作業は、売上に直結するのに後回しになりがちな仕事です。生成AIはこうした事務作業でも役立ちますが、使い方を間違えると金額のミスなど大きなトラブルにつながります。
 
-この記事では、見積書・請求まわりの事務でAIに任せてよいこと、任せてはいけないことを整理し、すぐ使えるプロンプトを紹介します。{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" before="事務以外も含めて、どの仕事からAIに任せるかは" text="まず任せるべき5つの仕事" after="で整理しています。" %}
+この記事では、見積書・請求まわりの事務でAIに任せてよいこと、任せてはいけないことを整理し、すぐ使えるプロンプトを紹介します。{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" before="事務以外も含めて、どの仕事からAIに任せるかは" text="まず任せる5つの仕事" after="で整理しています。" %}
 
 ## AIに任せてよいこと・任せてはいけないこと
 
