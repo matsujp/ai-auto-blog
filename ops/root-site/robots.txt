@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matsujp.github.io/jitan-lab/sitemap.xml
+Sitemap: https://matsujp.github.io/jimu-toolbox/sitemap.xml
