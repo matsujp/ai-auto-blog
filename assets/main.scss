@@ -172,12 +172,16 @@ br.pc { display: inline; }
 .product-facts { list-style: none; margin: 0 0 24px; padding: 0; display: flex; gap: 12px; flex-wrap: wrap; }
 .product-facts li { background: #fff; border: 1px solid $line; border-radius: 14px; padding: 10px 16px; display: flex; flex-direction: column; min-width: 110px; }
 .product-facts strong { font-size: 1.05em; color: $teal; } .product-facts span { font-size: .78em; color: $grey-color; }
+.product-actions { margin-top: 4px; }
+.product-actions .btn { box-sizing: border-box; min-height: 44px; }
+.product-hero-note { margin: 10px 0 0; font-size: .85em; color: $grey-color; }
+.product-hero-note a { font-weight: 700; }
 .buy-box { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px; margin: 28px 0; border-radius: 20px; background: $amber-soft; text-align: center; }
 .buy-box span:last-child { font-size: .85em; color: #6b4e16; }
 @media screen and (max-width: 820px) {
   .product-hero { grid-template-columns: 1fr; padding: 28px 22px; justify-items: center; text-align: center; }
   .product-cover { width: 200px; height: 280px; } .product-cover .cover-num { font-size: 4.5em; }
-  .product-title { font-size: 1.5em; } .product-facts { justify-content: center; }
+  .product-title { font-size: 1.5em; } .product-facts, .product-actions { justify-content: center; }
 }
 
 /* page */

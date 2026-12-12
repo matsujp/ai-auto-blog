@@ -17,13 +17,24 @@ layout: default
       <li><strong>PDF＋テキスト</strong><span>すぐ使える</span></li>
       <li><strong>980円</strong><span>税込</span></li>
     </ul>
+    <div class="hero-actions product-actions">
     {%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}
-    <a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a>
+      <a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a>
+      <a class="btn btn-ghost btn-lg" href="#free-samples">無料サンプル3本を見る</a>
     {%- elsif site.note_product_url and site.note_product_url != "" %}
-    <a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a>
+      <a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a>
+      <a class="btn btn-ghost btn-lg" href="#free-samples">無料サンプル3本を見る</a>
     {%- else %}
-    <span class="btn btn-disabled btn-lg">準備中（近日公開）</span>
+      <a class="btn btn-primary btn-lg" href="#free-samples">無料サンプル3本を見る</a>
+      <span class="btn btn-disabled btn-lg">販売は準備中</span>
     {%- endif %}
+    </div>
+    {%- assign hero_on_sale = false -%}
+    {%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}{% assign hero_on_sale = true %}{% endif -%}
+    {%- if site.note_product_url and site.note_product_url != "" %}{% assign hero_on_sale = true %}{% endif -%}
+    {%- unless hero_on_sale %}
+    <p class="product-hero-note">販売開始は<a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Bluesky</a>でお知らせします</p>
+    {%- endunless %}
   </div>
 </section>
 <article class="post product-body">
