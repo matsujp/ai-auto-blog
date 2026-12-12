@@ -30,6 +30,8 @@ ChatGPT・Claude・Geminiといったツールは、使い方の「型」を知�
 2. **文例をコピーする**：文例の右上の「コピー」ボタンで、まとめてコピーできます。
 3. **[ ]の中を書き換えて貼り付ける**：ChatGPT・Claude・Geminiのどれでも使えます。結論や数字は自分で決め、最後に必ず読み直してください。
 
+記事をまたいで文例を探すときは、[仕事で使えるプロンプト一覧]({{ '/prompts/' | relative_url }})が便利です。公開済みの記事の文例を、記事ごとにまとめています。{% if site.jimu_toolbox.live %}請求書の作成や源泉徴収税・消費税の計算は、文章のAIではなく計算専用の道具で行うのが確実です。姉妹サイトの[{{ site.jimu_toolbox.name }}]({{ site.jimu_toolbox.url }})で、登録なし・無料で使えます。{% endif %}
+
 ## 更新を受け取る
 
 記事は毎日1本ずつ更新しています。新しい記事と、すぐ使える小技は[Bluesky（@jitan-lab.bsky.social）]({{ site.bluesky_url }})でもお知らせしています。RSSリーダーをお使いの方は[RSS]({{ '/feed.xml' | relative_url }})から購読できます。
