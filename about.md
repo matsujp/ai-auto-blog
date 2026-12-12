@@ -9,3 +9,18 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 メール、資料づくり、見積・請求などの事務、SNSや集客まで、ChatGPT・Claude・Geminiなどのツールを仕事でどう使えば時間を減らせるかを、すぐ使える文例（プロンプト）つきで紹介します。
 
 内容の正確性には注意していますが、税金・法律・契約など重要な判断の際は、公式情報や専門家にもご確認ください。
+
+## はじめての方へおすすめの記事
+
+<ul>
+{% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true text="個人事業主のAI業務効率化：まず任せる5つの仕事と始め方" %}
+{% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="ChatGPTでメール返信を時短するプロンプト3選" %}
+{% include post-link.html slug="claude-shigoto-tsukaikata" li=true text="Claudeの使い方：仕事での始め方と活用法" %}
+{% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="AIで議事録を要約するプロンプト3選" %}
+</ul>
+
+すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から読めます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS]({{ '/feed.xml' | relative_url }})でも受け取れます。
+
+## プロンプト集について
+
+よく使う仕事の型を7分野50本にまとめた「[{{ site.product_name }}]({{ '/products/' | relative_url }})」もあります。収録内容から3本を無料サンプルとして公開しています。
