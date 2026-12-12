@@ -1,0 +1,19 @@
+{%- comment -%}
+姉妹サイト「事務の道具箱」への案内。_config.yml の jimu_toolbox.live が true のときだけ表示する。
+使い方：{% include sister-cta.html %}（請求・見積・入金の話題の記事に1か所だけ）
+{%- endcomment -%}
+{%- if site.jimu_toolbox.live -%}
+{%- assign jt = site.jimu_toolbox -%}
+<aside class="product-cta" aria-label="姉妹サイトのご案内">
+  <div class="product-cta-cover" aria-hidden="true">
+    <span class="cover-num">無料</span><span class="cover-label">TOOLS</span>
+  </div>
+  <div class="product-cta-body">
+    <p class="product-cta-eyebrow">姉妹サイト「{{ jt.name }}」</p>
+    <p class="product-cta-title">請求書と入金管理を無料で</p>
+    <p class="product-cta-text">請求書・見積書の作成や、源泉徴収税・消費税の計算が、登録なし・ブラウザだけでできるツール集です。入金予定と未入金をひと目で確認できるExcelの「請求台帳」（無料版）も配布しています。</p>
+    <a class="btn btn-primary" href="{{ jt.url }}{{ jt.invoice_path }}">請求書を無料で作る</a>
+    <a class="btn-link" href="{{ jt.url }}{{ jt.templates_path }}">無料の請求台帳を見る →</a>
+  </div>
+</aside>
+{%- endif -%}

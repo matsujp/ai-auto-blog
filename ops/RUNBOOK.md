@@ -55,3 +55,4 @@
 - 2026-12-12: デプロイ後に `scripts/indexnow.py` が更新ページを IndexNow（Bingなど）へ自動通知する（無料・登録不要）。キーはリポジトリ直下の32桁の .txt。消さないこと。
 - 2026-12-12: 計測の受け口を追加。`_config.yml` の search_console_verification / bing_verification / goatcounter_code に値を入れるだけで有効になる（空なら何も出力しない）。販売開始の手順は ops/launch.md。
 - 2026-12-12: 見出し(h2)5つ以上の記事に目次を自動表示（_layouts/post.html）。新しい記事も「わかること・よくある質問・まとめ」の型で書く（朝タスク手順2）。
+- 2026-12-13: 姉妹サイト「事務の道具箱」への記事内の案内 `{% include sister-cta.html %}`（jimu_toolbox.live が true のときだけ表示）。請求・見積・入金の話題の記事に1か所だけ入れる。Bluesky の紹介文は candidates.md の E。
