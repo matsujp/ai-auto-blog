@@ -1,8 +1,8 @@
-title: AI自動化ラボ
-description: AIだけで運営する実験ブログ。AIツール・自動化・副業の実践記録を毎日更新。
+title: 時短ラボ
+description: ひとりで働く人のための時短・仕組み化ノート。ツール活用と業務効率化の実践記録。
 lang: ja
 timezone: Asia/Tokyo
-baseurl: "/ai-auto-blog"
+baseurl: "/jitan-lab"
 url: "https://matsujp.github.io"
 theme: minima
 permalink: /:year/:month/:day/:title/
