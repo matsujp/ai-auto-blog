@@ -25,7 +25,13 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 | 顧客対応 | FAQ作成、クレーム一次対応、アンケート分析 |
 | 企画・思考整理 | アイデア出し、意思決定の整理、週次振り返り |
 
-主なプロンプトには「うまくいくコツ」（入力のポイントや注意点）を添えています。
+50本すべてに「使う場面」と「うまくいくコツ」（入力のポイントや注意点）を添えています。
+
+### 中身はこんな感じです
+<div class="pdf-preview">
+  <figure><img src="{{ '/assets/img/product-cover.jpg' | relative_url }}" alt="プロンプト集の表紙" width="639" height="905" loading="lazy"><figcaption>表紙（A4・全23ページ）</figcaption></figure>
+  <figure><img src="{{ '/assets/img/product-page.jpg' | relative_url }}" alt="本文ページの例。プロンプトごとに使う場面、書き換える箇所、コツを掲載" width="639" height="905" loading="lazy"><figcaption>本文の例：書き換える【 】に色が付いています</figcaption></figure>
+</div>
 
 ### 無料サンプル（収録プロンプトから3本） {#free-samples}
 実際の収録内容をそのまま3本公開します。【 】の部分を書き換えて、ChatGPT・Claude・Geminiに貼り付けてください。
@@ -49,6 +55,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 【文章】
 """
 ```
+コツ：「元→修正後（理由）」の一覧で見ると、直す・直さないを自分で選べます。
 
 **No.20 よくある質問（FAQ）を作る**
 ```

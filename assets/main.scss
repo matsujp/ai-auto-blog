@@ -201,3 +201,9 @@ h1, h2, h3, .post-title, .post-card-title { word-break: auto-phrase; }
 
 /* 特商法表記など、項目名＋内容の表 */
 .post-content .spec-table td:first-child { min-width: 6.5em; font-weight: 700; color: $teal-dark; word-break: auto-phrase; }
+
+/* 商品ページ：PDFの中身プレビュー */
+.pdf-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 12px 0 8px; }
+.pdf-preview figure { margin: 0; }
+.pdf-preview img { width: 100%; height: auto; border-radius: 10px; border: 1px solid $line; box-shadow: 0 10px 24px rgba(15,118,110,.14); }
+.pdf-preview figcaption { font-size: .85em; color: $grey-color; margin-top: 6px; text-align: center; }
