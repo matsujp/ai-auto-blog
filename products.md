@@ -101,6 +101,8 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 
 {% if site.product_url and site.product_url != "" and site.tokushoho_ready %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード（<a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>）</span></p>
+{% elsif site.note_product_url and site.note_product_url != "" %}
+<p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a><span>PDF＋テキスト版・お支払いと受け取りはnoteで行います（購入後すぐにダウンロード）</span></p>
 {% else %}
 <p class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span>販売開始は<a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Bluesky（@jitan-lab.bsky.social）</a>でお知らせします</span></p>
 {% endif %}
@@ -117,7 +119,7 @@ A. コピーして【 】を書き換えるだけの形にしています。冒�
 A. PDF（スマホ・パソコンで閲覧可）と、コピペ用のテキスト版です。テキスト版にもPDFと同じ「使う場面」と「コツ」が入っていて、コピーする範囲に目印を付けています。PDFからのコピーは改行が崩れることがあるので、使うときはテキスト版が便利です。
 
 **Q. 購入後、どうやって受け取りますか？**  
-A. 決済が終わるとすぐ、完了画面にPDFとテキスト版のダウンロードリンクが表示されます。お支払いはクレジットカードで、決済には Stripe を利用しています。リンクを閉じてしまったときは、メールでご連絡いただければ再送します。
+{% assign via_note = false %}{% if site.note_product_url and site.note_product_url != "" %}{% assign via_note = true %}{% endif %}{% if site.tokushoho_ready and site.product_url != "" %}{% assign via_note = false %}{% endif %}{% unless via_note %}A. 決済が終わるとすぐ、完了画面にPDFとテキスト版のダウンロードリンクが表示されます。お支払いはクレジットカードで、決済には Stripe を利用しています。リンクを閉じてしまったときは、メールでご連絡いただければ再送します。{% else %}A. noteの記事として販売しています。購入するとすぐ、記事の中でPDFとテキスト版（zip）をダウンロードできます。購入した記事はnoteの「購入した記事」からいつでも開けます。お支払い方法はnoteで選べるもの（クレジットカードなど）です。{% endunless %}
 
 **Q. 業種が限られますか？**  
 A. メール・資料・事務など、業種を問わない仕事を中心にしています。【 】に自分の業種や状況を入れて使います。

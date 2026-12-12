@@ -33,6 +33,7 @@
 3. ここまで終わったら知らせてもらう。以降（プロフィール・画像・記事・マガジンの作成と公開）はこちらで Chrome から進める。Chrome がつながっていなければ、listings.md を上から順に貼り付けるだけで済むようにしてある。
 
 ## 公開後にやること（自動タスク）
-- 時短ラボ products.md と事務の道具箱 /templates/ の購入ボタンを、自サイト決済が始まるまでの間 note の記事URLにする（_config.yml の product_url と jimu-toolbox の templates.daicho_url）。
+- 時短ラボ：_config.yml の `note_product_url` に記事AのURLを入れるだけで、商品ページ（ヒーロー・購入枠・FAQ）と記事末の商品案内が「noteで購入する」に切り替わり、商品の構造化データも出る（自サイト決済が始まればそちらが優先）。
+- 事務の道具箱：_data/templates.yml（または _config.yml）の daicho_url に記事BのURL。
 - Bluesky で告知（ops/sns/candidates.md に note 版の告知文を追加）。
 - メンバーシップの週次記事：毎週月曜の朝タスクで1本（プロンプト5本＋文例）。開設は単品の売上が出てから判断する。
