@@ -230,3 +230,22 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .prompt-list-head { margin: 16px 18px 4px; font-weight: 700; font-size: .92em; color: $teal; }
 .prompt-list ol { margin: 0 18px 8px 2.6em; font-size: .92em; }
 .prompt-list ol li { margin: 2px 0; }
+
+/* 無料のプロンプト一覧（/prompts/） */
+.prompt-group { margin: 22px 0; padding: 20px 22px 12px; background: #fff; border: 1px solid $line; border-radius: 18px; box-shadow: 0 4px 14px rgba(15,118,110,.05); }
+.post-content .prompt-group-title, .prompt-group-title { font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: 0; border-radius: 0; scroll-margin-top: 80px; }
+.prompt-group-title a { color: $ink; text-decoration: none; }
+.prompt-group-title a:hover { color: $teal; }
+.prompt-group-meta { font-size: .8em; color: $grey-color; margin: 0 0 12px; }
+.prompt-links { list-style: none; margin: 0; }
+.prompt-links li { margin: 0 0 8px; }
+.prompt-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 14px; background: $teal-soft; border-radius: 12px; font-weight: 700; color: $teal-dark; text-decoration: none; line-height: 1.5; word-break: auto-phrase; }
+.prompt-links a::after { content: "→"; flex: none; color: $teal; }
+.prompt-links a:hover { background: darken($teal-soft, 4%); }
+
+/* スマホでフッターとテキストリンクを押しやすく（44px以上） */
+@media screen and (max-width: 720px) {
+  .footer-links { gap: 0 20px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
