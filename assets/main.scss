@@ -151,6 +151,8 @@ br.pc { display: inline; }
   .product-cta { flex-direction: column; text-align: center; }
   /* スマホではボタンの下に1行で（「近日販／売開始」と割れないように） */
   .product-cta-note { display: block; margin: 10px 0 0; }
+  /* ボタン横のリンクは途中で割らず、入らなければ次の行に */
+  .product-cta .btn-link { display: inline-block; white-space: nowrap; margin-top: 10px; }
 }
 
 /* product page */
