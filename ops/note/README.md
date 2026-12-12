@@ -24,6 +24,7 @@
 
 ## 文面
 - プロフィール・固定記事・各商品の本文：listings.md
+- 集客用の無料記事（ブログ記事の要約＋リンク）：free-articles.md（集客ループが追加）
 - 画像：img/（`node ops/note/make-note-images.js` で作り直し。フォントは scripts/make-og.js が取得するもの）
   - icon.png 660×660（推奨330×330以上）／header.png 1920×1006／各見出し画像 1280×670
 
