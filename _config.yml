@@ -50,7 +50,7 @@ defaults:
 jimu_toolbox:
   name: 事務の道具箱
   url: https://matsujp.github.io/jimu-toolbox/
-  live: false
+  live: true
   # 記事内の案内（_includes/sister-cta.html）のリンク先。url からの相対パス
   invoice_path: tools/invoice/
   templates_path: templates/
