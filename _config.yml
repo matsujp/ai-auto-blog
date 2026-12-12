@@ -30,3 +30,8 @@ defaults:
       path: ""
     values:
       image: /assets/img/og-default.png
+# 姉妹サイト。live: true にするとフッターと関連記事に表示される（公開を確認してから true にする）
+jimu_toolbox:
+  name: 事務の道具箱
+  url: https://matsujp.github.io/jimu-toolbox/
+  live: false
