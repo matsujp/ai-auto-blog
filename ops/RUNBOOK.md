@@ -20,7 +20,7 @@
    - 本文 2,000〜3,000字。悩みの共感 → 手順・考え方 → コピペで使えるプロンプト2〜3本（コードブロック、[ ]で置き換え箇所）→ 注意点 → まとめ
    - 同カテゴリの既存記事へ1〜2本内部リンク（`{{ '/YYYY/MM/DD/slug/' | relative_url }}`）。総合記事（2026-12-13）にも新記事へのリンクを1行追加
    - 検索で読まれる型（12/12の集客ループでリライトした記事と同じ）：導入の直後に「**この記事でわかること**」（箇条書き3〜4つ）、本文の後半に「## よくある質問」（Q&A 3問。`**Q. 質問？**` の行末に半角スペース2つを付けて改行し、次の行に答えを書く）、最後に「## まとめ：〜」（要点を番号付き3〜4つ）。h2 が5つ以上あると目次が自動で付くので、h2 は短く具体的に。根拠のない数字（「5分で」など）をタイトルに入れない
-   - 末尾に `{% include product-cta.html %}` と、必要なら `<small>※…公式情報で確認</small>`
+   - 末尾に `{% include product-cta.html topic="<テーマ>" %}`（テーマは `_data/product_topics.yml` のキー：mail／document／sales／sns／office／support／thinking。記事の仕事に合う収録プロンプトが3つ表示される。合うものがない総合記事は topic なし）と、必要なら `<small>※…公式情報で確認</small>`
    - 既存記事と内容が重複しないこと（`grep` で確認）
 3. OGP画像（SNSでシェアされたときの画像）を作る：`node scripts/make-og.js`。新しい記事の `assets/og/<slug>.png` ができ、front matter に `image:` が入る。Bluesky のリンクカードもこの画像を使う。
    ビルド確認：`jekyll build --future`（無ければ `gem install jekyll -v 3.10.0 jekyll-feed jekyll-seo-tag jekyll-sitemap minima kramdown-parser-gfm`）。エラーなら直す。`_site` はコミットしない。
@@ -83,3 +83,4 @@
 - 2026-12-13: テーマ別の記事一覧 /tags/ を追加（記事の tags: から自動で作る。記事数の多いタグ順、公開日が来た記事から自動で載る）。記事末（シェアボタンの前）に「この記事のテーマ」のタグリンク（.tag-cloud、44px）、フッターの「読む」に入口。
 - 2026-12-13: 記事ページの上にパンくず（ホーム › 記事一覧 › 記事。スマホでは記事名を省略）を表示し、構造化データ（BreadcrumbList）も記事は3階層に（_layouts/post.html と _includes/breadcrumb-ld.html。両方をそろえて変える）。
 - 2026-12-13: bsky.py は時短ラボ以外（事務の道具箱など）へのリンクを投稿するとき、リンク先ページの og:image をリンクカードの画像に使う（以前は時短ラボの共通画像になっていた）。
+- 2026-12-13: 記事末の商品案内に、記事のテーマで使える収録プロンプト（本数と3本の例）を表示（`{% include product-cta.html topic="mail" %}`、データは _data/product_topics.yml。商品の収録内容を変えたらここも直す）。
