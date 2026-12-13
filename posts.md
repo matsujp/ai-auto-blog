@@ -6,6 +6,8 @@ og_title: 記事一覧：メール・資料・見積・集客の時短ノウハ�
 og_tag: すべての記事
 description: "時短ラボのすべての記事を新しい順に並べた一覧です。メール返信、議事録・資料づくり、見積・請求などの事務、ChatGPT・Claude・Geminiの使い方を、ひとり社長・個人事業主向けにまとめています。"
 image: /assets/og/posts.png
+seo:
+  type: CollectionPage
 ---
 {%- comment -%}公開済みの記事を月ごとに新しい順で並べる。新しい記事を公開すれば自動で載る。{%- endcomment -%}
 <p class="archive-lead">全{{ site.posts.size }}本の記事を新しい順に並べています。仕事の分類で探すときは下のカテゴリ、細かいキーワードで探すときは<a href="{{ '/tags/' | relative_url }}">タグ別の記事一覧</a>、コピペで使える文例だけを探すときは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>が便利です。</p>
