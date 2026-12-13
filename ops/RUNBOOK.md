@@ -66,6 +66,7 @@
 - 2026-12-13: RSSのリンクは `{% include feedly-url.html %}`（Feedlyの購読画面）を使う。feed.xml を直接リンクするとChromeではXMLがそのまま表示される。固定ページの本文で行き先を案内するときは、文中の文字リンクではなく `<ul class="prompt-links">` のカード型リンク（スマホで44px以上）にする。
 - 2026-12-13: 商品ページの無料サンプルに分野と本数のチップ、3本の後に「残り47本の一覧を見る」（#all-prompts の折りたたみを自動で開く。assets/js/site.js）。サンプルをコピーした直後の案内は _layouts/product.html の template#copy-next。
 - 2026-12-13: 1月の夜の告知を予約（E2 請求台帳 1/6、E3 源泉徴収 1/13、G4 支払調書と確定申告 1/20）。外部の無料の集客先と掲載文面は jimu-toolbox の ops/outreach/ にまとめた。
-- 2026-12-13: 404 ページの「新しい記事」もカード型（.prompt-links）にした。
+- 2026-12-13: 404 ページの「新しい記事」と購入後ページ（/thanks/）の「あわせて読みたい記事」もカード型（.prompt-links）にした。
 - 2026-12-13: 記事末（商品カードの後、関連記事の前）にシェアボタン（X・Bluesky・はてなブックマーク・LINE）を表示（_includes/share-buttons.html）。各サービスの公開の共有URLだけを使い、外部スクリプト・他社ロゴは読み込まない。
 - 2026-12-13: 朝の投稿は「今日公開される記事」を告知すると明記（予約記事を書いた日に未公開URLを投稿しないため）。12/13 朝は総合記事を告知し、記事は 12/17 の行（プロンプトの書き方）を予約で作成。
+- 2026-12-13: OGP画像（assets/og/・og-default.png）を画質そのまま（可逆）で軽くした（11枚の合計2.8MB→1.6MB、og-default 686KB→265KB。Bluesky のリンクカードの上限1MBにも余裕）。make-og.js・make-og-product.js は書き出し後に `scripts/optimize-png.py` を自動で呼ぶ。ops/brand で画像を作り直したら `python3 scripts/optimize-png.py assets/img/og-default.png` を実行。

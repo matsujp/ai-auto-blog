@@ -40,7 +40,7 @@ published: false
 
 ## あわせて読みたい記事
 
-<ul>
+<ul class="prompt-links">
 {% include post-link.html slug="chatgpt-email-reply-prompts" li=true %}
 {% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true %}
 {% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true %}
