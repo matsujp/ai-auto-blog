@@ -1,0 +1,18 @@
+{%- comment -%}
+記事の「## よくある質問」から FAQPage の構造化データを作る（Bing・検索の回答欄向け）。
+型：**Q. 質問？**（行末に半角スペース2つ）→ 次の行に答え。朝タスクの記事の型と同じ。Q が1つもなければ何も出さない。
+{%- endcomment -%}
+{%- assign _faq = include.html | split: '>よくある質問</h2>' -%}
+{%- if _faq.size > 1 -%}
+{%- assign _faq_body = _faq[1] | split: '<h2' | first -%}
+{%- assign _qs = _faq_body | split: '<p><strong>Q. ' -%}
+{%- if _qs.size > 1 -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- for _q in _qs offset: 1 -%}
+{%- assign _question = _q | split: '</strong>' | first | strip_html | strip -%}
+{%- assign _answer = _q | split: '</p>' | first | remove_first: _question | remove_first: '</strong>' | strip_html | strip_newlines | strip -%}
+{"@type":"Question","name":{{ _question | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ _answer | jsonify }}}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}</script>
+{%- endif -%}
+{%- endif -%}
