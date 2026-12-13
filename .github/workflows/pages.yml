@@ -6,7 +6,8 @@ on:
   schedule:
     # 毎日 0:07 JST（15:07 UTC）に再ビルドし、日付の来た予約記事を公開する。
     # GitHub の定時実行は混雑時に数時間遅れたり飛ばされたりする（2026-12-13 は約15時間遅れ、12-14 は0:50時点で未実行）。
-    # 朝のBluesky告知（7:41）までに確実に公開されるよう、予備の時刻を3つ置く（公開済みなら中身は同じで無害）
+    # 朝のBluesky告知（7:41）までに確実に公開されるよう、予備の時刻を3つ置く。
+    # 予備の回は check ジョブ（scripts/needs-publish.py）が公開漏れを見つけたときだけビルド・デプロイ・IndexNow通知をする（同じURLの重複通知を避ける）
     - cron: "7 15 * * *"
     - cron: "41 16 * * *"
     - cron: "23 18 * * *"
@@ -19,7 +20,17 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: python3 scripts/needs-publish.py ${{ github.event_name }}
   build:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
