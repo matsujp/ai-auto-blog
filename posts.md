@@ -25,4 +25,6 @@ image: /assets/og/posts.png
 </section>
 {%- endfor %}
 
+{% include itemlist-ld.html posts=site.posts name="時短ラボの記事一覧" %}
+
 {% include product-cta.html %}
