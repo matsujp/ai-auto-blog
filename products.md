@@ -29,7 +29,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 
 50本すべてに「使う場面」と「うまくいくコツ」（入力のポイントや注意点）を添えています。
 
-<details class="prompt-list">
+<details class="prompt-list" id="all-prompts">
 <summary>収録している50本の一覧を見る</summary>
 <p class="prompt-list-head">メール・連絡</p>
 <ol start="1"><li>箇条書きから丁寧なビジネスメールを作る</li><li>受け取ったメールへの返信案を3パターン作る</li><li>角を立てずに断る</li><li>支払い・納期の催促</li><li>お詫びメール</li><li>日程調整メール</li><li>長いメールスレッドを3行で要約</li><li>お礼・季節の挨拶</li></ol>
@@ -56,7 +56,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 ### 無料サンプル（収録プロンプトから3本） {#free-samples}
 実際の収録内容をそのまま3本公開します。【 】の部分を書き換えて、ChatGPT・Claude・Geminiに貼り付けてください。
 
-**No.4 支払い・納期の催促**
+<span class="chip">メール・連絡｜全8本</span>**No.4 支払い・納期の催促**
 ```
 【相手】への催促メールを書いてください。
 内容：【請求書番号・金額・本来の期日】が過ぎています。
@@ -65,7 +65,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 ```
 コツ：段階を指定するだけで、トーンを自然に変えられます。金額・期日は送信前に必ず目で確認してください。
 
-**No.10 文章を読みやすく直す（校正）**
+<span class="chip">文章・資料作成｜全7本</span>**No.10 文章を読みやすく直す（校正）**
 ```
 以下の文章を校正してください。
 ・誤字脱字、ねじれた文、重複表現を直す
@@ -77,17 +77,20 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 ```
 コツ：「元→修正後（理由）」の一覧で見ると、直す・直さないを自分で選べます。
 
-**No.20 よくある質問（FAQ）を作る**
+<span class="chip">営業・マーケ｜全7本</span>**No.20 よくある質問（FAQ）を作る**
 ```
 【商品・サービス】について、購入前のお客様が抱きそうな質問を10個考え、回答案も付けてください。
 価格・納期・返金・サポート・向いていない人、を必ず含めてください。
 ```
 コツ：「向いていない人」を正直に書くと、かえって信頼されます。
 
-### 使い方は記事でも紹介しています
-収録している型の考え方や使うときの注意点は、ブログ記事で無料で読めます。記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})にまとめています。
+<p class="sample-more"><span>ここまでが収録50本のうちの3本です。同じ形で、7分野の仕事をカバーしています。</span><a class="btn btn-ghost" href="#all-prompts">残り47本の一覧を見る</a></p>
 
-<ul>
+### 使い方は記事でも紹介しています
+収録している型の考え方や使うときの注意点は、ブログ記事で無料で読めます。記事で公開しているプロンプトは無料のプロンプト一覧にまとめています。
+
+<ul class="prompt-links">
+<li><a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a></li>
 {% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="メール返信（返信・お断り・催促）のプロンプト" %}
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="議事録の要約（メモや文字起こしから共有メールまで）" %}
 {% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true text="見積書・請求まわりの事務（送付文・内訳・経費メモ）" %}
@@ -104,7 +107,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% elsif site.note_product_url and site.note_product_url != "" %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a><span>PDF＋テキスト版・お支払いと受け取りはnoteで行います（購入後すぐにダウンロード）</span></p>
 {% else %}
-<div class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span class="buy-box-note">販売開始のお知らせを受け取る</span><span class="presale-follow"><a class="btn btn-ghost" href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでフォロー</a><a class="btn btn-ghost" href="https://feedly.com/i/subscription/feed%2F{{ '/feed.xml' | absolute_url | url_encode }}" rel="noopener" target="_blank">Feedlyで購読（RSS）</a></span><span>それまでは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>をどうぞ</span></div>
+<div class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span class="buy-box-note">販売開始のお知らせを受け取る</span><span class="presale-follow"><a class="btn btn-ghost" href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでフォロー</a><a class="btn btn-ghost" href="{% include feedly-url.html %}" rel="noopener" target="_blank">Feedlyで購読（RSS）</a></span><span>それまでは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>をどうぞ</span></div>
 {% endif %}
 
 ### よくある質問

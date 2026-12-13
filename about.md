@@ -2,7 +2,10 @@
 layout: page
 title: このサイトについて
 permalink: /about/
+og_title: ひとり社長の仕事を速くする実務ノウハウとプロンプトの文例集
+og_tag: サイト紹介
 description: "時短ラボは、ひとり社長・個人事業主・フリーランス向けに、メール・資料・事務・集客の仕事を速くする実務ノウハウを、すぐ使える文例（プロンプト）つきで紹介するサイトです。"
+image: /assets/og/about.png
 ---
 「{{ site.title }}」は、ひとりで事業を回している社長・個人事業主・フリーランスの方に向けて、毎日の仕事を速く・ラクにする実務ノウハウを発信するサイトです。
 
@@ -19,9 +22,22 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="AIで議事録を要約するプロンプト3選" %}
 </ul>
 
-すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から、記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})から探せます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS]({{ '/feed.xml' | relative_url }})でも受け取れます。
+## 記事を探す・更新を受け取る
 
-{% if site.jimu_toolbox.live %}請求書・見積書の作成や、源泉徴収税・消費税の計算は、姉妹サイト「[{{ site.jimu_toolbox.name }}]({{ site.jimu_toolbox.url }})」で登録なし・無料で使えます。文面はAI、計算は専用の道具、と分けて使うのがおすすめです。
+<ul class="prompt-links">
+<li><a href="{{ '/' | relative_url }}#latest">記事一覧（新しい順）</a></li>
+<li><a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧（記事の文例をまとめて）</a></li>
+{%- if site.bluesky_url %}
+<li><a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyで更新を受け取る</a></li>
+{%- endif %}
+<li><a href="{% include feedly-url.html %}" rel="noopener" target="_blank">Feedlyで購読する（RSS）</a></li>
+</ul>
+
+{% if site.jimu_toolbox.live %}請求書・見積書の作成や、源泉徴収税・消費税の計算は、姉妹サイト「{{ site.jimu_toolbox.name }}」で登録なし・無料で使えます。文面はAI、計算は専用の道具、と分けて使うのがおすすめです。
+
+<ul class="prompt-links">
+<li><a href="{{ site.jimu_toolbox.url }}">{{ site.jimu_toolbox.name }}を開く（請求書・税計算）</a></li>
+</ul>
 
 {% endif %}## プロンプト集について
 

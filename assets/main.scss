@@ -309,3 +309,15 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 @media screen and (max-width: 720px) {
   .buy-box span:last-child a, .product-hero-note a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* 商品ページの無料サンプル：分野と本数のチップ、3本の後に残り47本の一覧へ */
+.product-body .post-content p > .chip:first-child { margin-bottom: 4px; }
+.sample-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 22px 0 8px; padding: 14px 18px; background: $teal-soft; border-radius: 14px; }
+.sample-more span { flex: 1 1 260px; font-size: .95em; line-height: 1.8; }
+.sample-more .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; }
+#all-prompts { scroll-margin-top: 80px; }
+@media screen and (max-width: 600px) { .sample-more .btn { width: 100%; } }
+
+/* 本文の最後（商品カード・関連記事）とフッターの間の空白を詰める（約120px → 48px）。フッターの margin-top だけで間を取る */
+.page-content { padding-bottom: 0; }
+.page-content > .wrapper > :last-child, .page-content .post > :last-child, .page-content .post-content > :last-child { margin-bottom: 0; }

@@ -49,7 +49,11 @@ image: /assets/og/prompts.png
 
 ## プロンプト集の無料サンプル
 
-有料のプロンプト集「{{ site.product_name }}」に収録している50本のうち、3本（支払い・納期の催促／文章の校正／よくある質問づくり）を[商品ページで無料公開]({{ '/products/#free-samples' | relative_url }})しています。
+有料のプロンプト集「{{ site.product_name }}」に収録している50本のうち、3本（支払い・納期の催促／文章の校正／よくある質問づくり）を商品ページで無料公開しています。
+
+<ul class="prompt-links">
+<li><a href="{{ '/products/#free-samples' | relative_url }}">無料サンプル3本を見る</a></li>
+</ul>
 
 {% include product-cta.html %}
 
