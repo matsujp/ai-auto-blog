@@ -42,6 +42,10 @@ layout: default
     {{ content }}
   </div>
 </article>
+{%- comment -%} 無料サンプルをコピーした直後に1回だけ出す案内（assets/js/site.js が使う） {%- endcomment %}
+<template id="copy-next">
+  <p class="copy-next"><span class="copy-next-label">コピーしました</span>同じ形のプロンプトを、メール・見積・SNS・顧客対応など7分野で50本まとめています。<a href="#all-prompts">収録50本の一覧を見る&nbsp;→</a></p>
+</template>
 {%- comment -%}
 商品の構造化データ（検索結果に価格を出すため）。販売開始（product_url と tokushoho_ready がそろう、または note_product_url が入る）まで出さない。
 {%- endcomment -%}
