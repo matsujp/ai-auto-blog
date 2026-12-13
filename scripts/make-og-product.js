@@ -56,5 +56,7 @@ body{font-family:N,sans-serif;background:radial-gradient(circle at 92% 8%,rgba(2
   if (!ok) throw new Error('font not loaded');
   await page.screenshot({ path: OUT });
   console.log('wrote', path.relative(ROOT, OUT));
+  // 画質そのままで軽くする（Pillow がなければ省略）
+  try { require('child_process').execFileSync('python3', [path.join(ROOT, 'scripts', 'optimize-png.py'), OUT], { stdio: 'inherit' }); } catch (e) { console.warn('optimize-png skipped'); }
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -12,6 +12,7 @@ const os = require('os');
 const path = require('path');
 const https = require('https');
 const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const FORCE = process.argv.includes('--force');
@@ -87,6 +88,8 @@ function html(title, tag) {
       if (!ok) throw new Error('font not loaded');
       await page.screenshot({ path: out });
       console.log('wrote', rel);
+      // 画質そのままで軽くする（Pillow がなければ省略）
+      try { execFileSync('python3', [path.join(ROOT, 'scripts', 'optimize-png.py'), out], { stdio: 'inherit' }); } catch (e) { console.warn('optimize-png skipped'); }
     }
     if (!/^image:/m.test(fm)) {
       fs.writeFileSync(file, src.replace(m[0], `---\n${fm}\nimage: ${rel}\n---\n`));
