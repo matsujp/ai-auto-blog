@@ -90,3 +90,4 @@
 - 2026-12-13: 構造化データのページ種別：サイト紹介は AboutPage、一覧ページ（/posts/・/tags/・/prompts/・カテゴリ theme-*.md）は CollectionPage（front matter の `seo: type:`）。カテゴリページを足すときはコピー元の seo: ごと写す。
 - 2026-12-13: 記事一覧 /posts/ とカテゴリ別の一覧 /posts/<id>/ に ItemList の構造化データ（`_includes/itemlist-ld.html`。表示と同じ順で記事URLを並べる。記事が0本のカテゴリは出さない）。
 - 2026-12-13: 記事末の商品案内は topic を省くと記事のカテゴリから収録プロンプトを自動で選ぶ（_data/themes.yml の product_topic。メール→mail、資料・議事録→document、見積・請求・事務→office、営業・SNS→sales、顧客対応→support。AIの使い方・基本とその他は出さない）。
+- 2026-12-13: 無料のプロンプト一覧 /prompts/ に「プロンプトの使い方」と「よくある質問」（開閉式、FAQPage の構造化データは prompts.md 内で faq-ld.html に渡す）。リスト内で [ ] を書くときは `\[ \]`（行頭だとチェックボックスになる）。
