@@ -20,7 +20,7 @@
    - 本文 2,000〜3,000字。悩みの共感 → 手順・考え方 → コピペで使えるプロンプト2〜3本（コードブロック、[ ]で置き換え箇所）→ 注意点 → まとめ
    - 同カテゴリの既存記事へ1〜2本内部リンク（`{{ '/YYYY/MM/DD/slug/' | relative_url }}`）。総合記事（2026-12-13）にも新記事へのリンクを1行追加
    - 検索で読まれる型（12/12の集客ループでリライトした記事と同じ）：導入の直後に「**この記事でわかること**」（箇条書き3〜4つ）、本文の後半に「## よくある質問」（Q&A 3問。`**Q. 質問？**` の行末に半角スペース2つを付けて改行し、次の行に答えを書く）、最後に「## まとめ：〜」（要点を番号付き3〜4つ）。h2 が5つ以上あると目次が自動で付くので、h2 は短く具体的に。根拠のない数字（「5分で」など）をタイトルに入れない
-   - 末尾に `{% include product-cta.html topic="<テーマ>" %}`（テーマは `_data/product_topics.yml` のキー：mail／document／sales／sns／office／support／thinking。記事の仕事に合う収録プロンプトが3つ表示される。合うものがない総合記事は topic なし）と、必要なら `<small>※…公式情報で確認</small>`
+   - 末尾に `{% include product-cta.html topic="<テーマ>" %}`（テーマは `_data/product_topics.yml` のキー：mail／document／sales／sns／office／support／thinking。記事の仕事に合う収録プロンプトが3つ表示される。省くと記事のカテゴリ（_data/themes.yml の product_topic）から自動で選ぶ。出したくない記事は topic="none"）と、必要なら `<small>※…公式情報で確認</small>`
    - 既存記事と内容が重複しないこと（`grep` で確認）
 3. OGP画像（SNSでシェアされたときの画像）を作る：`node scripts/make-og.js`。新しい記事の `assets/og/<slug>.png` ができ、front matter に `image:` が入る。Bluesky のリンクカードもこの画像を使う。
    ビルド確認：`jekyll build --future`（無ければ `gem install jekyll -v 3.10.0 jekyll-feed jekyll-seo-tag jekyll-sitemap minima kramdown-parser-gfm`）。エラーなら直す。`_site` はコミットしない。
@@ -89,4 +89,5 @@
 - 2026-12-13: 記事末の商品カード（_includes/product-cta.html）も販売開始前は「近日販売開始・お知らせはBlueskyで」と表示（商品ページのヒーローと同じ導線。販売開始後は自動で購入ボタンに切り替わる）。
 - 2026-12-13: 構造化データのページ種別：サイト紹介は AboutPage、一覧ページ（/posts/・/tags/・/prompts/・カテゴリ theme-*.md）は CollectionPage（front matter の `seo: type:`）。カテゴリページを足すときはコピー元の seo: ごと写す。
 - 2026-12-13: 記事一覧 /posts/ とカテゴリ別の一覧 /posts/<id>/ に ItemList の構造化データ（`_includes/itemlist-ld.html`。表示と同じ順で記事URLを並べる。記事が0本のカテゴリは出さない）。
+- 2026-12-13: 記事末の商品案内は topic を省くと記事のカテゴリから収録プロンプトを自動で選ぶ（_data/themes.yml の product_topic。メール→mail、資料・議事録→document、見積・請求・事務→office、営業・SNS→sales、顧客対応→support。AIの使い方・基本とその他は出さない）。
 - 2026-12-13: 無料のプロンプト一覧 /prompts/ に「プロンプトの使い方」と「よくある質問」（開閉式、FAQPage の構造化データは prompts.md 内で faq-ld.html に渡す）。リスト内で [ ] を書くときは `\[ \]`（行頭だとチェックボックスになる）。
