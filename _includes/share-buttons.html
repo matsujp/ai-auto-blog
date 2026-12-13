@@ -1,0 +1,14 @@
+{%- comment -%}
+記事末のシェアボタン（X・Bluesky・はてなブックマーク・LINE）。各サービスの公開の共有URLを使うだけで、外部スクリプトや他社ロゴは読み込まない。
+{%- endcomment -%}
+{%- assign share_url = page.url | absolute_url -%}
+{%- assign share_text = page.title | append: '｜' | append: site.title -%}
+<aside class="share-box" aria-label="この記事をシェア">
+  <p class="share-title">役に立ったらシェア</p>
+  <ul class="share-links">
+    <li><a href="https://twitter.com/intent/tweet?text={{ share_text | url_encode }}&amp;url={{ share_url | url_encode }}" rel="noopener nofollow" target="_blank">X（ポスト）</a></li>
+    <li><a href="https://bsky.app/intent/compose?text={{ share_text | append: ' ' | append: share_url | url_encode }}" rel="noopener nofollow" target="_blank">Bluesky</a></li>
+    <li><a href="https://b.hatena.ne.jp/entry/panel/?url={{ share_url | url_encode }}" rel="noopener nofollow" target="_blank">はてなブックマーク</a></li>
+    <li><a href="https://social-plugins.line.me/lineit/share?url={{ share_url | url_encode }}" rel="noopener nofollow" target="_blank">LINEで送る</a></li>
+  </ul>
+</aside>
