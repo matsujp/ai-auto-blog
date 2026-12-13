@@ -34,7 +34,7 @@ ChatGPT・Claude・Geminiといったツールは、使い方の「型」を知�
 
 ## 更新を受け取る
 
-記事は毎日1本ずつ更新しています。新しい記事と、すぐ使える小技は[Bluesky（@jitan-lab.bsky.social）]({{ site.bluesky_url }})でもお知らせしています。RSSリーダーをお使いの方は[RSS]({{ '/feed.xml' | relative_url }})から購読できます。
+記事は毎日1本ずつ更新しています。新しい記事と、すぐ使える小技は[Bluesky（@jitan-lab.bsky.social）]({{ site.bluesky_url }})でもお知らせしています。RSSリーダーをお使いの方は[Feedly]({% include feedly-url.html %}){:target="_blank" rel="noopener"}などで購読できます。
 
 ## 50本の文例をまとめて使いたい方へ
 
