@@ -186,6 +186,8 @@ br.pc { display: inline; }
 .product-facts strong { font-size: 1.05em; color: $teal; } .product-facts span { font-size: .78em; color: $grey-color; }
 .product-actions { margin-top: 4px; }
 .product-actions .btn { box-sizing: border-box; min-height: 44px; }
+.product-cta-follow { margin-left: 10px; color: $grey-color; font-weight: 400; }
+.product-cta-follow a { font-weight: 700; }
 .product-hero-note { margin: 10px 0 0; font-size: .85em; color: $grey-color; }
 .product-hero-note a { font-weight: 700; }
 .buy-box { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px; margin: 28px 0; border-radius: 20px; background: $amber-soft; text-align: center; }
@@ -333,7 +335,8 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .presale-follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .presale-follow .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; }
 @media screen and (max-width: 720px) {
-  .buy-box span:last-child a, .product-hero-note a { display: inline-flex; align-items: center; min-height: 44px; }
+  .product-cta-follow { display: block; margin: 2px 0 0; }
+  .buy-box span:last-child a, .product-hero-note a, .product-cta-follow a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* 商品ページの無料サンプル：分野と本数のチップ、3本の後に残り47本の一覧へ */
