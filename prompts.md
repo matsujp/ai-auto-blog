@@ -57,4 +57,15 @@ image: /assets/og/prompts.png
 
 {% include product-cta.html %}
 
+{% if site.jimu_toolbox.live -%}
+## 金額の計算は専用の道具で
+
+見積書や請求書の送付文はプロンプトで下書きし、金額や税の計算は計算ツールで、と分けるとミスを防ぎやすくなります。姉妹サイト「{{ site.jimu_toolbox.name }}」では、請求書の作成と税の計算が登録なし・無料でできます。
+
+<ul class="prompt-links">
+<li><a href="{{ site.jimu_toolbox.url }}{{ site.jimu_toolbox.invoice_path }}">請求書・見積書を無料で作る</a></li>
+<li><a href="{{ site.jimu_toolbox.url }}tools/withholding/">源泉徴収税を計算する</a></li>
+</ul>
+{%- endif %}
+
 <small>※ 掲載しているプロンプトは {{ total }} 本です（記事の公開にあわせて自動で増えます）。各サービスの料金・機能は公式情報で確認してください。</small>
