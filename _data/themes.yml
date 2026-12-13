@@ -3,22 +3,27 @@
 # テーマごとの一覧ページはリポジトリ直下の theme-<id>.md（permalink: /posts/<id>/、layout: theme）。記事が増えたテーマはページを1枚足す（コピーして theme_id・title・description・og_title を変える）。
 - id: mail
   name: メール・連絡
+  product_topic: mail  # 記事末の商品案内で示す収録プロンプト（_data/product_topics.yml のキー）
   desc: 返信・お断り・催促・お詫びなど、取引先への連絡を速く書く
   tags: [メール, 返信, 催促, お詫び, 断り方, 日程調整, 挨拶]
 - id: docs
   name: 資料・議事録
+  product_topic: document  # 記事末の商品案内で示す収録プロンプト（_data/product_topics.yml のキー）
   desc: 議事録の要約、提案書の骨子、マニュアルづくり
   tags: [議事録, 要約, 提案書, マニュアル, 資料, リライト]
 - id: jimu
   name: 見積・請求・事務
+  product_topic: office  # 記事末の商品案内で示す収録プロンプト（_data/product_topics.yml のキー）
   desc: 見積書・請求書の送付文、経費の整理など事務の時短
   tags: [見積書, 請求書, 事務, 経理, 経費]
 - id: sales
   name: 営業・SNS・集客
+  product_topic: sales  # 記事末の商品案内で示す収録プロンプト（_data/product_topics.yml のキー）
   desc: 商品説明、SNS投稿、ブログ、キャッチコピー
   tags: [営業, SNS, ブログ, マーケ, キャッチコピー, 商品説明, LP]
 - id: support
   name: 顧客対応
+  product_topic: support  # 記事末の商品案内で示す収録プロンプト（_data/product_topics.yml のキー）
   desc: よくある質問、クレームや口コミへの返信
   tags: [FAQ, クレーム, 口コミ, 顧客対応, アンケート]
 - id: basics
