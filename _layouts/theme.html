@@ -5,7 +5,7 @@ layout: default
 {%- assign t = site.data.themes | where: "id", page.theme_id | first -%}
 <article class="post page theme-page">
   <header class="post-header">
-    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › テーマ</p>
+    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › カテゴリ</p>
     <h1 class="post-title">{{ page.heading | default: page.title | escape }}</h1>
   </header>
   <div class="post-content">
