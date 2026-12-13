@@ -131,6 +131,6 @@ Claudeは、長い文書を読む・文章を整える・構成を考えると�
 
 ChatGPT・Claude・Geminiのどれでも使える仕事のプロンプトを50本まとめたPDFもあります。収録内容から3本を無料サンプルとして公開しているので、まずはそちらから試してみてください。
 
-{% include product-cta.html %}
+{% include product-cta.html topic="document" %}
 
 <small>※各AIサービスの機能や料金は変更されることがあるため、最新情報は公式サイトでご確認ください。</small>
