@@ -321,3 +321,8 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 /* 本文の最後（商品カード・関連記事）とフッターの間の空白を詰める（約120px → 48px）。フッターの margin-top だけで間を取る */
 .page-content { padding-bottom: 0; }
 .page-content > .wrapper > :last-child, .page-content .post > :last-child, .page-content .post-content > :last-child { margin-bottom: 0; }
+
+/* 関連記事のカード：題名の下に公開日とタグ（トップの記事カードと同じ形） */
+.related-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.related-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78em; font-weight: 400; color: $grey-color; line-height: 1.5; }
+.related-meta .chip { margin: 0; }

@@ -13,7 +13,7 @@
       {%- assign score = 0 -%}
       {%- for tag in post.tags -%}{%- if page.tags contains tag -%}{%- assign score = score | plus: 1 -%}{%- endif -%}{%- endfor -%}
       {%- if score >= min_score -%}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+        <li><a href="{{ post.url | relative_url }}"><span class="related-body"><span class="related-title">{{ post.title | escape }}</span><span class="related-meta">{{ post.date | date: site.minima.date_format }}{% if post.tags.first %}<span class="chip">{{ post.tags.first }}</span>{% endif %}</span></span></a></li>
         {%- assign shown = shown | plus: 1 -%}
         {%- assign picked = picked | append: key -%}
       {%- endif -%}
@@ -24,7 +24,7 @@
     {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
     {%- assign key = post.url | append: "|" -%}
     {%- if picked contains key -%}{%- continue -%}{%- endif -%}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    <li><a href="{{ post.url | relative_url }}"><span class="related-body"><span class="related-title">{{ post.title | escape }}</span><span class="related-meta">{{ post.date | date: site.minima.date_format }}{% if post.tags.first %}<span class="chip">{{ post.tags.first }}</span>{% endif %}</span></span></a></li>
     {%- assign shown = shown | plus: 1 -%}
     {%- assign picked = picked | append: key -%}
   {%- endfor -%}
