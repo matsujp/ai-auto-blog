@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 記事一覧：ひとり社長・個人事業主の時短ノウハウ
+crumb: 記事一覧
 permalink: /posts/
 og_title: 記事一覧：メール・資料・見積・集客の時短ノウハウ
 og_tag: すべての記事

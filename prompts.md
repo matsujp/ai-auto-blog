@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 仕事で使えるChatGPTプロンプト一覧（無料・コピペ用）
+crumb: 無料のプロンプト一覧
 permalink: /prompts/
 og_title: 仕事で使えるChatGPTプロンプト一覧：メール・議事録・見積をコピペで
 og_tag: 無料・登録不要
