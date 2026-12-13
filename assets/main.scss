@@ -358,3 +358,24 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .archive-lead { margin-bottom: 28px; }
 .archive-month { margin-bottom: 8px; }
 .archive-count { margin-left: 10px; font-size: .6em; font-weight: 700; color: $grey-color; vertical-align: middle; }
+
+/* テーマ別の記事一覧（/posts/<id>/）と、テーマへのリンク */
+.theme-nav { margin: 8px 0 28px; }
+.theme-nav-title { font-size: .85em; font-weight: 700; color: $grey-color; margin-bottom: 8px; }
+.theme-nav ul { list-style: none; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-nav li { margin: 0; line-height: 1.4; }
+.theme-nav a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; line-height: 1.4; border: 1px solid $line; border-radius: 999px; background: #fff; color: $ink; font-weight: 700; font-size: .92em; text-decoration: none; transition: border-color .15s, background .15s; }
+.theme-nav a:hover, .theme-nav a[aria-current="page"] { border-color: $teal; background: $teal-soft; }
+.theme-nav .theme-count { font-size: .8em; color: $teal; background: $teal-soft; border-radius: 999px; padding: 1px 8px; }
+.theme-nav a[aria-current="page"] .theme-count { background: #fff; }
+.theme-eyebrow { font-size: .85em; color: $grey-color; margin-bottom: 6px; }
+.theme-eyebrow a { color: $teal; font-weight: 700; }
+.post-content .theme-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.theme-title .theme-count { flex: none; font-size: .58em; font-weight: 700; color: $teal-dark; }
+.theme-page .post-grid { margin-bottom: 24px; }
+.theme-page .theme-nav { margin-top: 32px; }
+.post-theme { margin: 0 0 6px; font-size: .85em; }
+.post-theme a { font-weight: 700; color: $teal; text-decoration: none; }
+.post-theme a::before { content: "‹ "; }
+.post-theme a:hover { text-decoration: underline; }
+@media screen and (max-width: 720px) { .theme-nav a { padding: 6px 12px; font-size: .88em; } }
