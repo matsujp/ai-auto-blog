@@ -26,7 +26,8 @@ image: /assets/og/about.png
 ## 記事を探す・更新を受け取る
 
 <ul class="prompt-links">
-<li><a href="{{ '/' | relative_url }}#latest">記事一覧（新しい順）</a></li>
+<li><a href="{{ '/posts/' | relative_url }}">記事一覧（新しい順）</a></li>
+<li><a href="{{ '/tags/' | relative_url }}">カテゴリ・タグから探す（メール・資料・事務など）</a></li>
 <li><a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧（記事の文例をまとめて）</a></li>
 {%- if site.bluesky_url %}
 <li><a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyで更新を受け取る</a></li>
