@@ -65,3 +65,4 @@
 - 2026-12-13: RSSのリンクは `{% include feedly-url.html %}`（Feedlyの購読画面）を使う。feed.xml を直接リンクするとChromeではXMLがそのまま表示される。固定ページの本文で行き先を案内するときは、文中の文字リンクではなく `<ul class="prompt-links">` のカード型リンク（スマホで44px以上）にする。
 - 2026-12-13: 商品ページの無料サンプルに分野と本数のチップ、3本の後に「残り47本の一覧を見る」（#all-prompts の折りたたみを自動で開く。assets/js/site.js）。サンプルをコピーした直後の案内は _layouts/product.html の template#copy-next。
 - 2026-12-13: 1月の夜の告知を予約（E2 請求台帳 1/6、E3 源泉徴収 1/13、G4 支払調書と確定申告 1/20）。外部の無料の集客先と掲載文面は jimu-toolbox の ops/outreach/ にまとめた。
+- 2026-12-13: 404 ページの「新しい記事」もカード型（.prompt-links）にした。
