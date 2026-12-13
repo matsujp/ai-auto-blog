@@ -70,3 +70,4 @@
 - 2026-12-13: 記事末（商品カードの後、関連記事の前）にシェアボタン（X・Bluesky・はてなブックマーク・LINE）を表示（_includes/share-buttons.html）。各サービスの公開の共有URLだけを使い、外部スクリプト・他社ロゴは読み込まない。
 - 2026-12-13: 朝の投稿は「今日公開される記事」を告知すると明記（予約記事を書いた日に未公開URLを投稿しないため）。12/13 朝は総合記事を告知し、記事は 12/17 の行（プロンプトの書き方）を予約で作成。
 - 2026-12-13: OGP画像（assets/og/・og-default.png）を画質そのまま（可逆）で軽くした（11枚の合計2.8MB→1.6MB、og-default 686KB→265KB。Bluesky のリンクカードの上限1MBにも余裕）。make-og.js・make-og-product.js は書き出し後に `scripts/optimize-png.py` を自動で呼ぶ。ops/brand で画像を作り直したら `python3 scripts/optimize-png.py assets/img/og-default.png` を実行。
+- 2026-12-13: ホーム画面・PWA用のアイコン（assets/img/icon-192.png・icon-512.png・icon-maskable-512.png）と site.webmanifest を追加。apple-touch-icon は角まで塗った版に（iOS が角を丸めるため、白い角が出ていた）。作り直しは `node ops/brand/make-icons.js assets/img/logo-mark.svg assets/img`。OGP に og:image:width/height/alt と twitter:image:alt を出力し、og:locale を ja_JP に。構造化データの publisher のロゴは icon-512.png。
