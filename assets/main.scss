@@ -268,6 +268,20 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .prompt-list ol { margin: 0 18px 8px 2.6em; font-size: .92em; }
 .prompt-list ol li { margin: 2px 0; }
 
+/* 商品ページ：よくある質問（開閉式。質問だけを並べて、購入前の不安を1画面で見渡せるようにする） */
+.faq-list { margin: 14px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border: 1px solid $line; border-radius: 14px; background: #fff; }
+.faq-item summary { position: relative; display: block; cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 12px 44px 12px 18px; font-weight: 700; color: $teal-dark; line-height: 1.6; word-break: auto-phrase; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.3em; font-weight: 400; color: $teal; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item summary:hover { background: $teal-soft; border-radius: 14px; }
+.faq-item[open] summary { border-bottom: 1px solid $line; border-radius: 14px 14px 0 0; }
+.faq-a { padding: 12px 18px 2px; }
+.faq-a p { margin-bottom: 10px; }
+/* 価格と形式の表：価格の行を目立たせる */
+.post-content .price-table tr:first-child td:last-child { font-size: 1.1em; }
+
 /* 無料のプロンプト一覧（/prompts/） */
 .prompt-group { margin: 22px 0; padding: 20px 22px 12px; background: #fff; border: 1px solid $line; border-radius: 18px; box-shadow: 0 4px 14px rgba(15,118,110,.05); }
 .post-content .prompt-group-title, .prompt-group-title { font-size: 1.08em; margin: 0 0 6px; padding: 0; background: none; border: 0; border-radius: 0; scroll-margin-top: 80px; }
