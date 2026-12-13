@@ -1,0 +1,5 @@
+{%- comment -%}
+RSSの購読先（Feedly の購読画面）。feed.xml を直接開くと XML がそのまま表示されるため、人が押すリンクはこちらを使う。
+  <a href="{% include feed-subscribe-url.html %}">…</a>
+{%- endcomment -%}
+https://feedly.com/i/subscription/feed%2F{{ '/feed.xml' | absolute_url | url_encode }}

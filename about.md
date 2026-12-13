@@ -19,7 +19,7 @@ description: "時短ラボは、ひとり社長・個人事業主・フリーラ
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="AIで議事録を要約するプロンプト3選" %}
 </ul>
 
-すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から、記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})から探せます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS]({{ '/feed.xml' | relative_url }})でも受け取れます。
+すべての記事は[記事一覧]({{ '/' | relative_url }}#latest)から、記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})から探せます。更新は[Bluesky]({{ site.bluesky_url }})や[RSS（Feedlyで購読）]({% include feed-subscribe-url.html %}){:rel="noopener" target="_blank"}でも受け取れます。
 
 {% if site.jimu_toolbox.live %}請求書・見積書の作成や、源泉徴収税・消費税の計算は、姉妹サイト「[{{ site.jimu_toolbox.name }}]({{ site.jimu_toolbox.url }})」で登録なし・無料で使えます。文面はAI、計算は専用の道具、と分けて使うのがおすすめです。
 
