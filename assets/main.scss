@@ -399,8 +399,6 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .theme-nav a:hover, .theme-nav a[aria-current="page"] { border-color: $teal; background: $teal-soft; }
 .theme-nav .theme-count { font-size: .8em; color: $teal; background: $teal-soft; border-radius: 999px; padding: 1px 8px; }
 .theme-nav a[aria-current="page"] .theme-count { background: #fff; }
-.theme-eyebrow { font-size: .85em; color: $grey-color; margin-bottom: 6px; }
-.theme-eyebrow a { color: $teal; font-weight: 700; }
 .post-content .theme-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .theme-title .theme-count { flex: none; font-size: .58em; font-weight: 700; color: $teal-dark; }
 .theme-page .post-grid { margin-bottom: 24px; }
