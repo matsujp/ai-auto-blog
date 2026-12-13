@@ -51,8 +51,8 @@ layout: default
     {%- endif %}
   </div>
   {%- if page.tags.size > 0 %}
-  <nav class="post-topics" aria-label="この記事のテーマ">
-    <p class="post-topics-title">この記事のテーマ</p>
+  <nav class="post-topics" aria-label="この記事のタグ">
+    <p class="post-topics-title">この記事のタグ</p>
     <ul class="tag-cloud">{% for t in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}">{{ t }}</a></li>{% endfor %}</ul>
   </nav>
   {%- endif %}

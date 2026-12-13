@@ -5,23 +5,24 @@ layout: default
 {%- assign t = site.data.themes | where: "id", page.theme_id | first -%}
 <article class="post page theme-page">
   <header class="post-header">
-    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › カテゴリ</p>
+    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › <a href="{{ '/tags/' | relative_url }}">カテゴリ</a></p>
     <h1 class="post-title">{{ page.heading | default: page.title | escape }}</h1>
   </header>
   <div class="post-content">
     {{ content }}
     {%- assign n = 0 -%}
+    {%- assign hits = "" | split: "" -%}
     {%- capture cards -%}
     {%- for post in site.posts -%}
     {%- include theme-of.html post=post -%}
-    {%- if theme_hit == page.theme_id -%}{%- assign n = n | plus: 1 -%}{% include post-card.html post=post %}{%- endif -%}
+    {%- if theme_hit == page.theme_id -%}{%- assign n = n | plus: 1 -%}{%- assign hits = hits | push: post -%}{% include post-card.html post=post %}{%- endif -%}
     {%- endfor -%}
     {%- endcapture %}
     <h2 class="theme-title">{{ t.name }}の記事<span class="theme-count">{{ n }}本</span></h2>
     {%- if n > 0 %}
     <div class="post-grid">{{ cards }}</div>
     {%- else %}
-    <p>このテーマの記事は準備中です。<a href="{{ '/posts/' | relative_url }}">すべての記事</a>からどうぞ。</p>
+    <p>このカテゴリの記事は準備中です。<a href="{{ '/posts/' | relative_url }}">すべての記事</a>からどうぞ。</p>
     {%- endif %}
     <ul class="prompt-links">
       <li><a href="{{ '/prompts/' | relative_url }}">記事のプロンプトだけを一覧で見る（無料）</a></li>
@@ -29,4 +30,6 @@ layout: default
     {% include theme-nav.html current=page.theme_id %}
     {% include product-cta.html %}
   </div>
+  {%- capture ld_name -%}{{ t.name }}の記事{%- endcapture -%}
+  {% include itemlist-ld.html posts=hits name=ld_name %}
 </article>
