@@ -373,6 +373,14 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .post-topics-title { font-size: .85em; font-weight: 700; color: $grey-color; margin: 0 0 8px; }
 .post-topics .tag-cloud { margin-bottom: 0; }
 
+/* 記事ページのパンくず（ホーム › 記事一覧 › 記事）。リンクはスマホでも押しやすい高さに */
+.breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: -8px 0 4px; font-size: .8em; color: $grey-color; }
+.breadcrumb li { display: flex; align-items: center; min-width: 0; margin: 0; }
+.breadcrumb li + li::before { content: "›"; margin: 0 8px; color: #9ca3af; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; color: $grey-color; text-decoration: none; }
+.breadcrumb a:hover { color: $teal; text-decoration: underline; }
+.breadcrumb [aria-current] { color: $text-color; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22em; }
+@media screen and (max-width: 720px) { .breadcrumb li:last-child { display: none; } }
 /* テーマ別の記事一覧（/posts/<id>/）と、テーマへのリンク */
 .theme-nav { margin: 8px 0 28px; }
 .theme-nav-title { font-size: .85em; font-weight: 700; color: $grey-color; margin-bottom: 8px; }
@@ -388,8 +396,4 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .theme-title .theme-count { flex: none; font-size: .58em; font-weight: 700; color: $teal-dark; }
 .theme-page .post-grid { margin-bottom: 24px; }
 .theme-page .theme-nav { margin-top: 32px; }
-.post-theme { margin: 0 0 6px; font-size: .85em; }
-.post-theme a { font-weight: 700; color: $teal; text-decoration: none; }
-.post-theme a::before { content: "‹ "; }
-.post-theme a:hover { text-decoration: underline; }
 @media screen and (max-width: 720px) { .theme-nav a { padding: 6px 12px; font-size: .88em; } }

@@ -6,10 +6,17 @@ layout: default
     {%- include theme-of.html post=page -%}
     {%- capture theme_url %}/posts/{{ theme_hit }}/{% endcapture -%}
     {%- assign theme_page = site.pages | where: "url", theme_url | first -%}
-    {%- if theme_page -%}
     {%- assign theme_def = site.data.themes | where: "id", theme_hit | first %}
-    <p class="post-theme"><a href="{{ theme_url | relative_url }}">{{ theme_def.name }}の記事一覧</a></p>
-    {%- endif -%}
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="{{ '/' | relative_url }}">ホーム</a></li>
+        <li><a href="{{ '/posts/' | relative_url }}">記事一覧</a></li>
+        {%- if theme_page %}
+        <li><a href="{{ theme_url | relative_url }}">{{ theme_def.name }}</a></li>
+        {%- endif %}
+        <li><span aria-current="page">{{ page.title | split: '：' | first | escape }}</span></li>
+      </ol>
+    </nav>
     {%- if page.tags.size > 0 -%}
     <p class="post-tags">{% for t in page.tags limit:3 %}<span class="chip">{{ t }}</span>{% endfor %}</p>
     {%- endif -%}
