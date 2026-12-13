@@ -97,10 +97,17 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true text="どの仕事からAIに任せるか（始め方3ステップ）" %}
 </ul>
 
-### 価格と形式
-- 形式: PDF（A4・全23ページ）＋コピペ用テキスト版（ダウンロード販売）
-- 価格: **980円（税込）**
-- 対応AI: ChatGPT / Claude / Gemini（無料版でも使えるものを中心に収録）
+### 価格と形式 {#price}
+{% assign sale_via_note = false %}{% if site.note_product_url and site.note_product_url != "" %}{% assign sale_via_note = true %}{% endif %}{% if site.tokushoho_ready and site.product_url != "" %}{% assign sale_via_note = false %}{% endif %}
+
+| 項目 | 内容 |
+|---|---|
+| 価格 | **980円（税込）**・買い切り（追加の料金はありません） |
+| 形式 | PDF（A4・全23ページ）＋コピペ用テキスト版 |
+| 受け取り | {% if sale_via_note %}noteで購入後すぐ、記事の中からダウンロード{% else %}決済後すぐ、完了画面からダウンロード{% endif %} |
+| 対応AI | ChatGPT / Claude / Gemini（無料版でも使えるものを中心に収録） |
+| 返品・返金 | デジタル商品のためお受けしていません（不備は対応します。[くわしく](#refund)） |
+{: .spec-table}
 
 {% if site.product_url and site.product_url != "" and site.tokushoho_ready %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード（<a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>）</span></p>
@@ -123,6 +130,9 @@ A. PDF（スマホ・パソコンで閲覧可）と、コピペ用のテキス�
 
 **Q. 購入後、どうやって受け取りますか？**  
 {% assign via_note = false %}{% if site.note_product_url and site.note_product_url != "" %}{% assign via_note = true %}{% endif %}{% if site.tokushoho_ready and site.product_url != "" %}{% assign via_note = false %}{% endif %}{% unless via_note %}A. 決済が終わるとすぐ、完了画面にPDFとテキスト版のダウンロードリンクが表示されます。お支払いはクレジットカードで、決済には Stripe を利用しています。リンクを閉じてしまったときは、メールでご連絡いただければ再送します。{% else %}A. noteの記事として販売しています。購入するとすぐ、記事の中でPDFとテキスト版（zip）をダウンロードできます。購入した記事はnoteの「購入した記事」からいつでも開けます。お支払い方法はnoteで選べるもの（クレジットカードなど）です。{% endunless %}
+
+**Q. 購入前に中身を確認できますか？**{: #refund}  
+A. 上の[無料サンプル3本](#free-samples)は収録内容をそのまま載せています。50本の題名は[収録一覧](#all-prompts)で、PDFの見た目は「中身はこんな感じです」の画像で確認できます。デジタル商品の性質上、購入後の返品・返金はお受けしていないため、内容を確かめてからご検討ください。ファイルが開けない・ページが欠けているなどの不備があれば、ご連絡いただければ対応します。
 
 **Q. 業種が限られますか？**  
 A. メール・資料・事務など、業種を問わない仕事を中心にしています。【 】に自分の業種や状況を入れて使います。
