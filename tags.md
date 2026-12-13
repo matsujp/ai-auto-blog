@@ -14,7 +14,7 @@ image: /assets/og/tags.png
 {%- assign max = 0 -%}
 {%- for tag in site.tags -%}{%- if tag[1].size > max -%}{%- assign max = tag[1].size -%}{%- endif -%}{%- endfor -%}
 {%- assign sorted = site.tags | sort -%}
-いま困っている仕事のテーマを選ぶと、その記事にジャンプします。
+いま困っている仕事のテーマを選ぶと、その記事にジャンプします。新しい順にすべて見るときは<a href="{{ '/posts/' | relative_url }}">記事一覧</a>へ。
 
 <ul class="tag-cloud">
 {%- for n in (1..max) reversed -%}{%- for tag in sorted -%}{%- if tag[1].size == n %}
