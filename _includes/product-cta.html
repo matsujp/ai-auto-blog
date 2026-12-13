@@ -1,3 +1,6 @@
+{%- comment -%}商品の案内。記事では topic（_data/product_topics.yml のキー）を渡すと、その記事のテーマで使える収録プロンプトを示す。{%- endcomment -%}
+{%- assign cta_topic = nil -%}
+{%- if include.topic -%}{%- assign cta_topic = site.data.product_topics[include.topic] -%}{%- endif -%}
 <aside class="product-cta">
   <div class="product-cta-cover" aria-hidden="true">
     <span class="cover-num">50</span><span class="cover-label">PROMPTS</span>
@@ -6,6 +9,12 @@
     <p class="product-cta-eyebrow">コピペで使える業務プロンプト集</p>
     <p class="product-cta-title">{{ site.product_name }}</p>
     <p class="product-cta-text">メール・資料・営業・SNS・経理・顧客対応・企画の7分野、50本。ChatGPT・Claude・Geminiに対応したPDF＋テキスト版です。</p>
+    {%- if cta_topic %}
+    <div class="product-cta-topic">
+      <p class="product-cta-topic-head">この記事の「{{ cta_topic.label }}」の仕事に使えるプロンプトも{{ cta_topic.count }}本収録</p>
+      <ul class="product-cta-picks">{% for pick in cta_topic.picks %}<li>{{ pick }}</li>{% endfor %}</ul>
+    </div>
+    {%- endif %}
     {%- if site.product_url and site.product_url != "" and site.tokushoho_ready %}
     <a class="btn btn-accent" href="{{ site.product_url }}">980円で購入する</a>
     <a class="btn-link" href="{{ '/products/' | relative_url }}">内容を詳しく見る →</a>
