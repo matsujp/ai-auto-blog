@@ -73,3 +73,4 @@
 - 2026-12-13: ホーム画面・PWA用のアイコン（assets/img/icon-192.png・icon-512.png・icon-maskable-512.png）と site.webmanifest を追加。apple-touch-icon は角まで塗った版に（iOS が角を丸めるため、白い角が出ていた）。作り直しは `node ops/brand/make-icons.js assets/img/logo-mark.svg assets/img`。OGP に og:image:width/height/alt と twitter:image:alt を出力し、og:locale を ja_JP に。構造化データの publisher のロゴは icon-512.png。
 - 2026-12-13: 商品ページの「価格と形式」を表（.spec-table .price-table。スマホでは縦のカード）にし、受け取り方法と返品・返金も載せた。「よくある質問」は開閉式（.faq-list / .faq-item、質問だけを並べて1画面で見渡せる）にし、「スマホだけでも使えますか？」「返品・返金はできますか？」を追加。質問を足すときは products.md の details を1つ増やす。
 - 2026-12-13: 事務の道具箱の告知 E4（消費税：税込から逆算すると1円ずれる）を 2027/1/27、E5（日割りの4つの割り方）を 2/3 の夜に予約（E・Gは1週間に1本までの枠で、空いていた週に入れた）。
+- 2026-12-13: 404 の文中リンク（無料のプロンプト一覧）をボタンに、説明文を93字に。
