@@ -97,17 +97,17 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" li=true text="どの仕事からAIに任せるか（始め方3ステップ）" %}
 </ul>
 
-### 価格と形式 {#price}
-{% assign sale_via_note = false %}{% if site.note_product_url and site.note_product_url != "" %}{% assign sale_via_note = true %}{% endif %}{% if site.tokushoho_ready and site.product_url != "" %}{% assign sale_via_note = false %}{% endif %}
-
+### 価格と形式
+{% assign via_note = false %}{% if site.note_product_url and site.note_product_url != "" %}{% assign via_note = true %}{% endif %}{% if site.tokushoho_ready and site.product_url != "" %}{% assign via_note = false %}{% endif %}
 | 項目 | 内容 |
 |---|---|
-| 価格 | **980円（税込）**・買い切り（追加の料金はありません） |
+| 価格 | **980円（税込）**・買い切り |
+| 内容 | 7分野・50本のプロンプト、すべての土台になる「基本の型」と使う前の注意点 |
 | 形式 | PDF（A4・全23ページ）＋コピペ用テキスト版 |
-| 受け取り | {% if sale_via_note %}noteで購入後すぐ、記事の中からダウンロード{% else %}決済後すぐ、完了画面からダウンロード{% endif %} |
 | 対応AI | ChatGPT / Claude / Gemini（無料版でも使えるものを中心に収録） |
-| 返品・返金 | デジタル商品のためお受けしていません（不備は対応します。[くわしく](#refund)） |
-{: .spec-table}
+| 受け取り | {% if via_note %}noteの記事内でPDFとテキスト版（zip）をすぐにダウンロード{% else %}決済が終わるとすぐ、完了画面からPDFとテキスト版をダウンロード{% endif %} |
+| 返品・返金 | デジタル商品のため、購入後の返品・返金はお受けしていません（商品に不備がある場合はご連絡ください） |
+{: .spec-table .price-table}
 
 {% if site.product_url and site.product_url != "" and site.tokushoho_ready %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード（<a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>）</span></p>
@@ -119,26 +119,48 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 
 ### よくある質問
 
-**Q. 無料版のChatGPTでも使えますか？**  
+<div class="faq-list">
+<details class="faq-item"><summary>Q. 無料版のChatGPTでも使えますか？</summary><div class="faq-a" markdown="1">
+
 A. はい。無料版でも使えるものを中心に収録しています。ファイルの読み込みなど一部の機能は、各サービスのプランによって使えない場合があります。
 
-**Q. AIを使ったことがなくても大丈夫ですか？**  
+</div></details>
+<details class="faq-item"><summary>Q. AIを使ったことがなくても大丈夫ですか？</summary><div class="faq-a" markdown="1">
+
 A. コピーして【 】を書き換えるだけの形にしています。冒頭に、すべてのプロンプトの土台になる「基本の型」と、使う前に守ってほしい注意点をまとめています。
 
-**Q. どんな形式で届きますか？**  
+</div></details>
+<details class="faq-item"><summary>Q. どんな形式で届きますか？</summary><div class="faq-a" markdown="1">
+
 A. PDF（スマホ・パソコンで閲覧可）と、コピペ用のテキスト版です。テキスト版にもPDFと同じ「使う場面」と「コツ」が入っていて、コピーする範囲に目印を付けています。PDFからのコピーは改行が崩れることがあるので、使うときはテキスト版が便利です。
 
-**Q. 購入後、どうやって受け取りますか？**  
-{% assign via_note = false %}{% if site.note_product_url and site.note_product_url != "" %}{% assign via_note = true %}{% endif %}{% if site.tokushoho_ready and site.product_url != "" %}{% assign via_note = false %}{% endif %}{% unless via_note %}A. 決済が終わるとすぐ、完了画面にPDFとテキスト版のダウンロードリンクが表示されます。お支払いはクレジットカードで、決済には Stripe を利用しています。リンクを閉じてしまったときは、メールでご連絡いただければ再送します。{% else %}A. noteの記事として販売しています。購入するとすぐ、記事の中でPDFとテキスト版（zip）をダウンロードできます。購入した記事はnoteの「購入した記事」からいつでも開けます。お支払い方法はnoteで選べるもの（クレジットカードなど）です。{% endunless %}
+</div></details>
+<details class="faq-item"><summary>Q. 購入後、どうやって受け取りますか？</summary><div class="faq-a" markdown="1">
 
-**Q. 購入前に中身を確認できますか？**{: #refund}  
-A. 上の[無料サンプル3本](#free-samples)は収録内容をそのまま載せています。50本の題名は[収録一覧](#all-prompts)で、PDFの見た目は「中身はこんな感じです」の画像で確認できます。デジタル商品の性質上、購入後の返品・返金はお受けしていないため、内容を確かめてからご検討ください。ファイルが開けない・ページが欠けているなどの不備があれば、ご連絡いただければ対応します。
+{% unless via_note %}A. 決済が終わるとすぐ、完了画面にPDFとテキスト版のダウンロードリンクが表示されます。お支払いはクレジットカードで、決済には Stripe を利用しています。リンクを閉じてしまったときは、メールでご連絡いただければ再送します。{% else %}A. noteの記事として販売しています。購入するとすぐ、記事の中でPDFとテキスト版（zip）をダウンロードできます。購入した記事はnoteの「購入した記事」からいつでも開けます。お支払い方法はnoteで選べるもの（クレジットカードなど）です。{% endunless %}
 
-**Q. 業種が限られますか？**  
+</div></details>
+<details class="faq-item"><summary>Q. スマホだけでも使えますか？</summary><div class="faq-a" markdown="1">
+
+A. はい。PDFはスマホでも読めます。テキスト版からプロンプトをコピーして、スマホのChatGPT・Claude・Geminiのアプリにそのまま貼り付けて使えます。
+
+</div></details>
+<details class="faq-item"><summary>Q. 返品・返金はできますか？</summary><div class="faq-a" markdown="1">
+
+A. デジタル商品の性質上、購入後の返品・返金はお受けしていません。商品に不備がある場合はご連絡ください。購入前に、上の無料サンプル3本と収録50本の一覧で中身をご確認いただけます。
+
+</div></details>
+<details class="faq-item"><summary>Q. 業種が限られますか？</summary><div class="faq-a" markdown="1">
+
 A. メール・資料・事務など、業種を問わない仕事を中心にしています。【 】に自分の業種や状況を入れて使います。
 
-**Q. 向いていないのはどんな人ですか？**  
+</div></details>
+<details class="faq-item"><summary>Q. 向いていないのはどんな人ですか？</summary><div class="faq-a" markdown="1">
+
 A. すでに自分用のプロンプトを使いこなしている方や、特定の業種に特化した文例だけがほしい方には物足りない可能性があります。上の無料サンプルで内容を確認してからご検討ください。
+
+</div></details>
+</div>
 
 ### ご注意
 - AIの出力内容は必ずご自身で確認してからお使いください。
