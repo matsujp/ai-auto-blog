@@ -71,3 +71,4 @@
 - 2026-12-13: 朝の投稿は「今日公開される記事」を告知すると明記（予約記事を書いた日に未公開URLを投稿しないため）。12/13 朝は総合記事を告知し、記事は 12/17 の行（プロンプトの書き方）を予約で作成。
 - 2026-12-13: OGP画像（assets/og/・og-default.png）を画質そのまま（可逆）で軽くした（11枚の合計2.8MB→1.6MB、og-default 686KB→265KB。Bluesky のリンクカードの上限1MBにも余裕）。make-og.js・make-og-product.js は書き出し後に `scripts/optimize-png.py` を自動で呼ぶ。ops/brand で画像を作り直したら `python3 scripts/optimize-png.py assets/img/og-default.png` を実行。
 - 2026-12-13: ホーム画面・PWA用のアイコン（assets/img/icon-192.png・icon-512.png・icon-maskable-512.png）と site.webmanifest を追加。apple-touch-icon は角まで塗った版に（iOS が角を丸めるため、白い角が出ていた）。作り直しは `node ops/brand/make-icons.js assets/img/logo-mark.svg assets/img`。OGP に og:image:width/height/alt と twitter:image:alt を出力し、og:locale を ja_JP に。構造化データの publisher のロゴは icon-512.png。
+- 2026-12-13: 商品ページの「価格と形式」を表（.spec-table .price-table。スマホでは縦のカード）にし、受け取り方法と返品・返金も載せた。「よくある質問」は開閉式（.faq-list / .faq-item、質問だけを並べて1画面で見渡せる）にし、「スマホだけでも使えますか？」「返品・返金はできますか？」を追加。質問を足すときは products.md の details を1つ増やす。
