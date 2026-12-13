@@ -128,7 +128,7 @@ br.pc { display: inline; }
 .share-title { margin: 0 0 10px; font-weight: 700; font-size: .95em; color: $ink; }
 .share-links { list-style: none; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .share-links li { margin: 0; }
-.share-links a { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid $line; border-radius: 999px; background: #fff; color: $ink; font-weight: 700; font-size: .92em; text-decoration: none; white-space: nowrap; }
+.share-links a { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 6px 16px; line-height: 1.4; border: 1px solid $line; border-radius: 999px; background: #fff; color: $ink; font-weight: 700; font-size: .92em; text-decoration: none; white-space: nowrap; }
 .share-links a:hover { border-color: $teal; color: $teal-dark; background: $teal-soft; }
 @media screen and (max-width: 480px) {
   .share-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -352,3 +352,17 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .related-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .related-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78em; font-weight: 400; color: $grey-color; line-height: 1.5; }
 .related-meta .chip { margin: 0; }
+
+/* 記事一覧（/posts/）：テーマ別の見出し・テーマへのジャンプ、トップの「すべての記事を見る」 */
+.latest-more { text-align: center; margin: -16px 0 40px; }
+.theme-nav ul { list-style: none; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-nav li { margin: 0; line-height: 1.4; }
+.theme-nav a { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 6px 16px; line-height: 1.4; border: 1px solid $line; border-radius: 999px; background: #fff; color: $ink; font-weight: 700; font-size: .92em; text-decoration: none; transition: border-color .15s, background .15s; }
+.theme-nav a:hover { border-color: $teal; background: $teal-soft; }
+.theme-nav .theme-count { font-size: .8em; color: $teal; background: $teal-soft; border-radius: 999px; padding: 1px 8px; }
+.post-content .theme-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: .4em; }
+.theme-title .theme-count { flex: none; font-size: .58em; font-weight: 700; color: $teal-dark; }
+.post-content .theme-desc { color: $grey-color; font-size: .92em; margin-bottom: 16px; }
+.theme-section .post-grid { margin-bottom: 8px; }
+.theme-section .post-card-title { font-size: 1.02em; }
+@media screen and (max-width: 720px) { .theme-nav a { padding: 8px 12px; font-size: .88em; } }

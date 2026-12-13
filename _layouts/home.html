@@ -44,15 +44,11 @@ layout: default
 <section id="latest" class="latest">
   <h2 class="section-title">新着記事</h2>
   <div class="post-grid">
-    {%- for post in site.posts -%}
-    <a class="post-card" href="{{ post.url | relative_url }}">
-      <span class="post-card-meta">{{ post.date | date: site.minima.date_format }}{% if post.tags.first %}<span class="chip">{{ post.tags.first }}</span>{% endif %}</span>
-      <span class="post-card-title">{{ post.title | escape }}</span>
-      <span class="post-card-desc">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 160 }}</span>
-      <span class="post-card-more">読む →</span>
-    </a>
+    {%- for post in site.posts limit: 6 -%}
+    {% include post-card.html post=post %}
     {%- endfor -%}
   </div>
+  <p class="latest-more"><a class="btn btn-ghost" href="{{ '/posts/' | relative_url }}">テーマ別にすべての記事を見る（{{ site.posts.size }}本）</a></p>
 </section>
 
 {% include product-cta.html %}
