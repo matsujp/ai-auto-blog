@@ -89,3 +89,4 @@
 - 2026-12-13: 記事末の商品カード（_includes/product-cta.html）も販売開始前は「近日販売開始・お知らせはBlueskyで」と表示（商品ページのヒーローと同じ導線。販売開始後は自動で購入ボタンに切り替わる）。
 - 2026-12-13: 構造化データのページ種別：サイト紹介は AboutPage、一覧ページ（/posts/・/tags/・/prompts/・カテゴリ theme-*.md）は CollectionPage（front matter の `seo: type:`）。カテゴリページを足すときはコピー元の seo: ごと写す。
 - 2026-12-13: 記事一覧 /posts/ とカテゴリ別の一覧 /posts/<id>/ に ItemList の構造化データ（`_includes/itemlist-ld.html`。表示と同じ順で記事URLを並べる。記事が0本のカテゴリは出さない）。
+- 2026-12-13: 無料のプロンプト一覧 /prompts/ に「プロンプトの使い方」と「よくある質問」（開閉式、FAQPage の構造化データは prompts.md 内で faq-ld.html に渡す）。リスト内で [ ] を書くときは `\[ \]`（行頭だとチェックボックスになる）。

@@ -49,6 +49,14 @@ seo:
 {%- endif -%}
 {% endfor %}
 
+## プロンプトの使い方
+
+1. 上の一覧から、いまの仕事に近いプロンプトを選ぶ（記事の中のそのプロンプトへ移動します）
+2. コピーボタンでコピーし、ChatGPT・Claude・Gemini などの入力欄に貼る
+3. \[ \] の中を自分の状況に書き換えて送る。出てきた文章は、事実・金額・日付・言葉づかいを読み直してから使う
+
+書き換え方のコツは「立場・読み手・目的・形式」の4つを入れることです。{% include post-link.html slug="prompt-kakikata-kotsu" before="詳しくは" text="プロンプトの書き方のコツ" after="で、例つきで紹介しています。" %}
+
 ## プロンプト集の無料サンプル
 
 有料のプロンプト集「{{ site.product_name }}」に収録している50本のうち、3本（支払い・納期の催促／文章の校正／よくある質問づくり）を商品ページで無料公開しています。
@@ -69,5 +77,15 @@ seo:
 <li><a href="{{ site.jimu_toolbox.url }}tools/withholding/">源泉徴収税を計算する</a></li>
 </ul>
 {%- endif %}
+
+## よくある質問
+
+{% capture prompts_faq %}<div class="faq-list">
+<details class="faq-item"><summary>Q. 無料で使えますか？</summary><div class="faq-a"><p>A. はい。この一覧のプロンプトはすべて無料で、登録もいりません。ChatGPT などのサービスを無料プランで使えるかどうかは、各サービスの公式情報で確認してください。</p></div></details>
+<details class="faq-item"><summary>Q. ChatGPT以外でも使えますか？</summary><div class="faq-a"><p>A. 使えます。Claude・Gemini・Copilot など、文章で指示するサービスなら同じようにコピーして使えます。答えの書きぶりはサービスによって少し変わります。</p></div></details>
+<details class="faq-item"><summary>Q. 取引先の名前や金額を入れても大丈夫ですか？</summary><div class="faq-a"><p>A. 名前・連絡先・金額などは「[取引先A]」のように伏せて入力し、送る前に自分で書き戻すのが安全です。入力した内容を学習に使わない設定があるかなど、各サービスの設定と社内のルールも確認してください。</p></div></details>
+<details class="faq-item"><summary>Q. 出てきた文章をそのまま送ってもいいですか？</summary><div class="faq-a"><p>A. 送る前に必ず読み直してください。日付・金額・名前の間違いや、事実と違う内容が入ることがあります。特に金額の計算は、計算ツールや表計算ソフトで確かめるのが確実です。</p></div></details>
+</div>{% endcapture %}{{ prompts_faq }}
+{% include faq-ld.html html=prompts_faq %}
 
 <small>※ 掲載しているプロンプトは {{ total }} 本です（記事の公開にあわせて自動で増えます）。各サービスの料金・機能は公式情報で確認してください。</small>
