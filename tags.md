@@ -1,10 +1,10 @@
 ---
 layout: page
-title: テーマ別の記事一覧
+title: カテゴリ・タグ別の記事一覧
 permalink: /tags/
-og_title: メール・事務・議事録など、テーマ別に記事を探す
-og_tag: テーマ別
-description: "時短ラボの記事を、メール・見積と請求・議事録・プロンプトの書き方などのテーマ別にまとめた一覧です。ひとり社長・個人事業主の、いま困っている仕事から読みたい記事を探せます。"
+og_title: カテゴリ・タグで探す｜メール・事務・議事録・プロンプトの書き方
+og_tag: カテゴリ・タグ
+description: "時短ラボの記事を、メール・資料・見積と請求などのカテゴリと、議事録・催促・プロンプトの書き方などのタグ別にまとめた一覧です。ひとり社長・個人事業主の、いま困っている仕事から読みたい記事を探せます。"
 image: /assets/og/tags.png
 ---
 {%- comment -%}
@@ -14,7 +14,11 @@ image: /assets/og/tags.png
 {%- assign max = 0 -%}
 {%- for tag in site.tags -%}{%- if tag[1].size > max -%}{%- assign max = tag[1].size -%}{%- endif -%}{%- endfor -%}
 {%- assign sorted = site.tags | sort -%}
-いま困っている仕事のテーマを選ぶと、その記事にジャンプします。新しい順にすべて見るときは<a href="{{ '/posts/' | relative_url }}">記事一覧</a>へ。
+大きな分類で探すときはカテゴリ、もっと細かいキーワードで探すときはタグを選んでください。新しい順にすべて見るときは<a href="{{ '/posts/' | relative_url }}">記事一覧</a>へ。
+
+{% include theme-nav.html %}
+
+<p class="theme-nav-title">タグから探す</p>
 
 <ul class="tag-cloud">
 {%- for n in (1..max) reversed -%}{%- for tag in sorted -%}{%- if tag[1].size == n %}

@@ -5,7 +5,7 @@ layout: default
 {%- assign t = site.data.themes | where: "id", page.theme_id | first -%}
 <article class="post page theme-page">
   <header class="post-header">
-    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › カテゴリ</p>
+    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › <a href="{{ '/tags/' | relative_url }}">カテゴリ</a></p>
     <h1 class="post-title">{{ page.heading | default: page.title | escape }}</h1>
   </header>
   <div class="post-content">
@@ -21,7 +21,7 @@ layout: default
     {%- if n > 0 %}
     <div class="post-grid">{{ cards }}</div>
     {%- else %}
-    <p>このテーマの記事は準備中です。<a href="{{ '/posts/' | relative_url }}">すべての記事</a>からどうぞ。</p>
+    <p>このカテゴリの記事は準備中です。<a href="{{ '/posts/' | relative_url }}">すべての記事</a>からどうぞ。</p>
     {%- endif %}
     <ul class="prompt-links">
       <li><a href="{{ '/prompts/' | relative_url }}">記事のプロンプトだけを一覧で見る（無料）</a></li>
