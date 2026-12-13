@@ -18,3 +18,17 @@
     pre.appendChild(b);
   });
 })();
+
+// ページ内リンクの行き先が折りたたみ（details）なら開いてから移動する（例：商品ページの「残り47本の一覧を見る」）
+(function () {
+  function openTarget(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTarget(a.getAttribute('href'));
+  });
+  openTarget(location.hash);
+})();
