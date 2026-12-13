@@ -1,0 +1,4 @@
+{%- comment -%}記事 include.post のカテゴリ名のチップ（_data/themes.yml の chip、なければ name）。記事カードと「あわせて読みたい」で使う{%- endcomment -%}
+{%- include theme-of.html post=include.post -%}
+{%- assign chip_theme = site.data.themes | where: "id", theme_hit | first -%}
+{%- if chip_theme -%}<span class="chip">{{ chip_theme.chip | default: chip_theme.name }}</span>{%- endif -%}
