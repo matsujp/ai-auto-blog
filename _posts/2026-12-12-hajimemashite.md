@@ -22,6 +22,7 @@ ChatGPT・Claude・Geminiといったツールは、使い方の「型」を知�
 {% include post-link.html slug="claude-shigoto-tsukaikata" li=true %}
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true %}
 {% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true %}
+{% include post-link.html slug="prompt-kakikata-kotsu" li=true %}
 </ul>
 
 ## このサイトの使い方

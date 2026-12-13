@@ -125,6 +125,9 @@ AIの要約は便利ですが、そのまま共有するのは危険です。最
 
 {% include post-link.html slug="ai-gyomu-kouritsuka-kojin-jigyonushi" before="議事録以外にどの仕事をAIに任せるか迷ったら、" text="個人事業主のAI業務効率化：まず任せる5つの仕事" after="も参考にしてください。" %}
 
+{% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" before="会議で決まった見積もりや請求の連絡は、" text="見積書・請求の事務を効率化するプロンプト" after="で下書きできます。" %}
+
+
 メール・資料作成・顧客対応など、7分野のプロンプトを50本まとめたPDFもあります。収録内容から3本を無料サンプルとして公開しているので、まずはそちらから試してみてください。
 
 {% include product-cta.html %}
