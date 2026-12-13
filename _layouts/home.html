@@ -48,7 +48,7 @@ layout: default
     {% include post-card.html post=post %}
     {%- endfor -%}
   </div>
-  <p class="latest-more"><a class="btn btn-ghost" href="{{ '/posts/' | relative_url }}">記事一覧を見る（全{{ site.posts.size }}本）</a></p>
+  <p class="latest-more"><a class="btn btn-ghost" href="{{ '/posts/' | relative_url }}">記事一覧を見る（全{{ site.posts.size }}本）</a><a class="btn btn-ghost" href="{{ '/tags/' | relative_url }}">テーマから探す</a></p>
 </section>
 
 {% include product-cta.html %}
