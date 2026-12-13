@@ -60,6 +60,24 @@ def facets(text):
     return out
 
 
+def remote_og_image(url):
+    """ページの og:image を取得（1MB以下）。失敗したら (None, None)。"""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            html = r.read(300000).decode("utf-8", "replace")
+        m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html) or \
+            re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html)
+        if not m:
+            return None, None
+        with urllib.request.urlopen(urllib.parse.urljoin(url, m.group(1)), timeout=30) as r:
+            data, ctype = r.read(), r.headers.get_content_type()
+        if len(data) > 1000000 or not ctype.startswith("image/"):
+            return None, None
+        return data, ctype
+    except Exception:
+        return None, None
+
+
 def post(text, link=None, title=None, desc=None):
     if len(text) > 300:
         sys.exit(f"text too long ({len(text)} > 300 chars)")
@@ -71,14 +89,21 @@ def post(text, link=None, title=None, desc=None):
         rec["facets"] = f
     if link:
         ext = {"uri": link, "title": title or "", "description": desc or ""}
-        # 記事ごとのOGP画像（scripts/make-og.js で作成）を優先し、無ければサイト共通の画像
-        slug = urllib.parse.urlparse(link).path.rstrip("/").split("/")[-1]
-        thumb = os.path.join(ROOT, "assets", "og", slug + ".png")
-        if not slug or not os.path.exists(thumb):
-            thumb = os.path.join(ROOT, "assets", "img", "og-default.png")
-        if os.path.exists(thumb):
-            req = urllib.request.Request(PDS + "com.atproto.repo.uploadBlob", data=open(thumb, "rb").read(), method="POST")
-            req.add_header("Content-Type", "image/png")
+        img, ctype = None, "image/png"
+        if not link.startswith("https://matsujp.github.io/jitan-lab/"):
+            # 他サイト（事務の道具箱など）へのリンクは、そのページの og:image を使う
+            img, ctype = remote_og_image(link)
+        if img is None:
+            # 記事ごとのOGP画像（scripts/make-og.js で作成）を優先し、無ければサイト共通の画像
+            slug = urllib.parse.urlparse(link).path.rstrip("/").split("/")[-1]
+            thumb = os.path.join(ROOT, "assets", "og", slug + ".png")
+            if not slug or not os.path.exists(thumb):
+                thumb = os.path.join(ROOT, "assets", "img", "og-default.png")
+            if os.path.exists(thumb):
+                img = open(thumb, "rb").read()
+        if img:
+            req = urllib.request.Request(PDS + "com.atproto.repo.uploadBlob", data=img, method="POST")
+            req.add_header("Content-Type", ctype)
             req.add_header("Authorization", "Bearer " + tok)
             with urllib.request.urlopen(req, timeout=60) as r:
                 ext["thumb"] = json.load(r)["blob"]
