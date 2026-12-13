@@ -244,6 +244,8 @@ br.pc { display: inline; }
 
 /* 日本語の見出しを文節で折り返す（対応ブラウザのみ） */
 h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { word-break: auto-phrase; }
+// 最後の行に「3選」など1語だけ残る折り返しを防ぐ（記事タイトルの h1 は balance のまま）
+.post-card-title, .related-title, .product-cta-title, .post-content h2, .post-content h3 { text-wrap: pretty; }
 
 /* minima の .highlighter-rouge .highlight { background:#eef } が濃い背景を上書きし、文字が読めなくなるのを防ぐ */
 .post-content .highlighter-rouge .highlight, .post-content pre.highlight { background: #0b1f1d; color: #e2f5ef; border-radius: 14px; }
