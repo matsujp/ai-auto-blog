@@ -1,4 +1,4 @@
-{%- comment -%} 同じタグが多い記事を最大3件表示。足りなければ新しい記事で補う。 {%- endcomment -%}
+{%- comment -%} 同じタグが多い記事を最大3件表示。足りなければ新しい記事で補う（お知らせの記事は最後）。 {%- endcomment -%}
 {%- assign shown = 0 -%}
 {%- assign picked = "" -%}
 <aside class="related-posts">
@@ -19,14 +19,18 @@
       {%- endif -%}
     {%- endfor -%}
   {%- endfor -%}
+  {%- comment -%} 補うときは、仕事の記事を先に。サイトのお知らせ（カテゴリ other）は最後 {%- endcomment -%}
+  {%- for pass in (1..2) -%}
   {%- for post in site.posts -%}
     {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
     {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
     {%- assign key = post.url | append: "|" -%}
     {%- if picked contains key -%}{%- continue -%}{%- endif -%}
+    {%- if pass == 1 -%}{%- include theme-of.html post=post -%}{%- if theme_hit == "other" -%}{%- continue -%}{%- endif -%}{%- endif -%}
     <li><a href="{{ post.url | relative_url }}"><span class="related-body"><span class="related-title">{{ post.title | escape }}</span><span class="related-meta">{{ post.date | date: site.minima.date_format }}{% include category-chip.html post=post %}</span></span></a></li>
     {%- assign shown = shown | plus: 1 -%}
     {%- assign picked = picked | append: key -%}
+  {%- endfor -%}
   {%- endfor -%}
   </ul>
   <p class="related-more"><a href="{{ '/products/' | relative_url }}">業務プロンプト集「{{ site.product_name }}」を見る</a></p>
