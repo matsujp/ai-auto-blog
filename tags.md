@@ -1,0 +1,39 @@
+---
+layout: page
+title: テーマ別の記事一覧
+permalink: /tags/
+og_title: メール・事務・議事録など、テーマ別に記事を探す
+og_tag: テーマ別
+description: "時短ラボの記事を、メール・見積と請求・議事録・プロンプトの書き方などのテーマ別にまとめた一覧です。ひとり社長・個人事業主の、いま困っている仕事から読みたい記事を探せます。"
+image: /assets/og/tags.png
+---
+{%- comment -%}
+タグ（記事の front matter の tags:）ごとに記事をまとめる。記事数の多いタグから順に並べる。
+公開日前の記事は site.tags に入らないので、公開日が来ると自動でここに載る。
+{%- endcomment -%}
+{%- assign max = 0 -%}
+{%- for tag in site.tags -%}{%- if tag[1].size > max -%}{%- assign max = tag[1].size -%}{%- endif -%}{%- endfor -%}
+{%- assign sorted = site.tags | sort -%}
+いま困っている仕事のテーマを選ぶと、その記事にジャンプします。
+
+<ul class="tag-cloud">
+{%- for n in (1..max) reversed -%}{%- for tag in sorted -%}{%- if tag[1].size == n %}
+<li><a href="#{{ tag[0] | slugify: 'raw' }}">{{ tag[0] }}<span class="tag-count">{{ n }}</span></a></li>
+{%- endif -%}{%- endfor -%}{%- endfor %}
+</ul>
+
+{% for n in (1..max) reversed -%}{%- for tag in sorted -%}{%- if tag[1].size == n %}
+<section class="tag-section" id="{{ tag[0] | slugify: 'raw' }}">
+<h2 class="tag-title">{{ tag[0] }}<span class="tag-count">{{ n }}本</span></h2>
+<ul class="prompt-links">
+{%- for p in tag[1] %}
+<li><a href="{{ p.url | relative_url }}"><span>{{ p.title }}<span class="tag-date">{{ p.date | date: "%Y年%-m月%-d日" }}</span></span></a></li>
+{%- endfor %}
+</ul>
+</section>
+{%- endif -%}{%- endfor -%}{%- endfor %}
+
+<p class="hero-actions">
+  <a class="btn btn-primary" href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>
+  <a class="btn btn-ghost" href="{{ '/products/' | relative_url }}">プロンプト集を見る</a>
+</p>
