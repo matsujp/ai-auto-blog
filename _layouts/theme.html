@@ -29,12 +29,16 @@ front matter に sister_cta: true があれば、一覧の下に姉妹サイト�
     {%- if n > 0 %}
     <div class="post-grid">{{ cards }}</div>
     {%- else %}
-    <p>このカテゴリの記事は順次公開します。それまでは<a href="{{ '/posts/' | relative_url }}">すべての記事</a>や、下の無料のプロンプト一覧からどうぞ。</p>
+    <p>このカテゴリの記事は順次公開します。それまでは、新しい記事や下の無料のプロンプト一覧からどうぞ。</p>
+    {%- comment -%}記事がまだないカテゴリは、お知らせを除いた新しい記事を3本まで出して行き止まりにしない{%- endcomment -%}
+    {%- assign shown = 0 %}
+    <div class="post-grid">{%- for post in site.posts -%}{%- if shown >= 3 -%}{%- break -%}{%- endif -%}{%- include theme-of.html post=post -%}{%- if theme_hit != "other" -%}{%- assign shown = shown | plus: 1 -%}{% include post-card.html post=post %}{%- endif -%}{%- endfor -%}</div>
     {%- endif %}
     {%- if page.sister_cta %}
     {% include sister-cta.html %}
     {%- endif %}
     <ul class="prompt-links">
+      {%- if n == 0 %}<li><a href="{{ '/posts/' | relative_url }}">すべての記事を見る（新しい順）</a></li>{%- endif %}
       <li><a href="{{ '/prompts/' | relative_url }}">記事のプロンプトだけを一覧で見る（無料）</a></li>
     </ul>
     {% include theme-nav.html current=page.theme_id %}
