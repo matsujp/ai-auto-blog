@@ -27,6 +27,9 @@ image: /assets/og/chatgpt-email-reply-prompts.png
 
 結論は必ず自分で決めてから渡してください。AIは文章を整えるのは得意ですが、判断まで任せると無難で曖昧な文面になりがちです。
 
+{% include post-link.html slug="prompt-kakikata-kotsu" before="メール以外の仕事でも使える頼み方の基本は、" text="プロンプトの書き方のコツ（4つの要素とコピペ用の型）" after="で詳しく紹介しています。" %}
+
+
 ## プロンプト1：受信メールへの返信文を作る
 
 一番よく使う型です。相手のメールを貼り付け、返事の方向性だけを伝えます。
