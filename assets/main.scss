@@ -358,3 +358,17 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .archive-lead { margin-bottom: 28px; }
 .archive-month { margin-bottom: 8px; }
 .archive-count { margin-left: 10px; font-size: .6em; font-weight: 700; color: $grey-color; vertical-align: middle; }
+/* テーマ別の記事一覧（/tags/）と記事末の「この記事のテーマ」。タグのリンクはスマホでも押しやすい高さ（44px）に */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 32px; }
+.tag-cloud li { margin: 0; }
+.tag-cloud a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border-radius: 999px; background: $teal-soft; color: $teal-dark; font-weight: 700; text-decoration: none; line-height: 1.4; }
+.tag-cloud a:hover { background: darken($teal-soft, 4%); text-decoration: none; }
+.tag-count { display: inline-block; font-size: .75em; font-weight: 700; color: $teal; background: #fff; border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; }
+.tag-cloud .tag-count { margin-left: 0; }
+.tag-section { scroll-margin-top: 80px; margin-bottom: 28px; }
+.tag-title { font-size: 1.25em; display: flex; align-items: center; }
+.tag-title .tag-count { background: $teal-soft; }
+.tag-date { display: block; font-size: .78em; font-weight: 400; color: $grey-color; }
+.post-topics { margin: 32px 0 0; }
+.post-topics-title { font-size: .85em; font-weight: 700; color: $grey-color; margin: 0 0 8px; }
+.post-topics .tag-cloud { margin-bottom: 0; }
