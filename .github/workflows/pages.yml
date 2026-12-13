@@ -4,8 +4,13 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # 毎日 0:07 JST（15:07 UTC）に再ビルドし、日付の来た予約記事を公開する
+    # 毎日 0:07 JST（15:07 UTC）に再ビルドし、日付の来た予約記事を公開する。
+    # GitHub の定時実行は混雑時に数時間遅れたり飛ばされたりする（2026-12-13 は約15時間遅れ、12-14 は0:50時点で未実行）。
+    # 朝のBluesky告知（7:41）までに確実に公開されるよう、予備の時刻を3つ置く（公開済みなら中身は同じで無害）
     - cron: "7 15 * * *"
+    - cron: "41 16 * * *"
+    - cron: "23 18 * * *"
+    - cron: "53 20 * * *"
 permissions:
   contents: read
   pages: write
@@ -39,4 +44,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: python3 scripts/indexnow.py ${{ github.event_name == 'schedule' && 'schedule' || format('push {0} {1}', github.event.before, github.sha) }}
+      - run: python3 scripts/indexnow.py ${{ github.event_name != 'push' && 'schedule' || format('push {0} {1}', github.event.before, github.sha) }}
