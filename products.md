@@ -87,9 +87,10 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 <p class="sample-more"><span>ここまでが収録50本のうちの3本です。同じ形で、7分野の仕事をカバーしています。</span><a class="btn btn-ghost" href="#all-prompts">残り47本の一覧を見る</a></p>
 
 ### 使い方は記事でも紹介しています
-収録している型の考え方や使うときの注意点は、ブログ記事で無料で読めます。記事で公開しているプロンプトは[無料のプロンプト一覧]({{ '/prompts/' | relative_url }})にまとめています。
+収録している型の考え方や使うときの注意点は、ブログ記事で無料で読めます。記事で公開しているプロンプトは無料のプロンプト一覧にまとめています。
 
-<ul>
+<ul class="prompt-links">
+<li><a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a></li>
 {% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="メール返信（返信・お断り・催促）のプロンプト" %}
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="議事録の要約（メモや文字起こしから共有メールまで）" %}
 {% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" li=true text="見積書・請求まわりの事務（送付文・内訳・経費メモ）" %}
@@ -106,7 +107,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% elsif site.note_product_url and site.note_product_url != "" %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a><span>PDF＋テキスト版・お支払いと受け取りはnoteで行います（購入後すぐにダウンロード）</span></p>
 {% else %}
-<div class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span class="buy-box-note">販売開始のお知らせを受け取る</span><span class="presale-follow"><a class="btn btn-ghost" href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでフォロー</a><a class="btn btn-ghost" href="https://feedly.com/i/subscription/feed%2F{{ '/feed.xml' | absolute_url | url_encode }}" rel="noopener" target="_blank">Feedlyで購読（RSS）</a></span><span>それまでは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>をどうぞ</span></div>
+<div class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span class="buy-box-note">販売開始のお知らせを受け取る</span><span class="presale-follow"><a class="btn btn-ghost" href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでフォロー</a><a class="btn btn-ghost" href="{% include feedly-url.html %}" rel="noopener" target="_blank">Feedlyで購読（RSS）</a></span><span>それまでは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>をどうぞ</span></div>
 {% endif %}
 
 ### よくある質問
