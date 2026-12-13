@@ -86,3 +86,4 @@
 - 2026-12-13: 記事末の商品案内に、記事のテーマで使える収録プロンプト（本数と3本の例）を表示（`{% include product-cta.html topic="mail" %}`、データは _data/product_topics.yml。商品の収録内容を変えたらここも直す）。
 - 2026-12-13: カテゴリ別の記事一覧（/posts/mail/・docs/・jimu/・basics/）を追加（/tags/ はタグ単位、こちらは検索の入口になるカテゴリ単位のページ。名前は「カテゴリ」で統一）。記事のテーマは `_data/themes.yml` の順に tags で自動判定（front matter の `theme_id:` が優先）。ページはリポジトリ直下の theme-<id>.md（layout: theme）。記事ページのパンくずを ホーム › 記事一覧 › カテゴリ › 記事 に（カテゴリページがあるとき）、/posts/ とカテゴリページに「カテゴリから探す」、トップのテーマの入口もカテゴリページへ。パンくずの構造化データは トップ › カテゴリ › 記事。営業・SNS や顧客対応の記事が公開されたら theme-sales.md / theme-support.md をコピーで足し、`node scripts/make-og.js` でOGPを作る。
 - 2026-12-13: 記事末の商品カード（_includes/product-cta.html）も販売開始前は「近日販売開始・お知らせはBlueskyで」と表示（商品ページのヒーローと同じ導線。販売開始後は自動で購入ボタンに切り替わる）。
+- 2026-12-13: 構造化データのページ種別：サイト紹介は AboutPage、一覧ページ（/posts/・/tags/・/prompts/・カテゴリ theme-*.md）は CollectionPage（front matter の `seo: type:`）。カテゴリページを足すときはコピー元の seo: ごと写す。

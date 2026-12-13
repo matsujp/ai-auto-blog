@@ -6,6 +6,8 @@ og_title: 仕事で使えるChatGPTプロンプト一覧：メール・議事録
 og_tag: 無料・登録不要
 description: "ひとり社長・個人事業主向け。メール返信・お断り・催促、議事録の要約、見積書の送付文、資料の骨子づくりなど、時短ラボの記事で無料公開しているプロンプト（AIへの指示文）の一覧。ChatGPT・Claude・Geminiにコピペで使えます。"
 image: /assets/og/prompts.png
+seo:
+  type: CollectionPage
 ---
 {%- comment -%}
 記事の本文から自動で一覧を作る。拾う見出しは次の2つの型（朝タスクの記事の型と同じ）：
