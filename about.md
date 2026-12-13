@@ -20,6 +20,7 @@ image: /assets/og/about.png
 {% include post-link.html slug="chatgpt-email-reply-prompts" li=true text="ChatGPTでメール返信を時短するプロンプト3選" %}
 {% include post-link.html slug="claude-shigoto-tsukaikata" li=true text="Claudeの使い方：仕事での始め方と活用法" %}
 {% include post-link.html slug="ai-gijiroku-youyaku-prompt" li=true text="AIで議事録を要約するプロンプト3選" %}
+{% include post-link.html slug="prompt-kakikata-kotsu" li=true text="プロンプトの書き方のコツ：仕事で使える4つの要素" %}
 </ul>
 
 ## 記事を探す・更新を受け取る
