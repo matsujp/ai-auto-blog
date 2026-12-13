@@ -352,3 +352,9 @@ h1, h2, h3, .post-title, .post-card-title, .product-cta-title, .product-title { 
 .related-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .related-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78em; font-weight: 400; color: $grey-color; line-height: 1.5; }
 .related-meta .chip { margin: 0; }
+
+/* 記事一覧（/posts/）とトップの「記事一覧を見る」 */
+.latest-more { text-align: center; margin: -16px 0 40px; }
+.archive-lead { margin-bottom: 28px; }
+.archive-month { margin-bottom: 8px; }
+.archive-count { margin-left: 10px; font-size: .6em; font-weight: 700; color: $grey-color; vertical-align: middle; }
