@@ -7,7 +7,7 @@
 ## 1. プロフィール
 
 - 表示名：時短ラボ
-- note ID：jitanlab（https://note.com/jitanlab 開設済み・2026-12-13 確認）
+- note ID：jitanlab（https://note.com/jitanlab 。jitan_lab は使用済みだった）
 - アイコン：img/icon.png　ヘッダー：img/header.png
 - 自己紹介（140字以内）：
 
