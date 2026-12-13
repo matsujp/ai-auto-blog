@@ -36,6 +36,7 @@ layout: default
     {{ content }}
     {%- endif %}
   </div>
+  {%- include share-buttons.html -%}
   {%- include related-posts.html -%}
   {%- comment -%} プロンプトをコピーした直後に1回だけ出す案内（assets/js/site.js が使う） {%- endcomment %}
   <template id="copy-next">
