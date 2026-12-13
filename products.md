@@ -1,6 +1,7 @@
 ---
 layout: product
 title: "業務プロンプト集「ひとり社長の仕事が速くなるプロンプト50」"
+crumb: プロンプト集
 permalink: /products/
 image: /assets/og/products.png
 description: "ひとり社長・個人事業主向けの業務プロンプト集。メール・資料・営業・SNS・経理・顧客対応・企画の7分野50本をPDF＋テキストで。ChatGPT・Claude・Gemini対応、無料サンプル3本を公開中。"

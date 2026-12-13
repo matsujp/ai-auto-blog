@@ -1,6 +1,7 @@
 ---
 layout: page
 title: カテゴリ・タグ別の記事一覧
+crumb: カテゴリ・タグ一覧
 permalink: /tags/
 og_title: カテゴリ・タグで探す｜メール・事務・議事録・プロンプトの書き方
 og_tag: カテゴリ・タグ

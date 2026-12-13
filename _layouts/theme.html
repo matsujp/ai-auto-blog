@@ -5,7 +5,13 @@ layout: default
 {%- assign t = site.data.themes | where: "id", page.theme_id | first -%}
 <article class="post page theme-page">
   <header class="post-header">
-    <p class="theme-eyebrow"><a href="{{ '/posts/' | relative_url }}">記事一覧</a> › <a href="{{ '/tags/' | relative_url }}">カテゴリ</a></p>
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="{{ '/' | relative_url }}">ホーム</a></li>
+        <li><a href="{{ '/posts/' | relative_url }}">記事一覧</a></li>
+        <li><span aria-current="page">{{ t.name }}</span></li>
+      </ol>
+    </nav>
     <h1 class="post-title">{{ page.heading | default: page.title | escape }}</h1>
   </header>
   <div class="post-content">
