@@ -1,0 +1,14 @@
+{%- comment -%}テーマ別の一覧ページへのリンク（記事が1本以上あり、theme-<id>.md のページがあるテーマだけ）。include.current に今のテーマ id{%- endcomment -%}
+{%- capture items -%}
+{%- for t in site.data.themes -%}
+{%- capture purl %}/posts/{{ t.id }}/{% endcapture -%}
+{%- assign tpage = site.pages | where: "url", purl | first -%}
+{%- unless tpage -%}{%- continue -%}{%- endunless -%}
+{%- assign n = 0 -%}
+{%- for post in site.posts -%}{%- include theme-of.html post=post -%}{%- if theme_hit == t.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if n > 0 -%}<li><a href="{{ purl | relative_url }}"{% if include.current == t.id %} aria-current="page"{% endif %}>{{ t.name }}<span class="theme-count">{{ n }}</span></a></li>{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if items != "" -%}
+<nav class="theme-nav" aria-label="カテゴリから探す"><p class="theme-nav-title">カテゴリから探す</p><ul>{{ items }}</ul></nav>
+{%- endif -%}

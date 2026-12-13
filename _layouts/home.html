@@ -23,13 +23,17 @@ layout: default
   </div>
 </section>
 
-{%- comment -%}テーマごとの入口。slug の記事が公開済みならその記事へ、まだなら4つ目の値が jimu で事務の道具箱が公開中ならそのツールへ、それ以外は新着記事一覧へ{%- endcomment -%}
-{%- assign topic_list = "メール・連絡|返信・お断り・催促|chatgpt-email-reply-prompts;資料・議事録|要約・提案書・手順書|ai-gijiroku-youyaku-prompt;見積・請求・事務|文面づくり・経費整理|seisei-ai-mitsumori-seikyu-jimu|jimu;まず何から？|任せるべき5つの仕事|ai-gyomu-kouritsuka-kojin-jigyonushi" | split: ";" %}
+{%- comment -%}テーマごとの入口。5つ目の値のテーマ別一覧（/posts/<id>/）があればそこへ、なければ slug の記事が公開済みならその記事へ、まだなら4つ目の値が jimu で事務の道具箱が公開中ならそのツールへ、それ以外は新着記事一覧へ{%- endcomment -%}
+{%- assign topic_list = "メール・連絡|返信・お断り・催促|chatgpt-email-reply-prompts||mail;資料・議事録|要約・提案書・手順書|ai-gijiroku-youyaku-prompt||docs;見積・請求・事務|文面づくり・経費整理|seisei-ai-mitsumori-seikyu-jimu|jimu|jimu;まず何から？|任せるべき5つの仕事|ai-gyomu-kouritsuka-kojin-jigyonushi" | split: ";" %}
 <section class="topics" aria-label="テーマ">
   {%- for t in topic_list -%}
   {%- assign f = t | split: "|" -%}
   {%- assign tp = site.posts | where: "slug", f[2] | first -%}
-  {%- if tp -%}
+  {%- capture turl %}/posts/{{ f[4] }}/{% endcapture -%}
+  {%- assign tpage = site.pages | where: "url", turl | first -%}
+  {%- if f[4] and tpage -%}
+  <a class="topic" href="{{ turl | relative_url }}"><strong>{{ f[0] }}</strong><span>{{ f[1] }}</span></a>
+  {%- elsif tp -%}
   <a class="topic" href="{{ tp.url | relative_url }}"><strong>{{ f[0] }}</strong><span>{{ f[1] }}</span></a>
   {%- elsif f[3] == "jimu" and site.jimu_toolbox.live -%}
   <a class="topic" href="{{ site.jimu_toolbox.url }}{{ site.jimu_toolbox.invoice_path }}"><strong>{{ f[0] }}</strong><span>請求書を無料で作る</span></a>

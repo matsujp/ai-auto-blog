@@ -3,10 +3,17 @@ layout: default
 ---
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header class="post-header">
+    {%- include theme-of.html post=page -%}
+    {%- capture theme_url %}/posts/{{ theme_hit }}/{% endcapture -%}
+    {%- assign theme_page = site.pages | where: "url", theme_url | first -%}
+    {%- assign theme_def = site.data.themes | where: "id", theme_hit | first %}
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
         <li><a href="{{ '/' | relative_url }}">ホーム</a></li>
         <li><a href="{{ '/posts/' | relative_url }}">記事一覧</a></li>
+        {%- if theme_page %}
+        <li><a href="{{ theme_url | relative_url }}">{{ theme_def.name }}</a></li>
+        {%- endif %}
         <li><span aria-current="page">{{ page.title | split: '：' | first | escape }}</span></li>
       </ol>
     </nav>

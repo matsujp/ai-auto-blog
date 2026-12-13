@@ -1,0 +1,9 @@
+{%- comment -%}記事 include.post のテーマ（_data/themes.yml）を判定し、theme_hit に id を入れる。front matter の theme_id が優先、次に tags、どれにも当たらなければ other{%- endcomment -%}
+{%- assign theme_hit = include.post.theme_id -%}
+{%- unless theme_hit -%}
+{%- for t in site.data.themes -%}
+{%- for tag in include.post.tags -%}{%- if t.tags contains tag -%}{%- assign theme_hit = t.id -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if theme_hit -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- endunless -%}
+{%- unless theme_hit -%}{%- assign theme_hit = "other" -%}{%- endunless -%}

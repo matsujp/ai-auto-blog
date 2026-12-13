@@ -10,6 +10,8 @@ image: /assets/og/posts.png
 {%- comment -%}公開済みの記事を月ごとに新しい順で並べる。新しい記事を公開すれば自動で載る。{%- endcomment -%}
 <p class="archive-lead">全{{ site.posts.size }}本の記事を新しい順に並べています。仕事のテーマから探すときは<a href="{{ '/tags/' | relative_url }}">テーマ別の記事一覧</a>、コピペで使える文例だけを探すときは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>が便利です。</p>
 
+{% include theme-nav.html %}
+
 {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
 {%- for m in months %}
 {%- assign first = m.items | first %}
