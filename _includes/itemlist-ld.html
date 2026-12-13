@@ -1,0 +1,7 @@
+{%- comment -%}記事一覧ページの ItemList 構造化データ。include.posts に並べた記事（表示と同じ順）を渡す。検索エンジンが一覧ページの中身（どの記事が載っているか）を読み取れるようにする{%- endcomment -%}
+{%- assign ld_posts = include.posts -%}
+{%- if ld_posts and ld_posts.size > 0 %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":{{ include.name | default: page.title | jsonify }},"numberOfItems":{{ ld_posts.size }},"itemListElement":[{%- for p in ld_posts -%}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ p.url | absolute_url | jsonify }},"name":{{ p.title | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+</script>
+{%- endif %}
