@@ -43,6 +43,8 @@ layout: default
   </div>
 </article>
 {%- comment -%} 無料サンプルをコピーした直後に1回だけ出す案内（assets/js/site.js が使う） {%- endcomment %}
+{%- comment -%} よくある質問（開閉式）の構造化データ。販売前から出してよい（価格・在庫を含まない） {%- endcomment -%}
+{%- include faq-ld.html html=content %}
 <template id="copy-next">
   <p class="copy-next"><span class="copy-next-label">コピーしました</span>同じ形のプロンプトを、メール・見積・SNS・顧客対応など7分野で50本まとめています。<a href="#all-prompts">収録50本の一覧を見る&nbsp;→</a></p>
 </template>
