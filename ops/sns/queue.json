@@ -8,6 +8,15 @@
  },
  {
   "date": "2026-12-13",
+  "slot": "morning",
+  "text": "AIを仕事に取り入れるとき、最初の一歩は「毎週くり返している文章の仕事を1つ選ぶ」ことです。\n\nお礼メール、打ち合わせメモの整理、商品の説明文など。同じ型の仕事なら、うまくいった頼み方をそのまま使い回せます。数字や税金の判断は自分で確認する前提で、形を整える作業から任せてみてください。\n#個人事業主 #時短\nhttps://matsujp.github.io/jitan-lab/2026/12/13/ai-gyomu-kouritsuka-kojin-jigyonushi/",
+  "link": "https://matsujp.github.io/jitan-lab/2026/12/13/ai-gyomu-kouritsuka-kojin-jigyonushi/",
+  "title": "個人事業主のAI業務効率化：まず任せる5つの仕事と始め方3ステップ",
+  "desc": "個人事業主がChatGPTやClaudeで業務効率化するなら何から始める？AIに向く仕事・向かない仕事の見分け方、最初に任せたい5つの仕事、今日からできる始め方3ステップと、コピペで使えるプロンプトを紹介します。",
+  "posted_uri": null
+ },
+ {
+  "date": "2026-12-13",
   "slot": "evening",
   "text": "請求書の作成と、源泉徴収税・消費税の計算ができる無料のツール集「事務の道具箱」を公開しました。登録なし、ブラウザだけで使えます。\n\n計算はツールで、送付メールの文面はAIで、と分けると金額のミスを防ぎやすくなります。入力した内容はブラウザの外に送信しない作りです。\n#個人事業主 #時短",
   "link": "https://matsujp.github.io/jimu-toolbox/tools/invoice/",
