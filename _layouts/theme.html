@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-{%- comment -%}テーマ別の記事一覧（theme-<id>.md から使う）。page.theme_id のテーマに入る記事を新しい順に並べる{%- endcomment -%}
+{%- comment -%}テーマ別の記事一覧（theme-<id>.md から使う）。page.theme_id のテーマに入る記事を新しい順に並べる。
+front matter に sister_cta: true があれば、一覧の下に姉妹サイト「事務の道具箱」の案内を出す（見積・請求のカテゴリ）{%- endcomment -%}
 {%- assign t = site.data.themes | where: "id", page.theme_id | first -%}
 <article class="post page theme-page">
   <header class="post-header">
@@ -28,7 +29,10 @@ layout: default
     {%- if n > 0 %}
     <div class="post-grid">{{ cards }}</div>
     {%- else %}
-    <p>このカテゴリの記事は準備中です。<a href="{{ '/posts/' | relative_url }}">すべての記事</a>からどうぞ。</p>
+    <p>このカテゴリの記事は順次公開します。それまでは<a href="{{ '/posts/' | relative_url }}">すべての記事</a>や、下の無料のプロンプト一覧からどうぞ。</p>
+    {%- endif %}
+    {%- if page.sister_cta %}
+    {% include sister-cta.html %}
     {%- endif %}
     <ul class="prompt-links">
       <li><a href="{{ '/prompts/' | relative_url }}">記事のプロンプトだけを一覧で見る（無料）</a></li>
