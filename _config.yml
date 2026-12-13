@@ -1,6 +1,8 @@
 title: 時短ラボ
 description: ひとり社長・個人事業主の仕事を速くする実務ノウハウ。メール・資料・事務・集客の時短術を毎日更新。
 lang: ja
+# OGP の og:locale（Facebook などは ja_JP の形式）
+locale: ja_JP
 timezone: Asia/Tokyo
 baseurl: "/jitan-lab"
 url: "https://matsujp.github.io"
@@ -34,7 +36,7 @@ exclude:
   - README.md
   - ops/
   - scripts/
-logo: /assets/img/apple-touch-icon.png
+logo: /assets/img/icon-512.png
 # 記事の構造化データ（BlogPosting）の author / publisher 名。サイト（組織）として出す。架空の人物名は使わない
 author:
   name: 時短ラボ
