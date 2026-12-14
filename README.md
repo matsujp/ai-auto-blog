@@ -12,7 +12,7 @@
   - [個人事業主のAI業務効率化：まず任せる5つの仕事と始め方3ステップ](https://matsujp.github.io/jitan-lab/2026/12/13/ai-gyomu-kouritsuka-kojin-jigyonushi/)
   - [Claudeの使い方：仕事での始め方と活用法](https://matsujp.github.io/jitan-lab/2026/12/14/claude-shigoto-tsukaikata/)
 - 更新のお知らせ：[Bluesky](https://bsky.app/profile/jitan-lab.bsky.social)
-- 姉妹サイト [事務の道具箱](https://matsujp.github.io/jimu-toolbox/)：請求書の作成と、源泉徴収税・消費税・支払期日などの計算ができる無料ツール集
+- [時短ラボの無料ツール](https://matsujp.github.io/jimu-toolbox/)：請求書の作成と、源泉徴収税・消費税・支払期日などの計算ができる無料ツール集
 
 ## 運用メモ
 

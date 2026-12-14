@@ -48,9 +48,9 @@ defaults:
       path: ""
     values:
       image: /assets/img/og-default.png
-# 姉妹サイト。live: true にするとフッターと関連記事に表示される（公開を確認してから true にする）
+# 時短ラボの無料ツール（旧「事務の道具箱」。2026-12-15に名前を時短ラボへ1本化。URLは変えない）。live: true にするとフッターと関連記事に表示される（公開を確認してから true にする）
 jimu_toolbox:
-  name: 事務の道具箱
+  name: 時短ラボの無料ツール
   url: https://matsujp.github.io/jimu-toolbox/
   live: true
   # 記事内の案内（_includes/sister-cta.html）のリンク先。url からの相対パス

@@ -37,7 +37,7 @@ seo:
 <li><a href="{% include feedly-url.html %}" rel="noopener" target="_blank">Feedlyで購読する（RSS）</a></li>
 </ul>
 
-{% if site.jimu_toolbox.live %}請求書・見積書の作成や、源泉徴収税・消費税の計算は、姉妹サイト「{{ site.jimu_toolbox.name }}」で登録なし・無料で使えます。文面はAI、計算は専用の道具、と分けて使うのがおすすめです。
+{% if site.jimu_toolbox.live %}請求書・見積書の作成や、源泉徴収税・消費税の計算は、{{ site.jimu_toolbox.name }}で登録なし・無料で使えます。文面はAI、計算は専用の道具、と分けて使うのがおすすめです。
 
 <ul class="prompt-links">
 <li><a href="{{ site.jimu_toolbox.url }}">{{ site.jimu_toolbox.name }}を開く（請求書・税計算）</a></li>

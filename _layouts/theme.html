@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}テーマ別の記事一覧（theme-<id>.md から使う）。page.theme_id のテーマに入る記事を新しい順に並べる。
-front matter に sister_cta: true があれば、一覧の下に姉妹サイト「事務の道具箱」の案内を出す（見積・請求のカテゴリ）{%- endcomment -%}
+front matter に sister_cta: true があれば、一覧の下に時短ラボの無料ツールの案内を出す（見積・請求のカテゴリ）{%- endcomment -%}
 {%- assign t = site.data.themes | where: "id", page.theme_id | first -%}
 <article class="post page theme-page">
   <header class="post-header">

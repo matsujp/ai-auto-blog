@@ -132,13 +132,13 @@ https://matsujp.github.io/jitan-lab/2026/12/15/ai-gijiroku-youyaku-prompt/
 見積書の送付メール、内訳の説明、経費メモの整理に使える指示文（プロンプト）は、こちらの記事にまとめています。
 https://matsujp.github.io/jitan-lab/2026/12/16/seisei-ai-mitsumori-seikyu-jimu/
 
-請求書の作成や源泉徴収税・消費税の計算は、無料のツール集「事務の道具箱」も使えます。
+請求書の作成や源泉徴収税・消費税の計算は、時短ラボの無料ツールも使えます。
 https://matsujp.github.io/jimu-toolbox/
 ```
 
 ## 6. 年末年始の請求・支払いで迷いやすい日付（2026〜2027年）｜状態：未投稿（12/14〜12/28に。年明け以降は使わない）
 
-元記事：https://matsujp.github.io/jimu-toolbox/tools/due-date/#nenmatsu （事務の道具箱。時短ラボの記事ではないので、末尾は道具箱と時短ラボの両方へ）
+元記事：https://matsujp.github.io/jimu-toolbox/tools/due-date/#nenmatsu （時短ラボの無料ツール。ブログ記事ではないので、末尾は無料ツールとブログの両方へ）
 ハッシュタグ：#個人事業主 #フリーランス #請求書
 
 ```
