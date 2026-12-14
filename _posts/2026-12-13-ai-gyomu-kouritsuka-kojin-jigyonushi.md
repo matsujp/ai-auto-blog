@@ -91,7 +91,7 @@ image: /assets/og/ai-gyomu-kouritsuka-kojin-jigyonushi.png
 結論はあなたが決めず、私が決められるように整理してください。
 ```
 
-値上げを考えるときは、先に「生活と経費をまかなうのに必要な単価」を数字で出しておくと、論点を整理しやすくなります。目標の手取りから時給・日単価を逆算するなら、姉妹サイト「事務の道具箱」の[単価の計算（無料・早見表つき）](https://matsujp.github.io/jimu-toolbox/tools/rate/#hayami)が使えます。
+値上げを考えるときは、先に「生活と経費をまかなうのに必要な単価」を数字で出しておくと、論点を整理しやすくなります。目標の手取りから時給・日単価を逆算するなら、時短ラボの無料ツール[単価の計算（無料・早見表つき）](https://matsujp.github.io/jimu-toolbox/tools/rate/#hayami)が使えます。
 
 ## 仕事別の詳しいやり方
 
