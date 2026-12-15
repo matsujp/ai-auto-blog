@@ -34,7 +34,7 @@ AIは計算を間違えることがあります。金額の計算は、表計算
 
 ## プロンプト1：見積書の送付メール
 
-見積書そのものは会計ソフトなどで作り、添えるメールをAIに書いてもらう使い方です。{% if site.jimu_toolbox.live %}見積書に入れる項目は、姉妹サイトの「[見積書の書き方]({{ site.jimu_toolbox.url }}guides/estimate-howto/)」で見本つきで整理しています。{% endif %}
+見積書そのものは会計ソフトなどで作り、添えるメールをAIに書いてもらう使い方です。{% if site.jimu_toolbox.live %}見積書に入れる項目は、{{ site.jimu_toolbox.name }}の「[見積書の書き方]({{ site.jimu_toolbox.url }}guides/estimate-howto/)」で見本つきで整理しています。{% endif %}
 
 ```
 見積書を送付するメールを作成してください。
@@ -81,7 +81,7 @@ AIは計算を間違えることがあります。金額の計算は、表計算
 
 入金の催促メールの型は[メール返信の記事]({{ '/2026/12/12/chatgpt-email-reply-prompts/' | relative_url }})で紹介しました。ここでは、たまった経費メモを整理するプロンプトを紹介します。
 
-{% if site.jimu_toolbox.live %}年末年始をはさむ請求は、支払期限が土日や銀行の休みにあたりやすくなります。期限は「月末」ではなく日付で書いておくと、催促の行き違いを防げます。具体的な日付は姉妹サイトの「[年末年始をまたぐ支払日の表]({{ site.jimu_toolbox.url }}tools/due-date/#nenmatsu)」で確かめられます。{% endif %}
+{% if site.jimu_toolbox.live %}年末年始をはさむ請求は、支払期限が土日や銀行の休みにあたりやすくなります。期限は「月末」ではなく日付で書いておくと、催促の行き違いを防げます。具体的な日付は{{ site.jimu_toolbox.name }}の「[年末年始をまたぐ支払日の表]({{ site.jimu_toolbox.url }}tools/due-date/#nenmatsu)」で確かめられます。{% endif %}
 
 ```
 以下はレシートや支払いのメモを書き写したものです。
