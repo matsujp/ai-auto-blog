@@ -8,7 +8,7 @@
   - articles: _posts の公開済み／予約済みの本数（--jimu で無料ツールの解説・ツール数も）
   - bluesky : フォロワー・投稿数・直近20投稿の反応合計（env BLUESKY_APP_PASSWORD）
   - note    : 公開記事ごとの価格・スキ数（note の公開API。売上はnoteにログインしないと見えない）
-  - stripe  : 今月の売上・件数（env STRIPE_API_KEY、GETのみ）
+  （Stripe は 2026-12-15 に利用停止となり計画から外した。売上は note のダッシュボードから読む：ops/growth/README.md）
   - goatcounter: 前日の総PV・上位ページ・購入ボタンのクリック（env GOATCOUNTER_TOKEN。未設定なら null）
 """
 import datetime, glob, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
@@ -65,17 +65,6 @@ def note():
             "sales": None, "sales_note": "note の売上はログインが必要。けいさんの週次報告か売上管理画面の値を手で入れる"}
 
 
-def stripe(now):
-    key = os.environ.get("STRIPE_API_KEY")
-    if not key:
-        return None
-    start = int(datetime.datetime(now.year, now.month, 1, tzinfo=JST).timestamp())
-    q = urllib.parse.urlencode({"limit": 100, "created[gte]": start})
-    d = get(f"https://api.stripe.com/v1/charges?{q}", auth=key + ":")
-    ok = [c for c in d.get("data", []) if c.get("paid") and not c.get("refunded")]
-    return {"month_sales_jpy": sum(c.get("amount", 0) for c in ok), "month_count": len(ok)}
-
-
 def goatcounter(day):
     tok = os.environ.get("GOATCOUNTER_TOKEN")
     if not tok:
@@ -97,7 +86,7 @@ def snapshot(jimu=None):
     yesterday = (now - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
     snap = {"date": today, "taken_at": now.isoformat(timespec="minutes"), "errors": {}}
     for name, fn in [("articles", lambda: articles(today, jimu)), ("bluesky", bluesky), ("note", note),
-                     ("stripe", lambda: stripe(now)), ("goatcounter", lambda: goatcounter(yesterday))]:
+                     ("goatcounter", lambda: goatcounter(yesterday))]:
         try:
             snap[name] = fn()
         except Exception as e:  # 取れないものは null。推測で埋めない
@@ -119,7 +108,6 @@ def summary(s):
             "bsky_followers": (s.get("bluesky") or {}).get("followers"),
             "bsky_reactions20": (s.get("bluesky") or {}).get("recent20_reactions"),
             "note_likes": (s.get("note") or {}).get("likes_total"),
-            "stripe_month_jpy": (s.get("stripe") or {}).get("month_sales_jpy"),
             "articles_published": (s.get("articles") or {}).get("published")}
 
 
