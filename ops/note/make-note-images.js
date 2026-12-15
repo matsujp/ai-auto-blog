@@ -5,7 +5,8 @@
  *   node ops/note/make-note-images.js    # ops/note/img/*.png を作り直す
  * サイズは note ヘルプ「登録画像の推奨サイズ一覧」に合わせる：
  *   アイコン 330×330 以上（ここでは 660×660）／ヘッダー 1920×1006（1.91:1）／見出し画像 1280×670
- * 事務台帳の画面は matsujp/jimu-toolbox の assets/img/templates/daicho-monthly.webp を ../jimu-toolbox から読む。
+ * 事務台帳・月謝台帳の画面は matsujp/jimu-toolbox の assets/img/templates/daicho-monthly.webp・gessha-monthly.webp を ../jimu-toolbox から読む。
+ *   node ops/note/make-note-images.js gessha   # 名前にこの文字を含む画像だけ作る
  */
 const fs = require('fs');
 const os = require('os');
@@ -20,6 +21,8 @@ const b64 = (p, t) => `data:${t};base64,` + fs.readFileSync(p).toString('base64'
 const COVER = b64(path.join(ROOT, 'assets/img/product-cover.jpg'), 'image/jpeg');
 const SHOT_PATH = path.join(ROOT, '..', 'jimu-toolbox', 'assets/img/templates/daicho-monthly.webp');
 const SHOT = fs.existsSync(SHOT_PATH) ? b64(SHOT_PATH, 'image/webp') : '';
+const GESSHA_PATH = path.join(ROOT, '..', 'jimu-toolbox', 'assets/img/templates/gessha-monthly.webp');
+const GESSHA = fs.existsSync(GESSHA_PATH) ? b64(GESSHA_PATH, 'image/webp') : '';
 
 const css = `@font-face{font-family:N;font-weight:100 900;src:url("file://${FONT}")}
 *{box-sizing:border-box;margin:0}
@@ -74,6 +77,19 @@ const pages = {
       <div style="width:520px;position:relative">${SHOT ? `<img src="${SHOT}" style="position:absolute;height:430px;top:40px;left:24px;border-radius:12px;border:1px solid #e5e7eb;box-shadow:0 18px 40px rgba(17,24,39,.28)">` : ''}</div>
     </div></div>`],
 
+  // 有料記事C：月謝・生徒台帳（Excel）
+  'article-gessha': [1280, 670, `<div class="bg" style="width:1280px;height:670px;padding:42px">
+    <div class="card" style="height:100%;padding:44px 0 38px 58px;display:flex">
+      <div style="flex:1;display:flex;flex-direction:column;padding-right:10px">
+        <div><span class="tag" style="font-size:24px;padding:6px 20px">個人教室の先生向け・Excel</span></div>
+        <div class="t" style="font-size:54px;margin-top:26px">個人教室の<br><b>月謝・生徒台帳</b></div>
+        <div style="font-size:27px;font-weight:700;color:#374151;margin-top:16px;line-height:1.55">入金・未納・振替・月次集計を<br>1ファイルで自動計算</div>
+        <div class="chips" style="margin-top:22px"><span style="font-size:23px;padding:5px 14px">生徒200人</span><span style="font-size:23px;padding:5px 14px">未納は赤で表示</span><span class="a" style="font-size:23px;padding:5px 14px">1,980円</span></div>
+        <div class="brand" style="margin-top:auto;color:#1f2937;font-size:30px">${logo(48)}時短ラボ</div>
+      </div>
+      <div style="width:500px;position:relative">${GESSHA ? `<img src="${GESSHA}" style="position:absolute;height:430px;top:40px;left:24px;border-radius:12px;border:1px solid #e5e7eb;box-shadow:0 18px 40px rgba(17,24,39,.28)">` : ''}</div>
+    </div></div>`],
+
   // マガジン（2点セット）
   'magazine-set': [1280, 670, `<div class="bg" style="width:1280px;height:670px;padding:56px 70px;color:#fff;display:flex;flex-direction:column">
     <div class="brand" style="font-size:36px">${logo(64)}時短ラボ</div>
@@ -101,7 +117,9 @@ const pages = {
   if (!fs.existsSync(FONT)) throw new Error('フォントがありません。先に node scripts/make-og.js を実行してください');
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
+  const only = process.argv[2];
   for (const [name, [w, h, body]] of Object.entries(pages)) {
+    if (only && !name.includes(only)) continue;
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     const tmp = path.join(os.tmpdir(), `note-${name}.html`);
     fs.writeFileSync(tmp, `<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>${css}html,body{width:${w}px;height:${h}px;overflow:hidden}</style></head><body>${body}</body></html>`);

@@ -16,6 +16,7 @@
 |---|---|---|---|---|
 | 有料記事 | ひとり社長の仕事が速くなるプロンプト50 | 980円 | PDF第2版（Drive 1YUTujQ00DkyOa526TVKyYF_QCEfLSB-t）＋テキスト版第2版（Drive 1R9ie3OSDf5WzwO9uAOCv0KfN8czFX2FV）を zip で | img/article-prompts50.png |
 | 有料記事 | ひとり事業の事務台帳（Excel・スプレッドシート） | 1,480円 | 完全版 v1.1（Drive 1bqTz5slBdKahEtaHfi-D5Asyk5onMvVe）を zip で | img/article-daicho.png |
+| 有料記事 | 個人教室の月謝・生徒台帳（Excel・スプレッドシート） | 1,980円 | 完全版 v1（jimu-toolbox の build_gessha.py で作り直したもの）を zip で。準備済み・未公開 | img/article-gessha.png |
 | 有料マガジン | ひとり事業の時短セット | 1,980円（単品合計2,460円） | 上の2記事を収録 | img/magazine-set.png |
 | メンバーシップ | 時短ラボ メンバーシップ | 月額500円 | 毎週：プロンプト5本＋文例、テンプレートの更新版 | img/membership.png |
 
@@ -36,5 +37,6 @@
 ## 公開後にやること（自動タスク）
 - 時短ラボ：_config.yml の `note_product_url` に記事AのURLを入れるだけで、商品ページ（ヒーロー・購入枠・FAQ）と記事末の商品案内が「noteで購入する」に切り替わり、商品の構造化データも出る（自サイト決済が始まればそちらが優先）。
 - 事務の道具箱：_data/templates.yml（または _config.yml）の daicho_url に記事BのURL。
+- 記事C（月謝・生徒台帳）：jimu-toolbox の _config.yml の `templates.gessha_note_url` に記事CのURL。
 - Bluesky で告知（ops/sns/candidates.md に note 版の告知文を追加）。
 - メンバーシップの週次記事：毎週月曜の朝タスクで1本（プロンプト5本＋文例）。開設は単品の売上が出てから判断する。下書きは membership/ に4回分ある（2026-12-w3：年末の請求と入金確認、2027-01-w1：仕事始め、2027-01-w2：確定申告前の経費整理、2027-01-w3：料金の見直し）。
