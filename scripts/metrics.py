@@ -3,6 +3,7 @@
 
   python3 scripts/metrics.py snapshot [--jimu PATH]   # ops/metrics/daily-<今日JST>.json を書く
   python3 scripts/metrics.py compare [DAYS]           # 直近の snapshot と DAYS 日前（既定7）を比べて差分を表示
+  python3 scripts/metrics.py weekly [DAYS]            # 週次レビュー用：直近 DAYS 日（既定7）の「どこから何人来て、何人が購入ボタンを押したか」
 
 取るもの（取れないものは null と理由を errors に残す。推測で埋めない）:
   - articles: _posts の公開済み／予約済みの本数（--jimu で無料ツールの解説・ツール数も）
@@ -77,9 +78,47 @@ def goatcounter(day):
     hits = get(f"{GC_SITE}/api/v0/stats/hits?{q}", headers=h).get("hits", [])
     pages = [{"path": x.get("path"), "count": x.get("count")} for x in hits if not x.get("event")]
     events = [{"name": x.get("path"), "count": x.get("count")} for x in hits if x.get("event")]
+    refs = get(f"{GC_SITE}/api/v0/stats/toprefs?{urllib.parse.urlencode(rng)}", headers=h).get("stats", [])
     return {"day": day, "pageviews": total.get("total"), "events_total": total.get("total_events"),
             "top_pages": sorted(pages, key=lambda x: -(x["count"] or 0))[:15],
-            "clicks": sorted(events, key=lambda x: -(x["count"] or 0))}
+            "clicks": sorted(events, key=lambda x: -(x["count"] or 0)),
+            "referrers": [{"name": r.get("name") or "（直接・不明）", "count": r.get("count")} for r in refs]}
+
+
+def weekly(days=7):
+    """GoatCounter から直近 days 日をまとめて取り、流入元・サイト別PV・購入ボタンのクリックを表示する。"""
+    tok = os.environ.get("GOATCOUNTER_TOKEN")
+    if not tok:
+        sys.exit("GOATCOUNTER_TOKEN がない（PV・流入元は取れない）")
+    h = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
+    end = datetime.datetime.now(JST).date() - datetime.timedelta(days=1)
+    start = end - datetime.timedelta(days=days - 1)
+    rng = {"start": f"{start}T00:00:00Z", "end": f"{end}T23:59:59Z"}
+    total = get(f"{GC_SITE}/api/v0/stats/total?{urllib.parse.urlencode(rng)}", headers=h)
+    hits = get(f"{GC_SITE}/api/v0/stats/hits?{urllib.parse.urlencode({**rng, 'limit': 100})}", headers=h).get("hits", [])
+    refs = get(f"{GC_SITE}/api/v0/stats/toprefs?{urllib.parse.urlencode(rng)}", headers=h).get("stats", [])
+    site = {"ブログ（/jitan-lab）": 0, "無料ツール（/jimu-toolbox）": 0, "その他": 0}
+    for x in hits:
+        if x.get("event"):
+            continue
+        p = x.get("path") or ""
+        k = "ブログ（/jitan-lab）" if p.startswith("/jitan-lab") else "無料ツール（/jimu-toolbox）" if p.startswith("/jimu-toolbox") else "その他"
+        site[k] += x.get("count") or 0
+    clicks = [(x.get("path"), x.get("count")) for x in hits if x.get("event")]
+    print(f"期間: {start} 〜 {end}（{days}日）")
+    print(f"PV合計: {total.get('total')}")
+    for k, v in site.items():
+        print(f"  {k}: {v}")
+    print("流入元（どこから来たか）:")
+    for r in refs or [{"name": "なし", "count": 0}]:
+        print(f"  {r.get('name') or '（直接・不明）'}: {r.get('count')}")
+    print("上位ページ:")
+    for x in sorted([x for x in hits if not x.get("event")], key=lambda x: -(x.get("count") or 0))[:10]:
+        print(f"  {x.get('path')}: {x.get('count')}")
+    print("クリック（buy-note-… が購入ボタン、to-templates-… がテンプレート案内）:")
+    for n, c in clicks or [("なし", 0)]:
+        print(f"  {n}: {c}")
+    print("購入数：note のダッシュボード（sales.md）の売上件数を合わせて書く")
 
 
 def snapshot(jimu=None):
@@ -140,6 +179,8 @@ if __name__ == "__main__":
     if not a or a[0] == "snapshot":
         jimu = a[a.index("--jimu") + 1] if "--jimu" in a else None
         snapshot(jimu)
+    elif a[0] == "weekly":
+        weekly(int(a[1]) if len(a) > 1 else 7)
     elif a[0] == "compare":
         compare(int(a[1]) if len(a) > 1 else 7)
     else:
