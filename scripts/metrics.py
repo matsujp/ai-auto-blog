@@ -70,8 +70,10 @@ def goatcounter(day):
     if not tok:
         return None
     h = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
-    q = urllib.parse.urlencode({"start": day + "T00:00:00Z", "end": day + "T23:59:59Z", "limit": 100})
-    total = get(f"{GC_SITE}/api/v0/stats/total?{q}", headers=h)
+    rng = {"start": day + "T00:00:00Z", "end": day + "T23:59:59Z"}
+    # stats/total は limit を受け付けない（400 になる）。limit は hits だけに付ける
+    total = get(f"{GC_SITE}/api/v0/stats/total?{urllib.parse.urlencode(rng)}", headers=h)
+    q = urllib.parse.urlencode({**rng, "limit": 100})
     hits = get(f"{GC_SITE}/api/v0/stats/hits?{q}", headers=h).get("hits", [])
     pages = [{"path": x.get("path"), "count": x.get("count")} for x in hits if not x.get("event")]
     events = [{"name": x.get("path"), "count": x.get("count")} for x in hits if x.get("event")]
