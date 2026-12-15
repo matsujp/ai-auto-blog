@@ -209,7 +209,7 @@ Googleドライブにアップロードし、「Googleスプレッドシート�
 
 ## 4-2. 有料記事C：月謝・生徒台帳（1,980円）
 
-準備済み・未公開（2026-12-15）。公開はけいさんの承認後。公開したら URL を jimu-toolbox の `_config.yml` の `templates.gessha_note_url` に入れる（販売ページ /templates/gessha/ の購入ボタンが「noteで購入する」に切り替わる）。
+2026-12-15 公開：https://note.com/jitanlab/n/n956543546e8d 。jimu-toolbox の `templates.gessha_note_url` に設定済み（jimu-toolbox #73）。
 
 - タイトル：個人教室の月謝・生徒台帳｜入金・未納・振替・月次集計を1つのExcelで（Googleスプレッドシート対応）
 - 価格：1,980円　見出し画像：img/article-gessha.png
