@@ -136,7 +136,7 @@ https://matsujp.github.io/jitan-lab/2026/12/16/seisei-ai-mitsumori-seikyu-jimu/
 https://matsujp.github.io/jimu-toolbox/
 ```
 
-## 6. 年末年始の請求・支払いで迷いやすい日付（2026〜2027年）｜状態：未投稿（12/14〜12/28に。年明け以降は使わない）
+## 6. 年末年始の請求・支払いで迷いやすい日付（2026〜2027年）｜状態：投稿済(2026-12-15・https://note.com/jitanlab/n/naade67a9b926)
 
 元記事：https://matsujp.github.io/jimu-toolbox/tools/due-date/#nenmatsu （時短ラボの無料ツール。ブログ記事ではないので、末尾は無料ツールとブログの両方へ）
 ハッシュタグ：#個人事業主 #フリーランス #請求書
@@ -153,7 +153,7 @@ https://matsujp.github.io/jimu-toolbox/
 ・年明けの書類は令和9年
 2027年は令和9年。去年の請求書をコピーして作ると「令和8年」のまま送ってしまいがちなので、日付の年だけは送る前に見直しを。
 
-休みを除いた営業日や、締め日・支払日からの期日は、無料の計算ツールで確かめられます（登録不要）。
+休みを除いた営業日や、締め日・支払日からの期日は、時短ラボの無料の計算ツールで確かめられます（登録不要）。
 https://matsujp.github.io/jimu-toolbox/
 
 請求書を送るときのメールの文面は、こちらの記事のプロンプトで下書きできます。
