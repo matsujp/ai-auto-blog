@@ -1,6 +1,6 @@
-# 売上の記録（note・Stripe）
+# 売上の記録（note）
 
-note の数字は Claude in Chrome で note のダッシュボード（/sitesettings/stats）から読んで書く。Stripe は scripts/metrics.py が自動で取る。
+note の数字は Claude in Chrome で note のダッシュボード（/sitesettings/stats）から読んで書く。（Stripe は 2026-12-15 に利用停止、計画から外した）
 
 | 期間 | 商品 | 件数 | 売上（円） | 出典 |
 |---|---|---|---|---|

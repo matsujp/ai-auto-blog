@@ -39,7 +39,7 @@
 
 ## 夜タスク（毎日 19:40 JST）
 1. clone し、`python3 scripts/bsky.py post-due evening`。キューが空なら、`ops/sns/candidates.md` の「B. 単体で役立つ小技」から未使用のものを1つ queue.json に移して投稿（使ったら状態を「使用済(日付)」に）。候補もなければ既存記事から小技を選ぶ。
-2. `python3 scripts/bsky.py stats 100 > ops/metrics/bsky-<今日>.json` と `python3 scripts/metrics.py snapshot --jimu ../jimu-toolbox`（PV・購入ボタンのクリック・note・Stripe・記事数を ops/metrics/daily-<今日>.json に。取れない値は null のまま）。実行ログの数値欄はこのファイルの値を使う。
+2. `python3 scripts/bsky.py stats 100 > ops/metrics/bsky-<今日>.json` と `python3 scripts/metrics.py snapshot --jimu ../jimu-toolbox`（PV・購入ボタンのクリック・note・記事数を ops/metrics/daily-<今日>.json に。取れない値は null のまま）。実行ログの数値欄はこのファイルの値を使う。
 3. `ops/sns/queue.json` と metrics を、セッションで指定された作業ブランチ（指定がなければ `metrics/<今日>`）でPR→マージ。
 4. 実行ログを Drive に作成（フォロワー数・直近投稿の反応の合計を数値欄に）。
 
@@ -95,3 +95,4 @@
 - 2026-12-13: 記事カード（トップ・記事一覧・カテゴリ一覧）と「あわせて読みたい」のチップを、記事の最初のタグからカテゴリ名に変更（_includes/category-chip.html、名前は _data/themes.yml の chip）。記事ページ見出し下のチップはタグのまま。
 - 2026-12-14: 事務の道具箱の告知 E7（単価の計算：請求できる時間の割合で時給が変わる）を 2027/2/17（水）の夜に予約。「AIで業務効率化」記事の壁打ちの章から道具箱の単価の計算（#hayami）へ案内（道具箱側からも同記事へ案内しており相互リンク）。
 - 2026-12-15: 売上を伸ばす改善ループを追加（ops/growth/）。夜は scripts/metrics.py で数字を記録、月曜の朝は施策台帳で効いた施策を判定して次週の3施策を決める。購入ボタン（note）とテンプレートへの案内に GoatCounter のクリック計測（buy-note-…／to-templates-…）。
+- 2026-12-15: Stripe は利用停止となり再開しないため計画から外した。販売は note に一本化（無料ツールと記事で集客 → note で販売）。Stripe 前提の販売ページ・決済リンクの準備はしない。別の決済（BOOTH・PayPal など）は、売上が出て独自ドメインと特商法表記を整えてから検討する。プライバシーポリシーの決済の説明を note のみに。
