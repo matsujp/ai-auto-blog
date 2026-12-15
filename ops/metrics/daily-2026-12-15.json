@@ -53,8 +53,45 @@
   ],
   "paid_articles": 3,
   "likes_total": 4,
-  "sales": null,
-  "sales_note": "note の売上はログインが必要。けいさんの週次報告か売上管理画面の値を手で入れる"
+  "sales": 0,
+  "sales_note": "note の売上はログインが必要。けいさんの週次報告か売上管理画面の値を手で入れる",
+  "dashboard": {
+   "read_at": "2026-12-15T19:54+09:00",
+   "period": "過去28日",
+   "impressions": 179,
+   "pv": 27,
+   "likes": 4,
+   "sales_yen": 0,
+   "by_article": [
+    {
+     "title": "年末年始の請求・支払いで迷いやすい日付",
+     "impressions": 2,
+     "pv": 2
+    },
+    {
+     "title": "月謝・生徒台帳",
+     "impressions": 45,
+     "pv": 5
+    },
+    {
+     "title": "はじめまして",
+     "impressions": 46,
+     "pv": 8,
+     "likes": 3
+    },
+    {
+     "title": "プロンプト50",
+     "impressions": 51,
+     "pv": 5,
+     "likes": 1
+    },
+    {
+     "title": "事務台帳",
+     "impressions": 35,
+     "pv": 7
+    }
+   ]
+  }
  },
  "goatcounter": {
   "day": "2026-12-14",
