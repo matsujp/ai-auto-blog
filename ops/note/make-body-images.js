@@ -2,7 +2,8 @@
 /*
  * note 有料記事B（事務台帳）の本文画像に、番号つきの説明を入れた版を作る。
  *   node scripts/make-og.js                 # 先に一度実行してフォントを取得（~/.cache/jitan-lab-fonts）
- *   node ops/note/make-body-images.js       # ops/note/img/note-body-daicho-*.png を作る
+ *   node ops/note/make-body-images.js       # ops/note/img/note-body-*.png をすべて作る
+ *   node ops/note/make-body-images.js gessha  # 記事C（月謝・生徒台帳）の分だけ作る
  * 元の画面画像は ops/note/img/body-daicho-*.png（事務の道具箱の画面をPNGにしたもの）。
  * 番号の位置（x, y）は元画像に対する割合（%）。画像を差し替えたら位置も見直す。
  */
@@ -72,6 +73,47 @@ const items = {
       [17, 60, '青色申告決算書・収支内訳書の科目の順に年間の金額を表示'],
     ],
   },
+  // note 有料記事C（月謝・生徒台帳）。元画像は jimu-toolbox の build_gessha.py の出力を LibreOffice で PDF→PNG にしたもの
+  'note-body-gessha-payment': {
+    src: 'body-gessha-payment.png',
+    label: '月謝の入金',
+    title: '受け取った金額を入れるだけ。未納は赤で見える',
+    marks: [
+      [21.3, 35, '期限を過ぎた未納の合計と件数を、表の上に表示'],
+      [44, 77, '受け取り済みの月は緑。入会前・退会後の月は灰色'],
+      [79, 80, '納入期限を過ぎても足りない月は赤く表示'],
+      [93, 40, '生徒ごとの年間の月謝・入金・未納を自動で集計'],
+    ],
+  },
+  'note-body-gessha-roster': {
+    src: 'body-gessha-roster.png',
+    label: '生徒名簿',
+    title: 'コースを選ぶと、月謝が自動で入る',
+    marks: [
+      [24.5, 35, 'コースを選ぶと、登録した月謝が自動で入る'],
+      [34.6, 35, '兄弟割など金額がちがう生徒は個別に設定'],
+      [52.5, 35, '退会日を入れると「退会」になり、その後の月は対象外'],
+    ],
+  },
+  'note-body-gessha-monthly': {
+    src: 'body-gessha-monthly.png',
+    label: '月次集計',
+    title: '教室の1年が、入力なしでまとまる',
+    marks: [
+      [21, 24.5, '月ごとの在籍人数と月謝の予定額を自動で集計'],
+      [63, 24.5, '期限を過ぎた未納を月ごとに表示'],
+      [21, 96.5, '年間合計で1年分の入金を確認。確定申告の前にも'],
+    ],
+  },
+  'note-body-gessha-student': {
+    src: 'body-gessha-student.png',
+    label: '生徒別',
+    title: '生徒ごとの未納と振替の残りがすぐわかる',
+    marks: [
+      [56.8, 41.5, '生徒ごとの年間の月謝・入金・期限を過ぎた未納'],
+      [94, 41.5, '振替・欠席の記録から、振替の残りを自動で数える'],
+    ],
+  },
 };
 
 const css = `@font-face{font-family:N;font-weight:100 900;src:url("file://${FONT}")}
@@ -98,7 +140,9 @@ const num = i => String(i + 1);
 (async () => {
   if (!fs.existsSync(FONT)) throw new Error('フォントがありません。先に node scripts/make-og.js を実行してください');
   const browser = await chromium.launch();
+  const only = process.argv[2]; // 例：node ops/note/make-body-images.js gessha（名前にこの文字を含む画像だけ作る）
   for (const [name, it] of Object.entries(items)) {
+    if (only && !name.includes(only)) continue;
     const body = `<div class="wrap">
       <div class="head"><span class="tag">${it.label}</span><span class="title">${it.title}</span></div>
       <div class="shot"><img src="${b64(path.join(IMG, it.src))}"><div class="box">
