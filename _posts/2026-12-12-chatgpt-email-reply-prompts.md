@@ -95,9 +95,9 @@ image: /assets/og/chatgpt-email-reply-prompts.png
 - 本文5〜7行
 ```
 
-2回目以降は「何回目の連絡か」を書き換えるだけで、トーンを段階的に強められます。より短く使える催促の型は、[プロンプト集の無料サンプル（No.4 支払い・納期の催促）]({{ '/products/#free-samples' | relative_url }})でも公開しています。{% if site.jimu_toolbox.live %}催促が必要な請求を見落とさないように、支払期日と入金状況を一覧にできる無料のExcel「[請求台帳]({{ site.jimu_toolbox.url }}{{ site.jimu_toolbox.templates_path }})」（姉妹サイト「{{ site.jimu_toolbox.name }}」）も使えます。{% endif %}
+2回目以降は「何回目の連絡か」を書き換えるだけで、トーンを段階的に強められます。より短く使える催促の型は、[プロンプト集の無料サンプル（No.4 支払い・納期の催促）]({{ '/products/#free-samples' | relative_url }})でも公開しています。{% if site.jimu_toolbox.live %}催促が必要な請求を見落とさないように、支払期日と入金状況を一覧にできる無料のExcel「[請求台帳]({{ site.jimu_toolbox.url }}{{ site.jimu_toolbox.templates_path }})」（{{ site.jimu_toolbox.name }}）も使えます。{% endif %}
 
-{% if site.jimu_toolbox.live %}請求書の入金が遅れているときに、請求書番号・金額・期限をどう書くかの文例は、姉妹サイト「{{ site.jimu_toolbox.name }}」の[入金が遅れたときの確認メール]({{ site.jimu_toolbox.url }}guides/invoice-email/#saisoku)にあります。{% endif %}
+{% if site.jimu_toolbox.live %}請求書の入金が遅れているときに、請求書番号・金額・期限をどう書くかの文例は、{{ site.jimu_toolbox.name }}の[入金が遅れたときの確認メール]({{ site.jimu_toolbox.url }}guides/invoice-email/#saisoku)にあります。{% endif %}
 
 {% include post-link.html slug="seisei-ai-mitsumori-seikyu-jimu" before="見積書の送付文や経費メモの整理など、請求まわりの事務をAIで楽にする方法は" text="見積書・請求まわりの事務を効率化する記事" after="で紹介しています。" %}
 
