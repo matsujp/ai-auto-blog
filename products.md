@@ -113,7 +113,7 @@ description: "ひとり社長・個人事業主向けの業務プロンプト集
 {% if site.product_url and site.product_url != "" and site.tokushoho_ready %}
 <p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.product_url }}">980円で購入する</a><span>PDF＋テキスト版・購入後すぐにダウンロード（<a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>）</span></p>
 {% elsif site.note_product_url and site.note_product_url != "" %}
-<p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a><span>PDF＋テキスト版・お支払いと受け取りはnoteで行います（購入後すぐにダウンロード）</span></p>
+<p class="buy-box"><a class="btn btn-accent btn-lg" href="{{ site.note_product_url }}" rel="noopener" data-goatcounter-click="buy-note-prompts50-{{ page.url | slugify }}">noteで購入する（980円）</a><span>PDF＋テキスト版・お支払いと受け取りはnoteで行います（購入後すぐにダウンロード）</span></p>
 {% else %}
 <div class="buy-box"><span class="btn btn-disabled btn-lg">準備中（近日公開）</span><span class="buy-box-note">販売開始のお知らせを受け取る</span><span class="presale-follow"><a class="btn btn-ghost" href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyでフォロー</a><a class="btn btn-ghost" href="{% include feedly-url.html %}" rel="noopener" target="_blank">Feedlyで購読（RSS）</a></span><span>それまでは<a href="{{ '/prompts/' | relative_url }}">無料のプロンプト一覧</a>をどうぞ</span></div>
 {% endif %}

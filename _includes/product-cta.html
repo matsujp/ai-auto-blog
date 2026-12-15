@@ -26,7 +26,7 @@
     <a class="btn btn-accent" href="{{ site.product_url }}">980円で購入する</a>
     <a class="btn-link" href="{{ '/products/' | relative_url }}">内容を詳しく見る →</a>
     {%- elsif site.note_product_url and site.note_product_url != "" %}
-    <a class="btn btn-accent" href="{{ site.note_product_url }}" rel="noopener">noteで購入する（980円）</a>
+    <a class="btn btn-accent" href="{{ site.note_product_url }}" rel="noopener" data-goatcounter-click="buy-note-prompts50-{{ page.url | slugify }}">noteで購入する（980円）</a>
     <a class="btn-link" href="{{ '/products/' | relative_url }}">内容を詳しく見る →</a>
     {%- else %}
     <a class="btn btn-primary" href="{{ '/products/' | relative_url }}">内容と無料サンプルを見る</a>
