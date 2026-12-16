@@ -11,4 +11,11 @@
     <li><a href="https://b.hatena.ne.jp/entry/panel/?url={{ share_url | url_encode }}" rel="noopener nofollow" target="_blank">はてなブックマーク</a></li>
     <li><a href="https://social-plugins.line.me/lineit/share?url={{ share_url | url_encode }}" rel="noopener nofollow" target="_blank">LINEで送る</a></li>
   </ul>
+  {%- if site.bluesky_url or site.note_url %}
+  <p class="share-follow">新しい記事とすぐ使える小技は
+    {%- if site.bluesky_url %}<a href="{{ site.bluesky_url }}" rel="noopener" target="_blank" data-goatcounter-click="follow-bluesky-post">Bluesky</a>{% endif -%}
+    {%- if site.bluesky_url and site.note_url %}・{% endif -%}
+    {%- if site.note_url %}<a href="{{ site.note_url }}" rel="noopener" target="_blank" data-goatcounter-click="to-note-post">note</a>{% endif -%}
+    でもお知らせしています。</p>
+  {%- endif %}
 </aside>

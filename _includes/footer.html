@@ -27,6 +27,9 @@
         {%- if site.bluesky_url %}
         <a href="{{ site.bluesky_url }}" rel="me noopener" target="_blank">Bluesky</a>
         {%- endif %}
+        {%- if site.note_url %}
+        <a href="{{ site.note_url }}" rel="noopener" target="_blank" data-goatcounter-click="to-note-footer">note<span class="footer-note">無料記事とプロンプト集</span></a>
+        {%- endif %}
         <a href="{% include feedly-url.html %}" rel="noopener" target="_blank">RSS<span class="footer-note">Feedlyで購読</span></a>
         <a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー・免責事項</a>
         {%- if site.tokushoho_ready %}
