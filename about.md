@@ -34,6 +34,9 @@ seo:
 {%- if site.bluesky_url %}
 <li><a href="{{ site.bluesky_url }}" rel="noopener" target="_blank">Blueskyで更新を受け取る</a></li>
 {%- endif %}
+{%- if site.note_url %}
+<li><a href="{{ site.note_url }}" rel="noopener" target="_blank" data-goatcounter-click="to-note-about">noteで読む（無料記事・プロンプト集）</a></li>
+{%- endif %}
 <li><a href="{% include feedly-url.html %}" rel="noopener" target="_blank">Feedlyで購読する（RSS）</a></li>
 </ul>
 
