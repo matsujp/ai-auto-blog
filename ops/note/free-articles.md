@@ -105,7 +105,7 @@ https://matsujp.github.io/jitan-lab/2026/12/14/claude-shigoto-tsukaikata/
 https://matsujp.github.io/jitan-lab/2026/12/15/ai-gijiroku-youyaku-prompt/
 ```
 
-## 5. 見積・請求の事務、AIに任せていいこと・だめなこと｜状態：未投稿（12/16以降）
+## 5. 見積・請求の事務、AIに任せていいこと・だめなこと｜状態：投稿済(2026-12-17・https://note.com/jitanlab/n/ne51e514b0132)
 
 元記事：https://matsujp.github.io/jitan-lab/2026/12/16/seisei-ai-mitsumori-seikyu-jimu/
 ハッシュタグ：#個人事業主 #フリーランス #請求書
