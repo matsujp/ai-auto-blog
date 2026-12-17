@@ -11,9 +11,12 @@
   <div class="product-cta-body">
     <p class="product-cta-eyebrow">{{ jt.name }}</p>
     <p class="product-cta-title">請求書と入金管理を無料で</p>
-    <p class="product-cta-text">請求書・見積書の作成や、源泉徴収税・消費税の計算が、登録なし・ブラウザだけでできるツール集です。入金予定と未入金をひと目で確認できるExcelの「請求台帳」（無料版）も配布しています。</p>
-    <a class="btn btn-primary" href="{{ jt.url }}{{ jt.invoice_path }}">請求書を無料で作る</a>
-    <a class="btn-link" href="{{ jt.url }}{{ jt.templates_path }}">無料の請求台帳を見る →</a>
+    <p class="product-cta-text">請求書・見積書の作成や、源泉徴収税・消費税の計算が、登録なし・ブラウザだけでできるツール集です。入金予定と未入金をひと目で確認できるExcelの「請求台帳」（無料版）も配布しています。経費帳・月次集計・確定申告用の1年分の集計までそろった「ひとり事業の事務台帳」（完全版）はnoteで販売しています。</p>
+    <a class="btn btn-primary" href="{{ jt.url }}{{ jt.invoice_path }}" data-goatcounter-click="to-tools-invoice-{{ page.url | slugify }}">請求書を無料で作る</a>
+    <a class="btn-link" href="{{ jt.url }}{{ jt.templates_path }}" data-goatcounter-click="to-templates-sister-{{ page.url | slugify }}">無料の請求台帳 →</a>
+    {%- if jt.daicho_note_url %}
+    <a class="btn-link" href="{{ jt.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-{{ page.url | slugify }}">完全版の内容（note）→</a>
+    {%- endif %}
   </div>
 </aside>
 {%- endif -%}
