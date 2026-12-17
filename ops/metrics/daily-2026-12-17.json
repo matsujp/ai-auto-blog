@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-17",
+ "taken_at": "2026-12-17T20:48+09:00",
+ "errors": {},
+ "articles": {
+  "published": 7,
+  "scheduled": 0,
+  "tool_guides": 17,
+  "tools": 10
+ },
+ "bluesky": {
+  "followers": 2,
+  "posts": 9,
+  "recent20_reactions": 1
+ },
+ "note": {
+  "articles": [
+   {
+    "title": "はじめまして、時短ラボです｜置いているものの一覧",
+    "url": "https://note.com/jitanlab/n/n83cd49e027dc",
+    "price": 0,
+    "likes": 3,
+    "published": "2026-12-15"
+   },
+   {
+    "title": "年末年始の請求・支払いで迷いやすい日付（2026〜2027年）",
+    "url": "https://note.com/jitanlab/n/naade67a9b926",
+    "price": 0,
+    "likes": 0,
+    "published": "2026-12-15"
+   },
+   {
+    "title": "個人教室の月謝・生徒台帳｜入金・未納・振替・月次集計を1つのExcelで（Googleスプレッドシート対応）",
+    "url": "https://note.com/jitanlab/n/n956543546e8d",
+    "price": 1980,
+    "likes": 1,
+    "published": "2026-12-15"
+   },
+   {
+    "title": "ひとり社長の仕事が速くなるプロンプト50｜メール・資料・営業・経理をコピペで",
+    "url": "https://note.com/jitanlab/n/ndf1894cb4799",
+    "price": 980,
+    "likes": 1,
+    "published": "2026-12-15"
+   },
+   {
+    "title": "ひとり事業の事務台帳｜請求・入金・経費・月次集計を1つのExcelで（Googleスプレッドシート対応）",
+    "url": "https://note.com/jitanlab/n/n05c2240107b8",
+    "price": 1480,
+    "likes": 0,
+    "published": "2026-12-15"
+   }
+  ],
+  "paid_articles": 3,
+  "likes_total": 5,
+  "sales": 0,
+  "sales_note": "note ダッシュボード 2026-12-17 19:54 集計（過去28日）。売上は全記事「-」=0円",
+  "impressions_28d": 299,
+  "pv_28d": 35
+ },
+ "goatcounter": {
+  "day": "2026-12-16",
+  "pageviews": 2,
+  "events_total": 0,
+  "top_pages": [
+   {
+    "path": "/jimu-toolbox/guides/keihi-excel",
+    "count": 1
+   },
+   {
+    "path": "/jitan-lab",
+    "count": 1
+   }
+  ],
+  "clicks": [],
+  "referrers": [
+   {
+    "name": "（直接・不明）",
+    "count": 1
+   },
+   {
+    "name": "Google",
+    "count": 1
+   }
+  ]
+ }
+}
