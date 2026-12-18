@@ -1,9 +1,10 @@
 {%- comment -%}
 時短ラボの無料ツール（旧「事務の道具箱」）への案内。_config.yml の jimu_toolbox.live が true のときだけ表示する。
-使い方：{% include sister-cta.html %}（請求・見積・入金の話題の記事に1か所だけ）
+使い方：{% include sister-cta.html %}（請求・見積・入金の話題の記事に1か所だけ）。トップページなど URL で区別しにくいページは ref="home" のように計測名を渡す
 {%- endcomment -%}
 {%- if site.jimu_toolbox.live -%}
 {%- assign jt = site.jimu_toolbox -%}
+{%- assign ref = include.ref | default: page.url | slugify -%}
 <aside class="product-cta" aria-label="無料ツールのご案内">
   <div class="product-cta-cover" aria-hidden="true">
     <span class="cover-num">無料</span><span class="cover-label">TOOLS</span>
@@ -12,10 +13,10 @@
     <p class="product-cta-eyebrow">{{ jt.name }}</p>
     <p class="product-cta-title">請求書と入金管理を無料で</p>
     <p class="product-cta-text">請求書・見積書の作成や、源泉徴収税・消費税の計算が、登録なし・ブラウザだけでできるツール集です。入金予定と未入金をひと目で確認できるExcelの「請求台帳」（無料版）も配布しています。経費帳・月次集計・確定申告用の1年分の集計までそろった「ひとり事業の事務台帳」（完全版）はnoteで販売しています。</p>
-    <a class="btn btn-primary" href="{{ jt.url }}{{ jt.invoice_path }}" data-goatcounter-click="to-tools-invoice-{{ page.url | slugify }}">請求書を無料で作る</a>
-    <a class="btn-link" href="{{ jt.url }}{{ jt.templates_path }}" data-goatcounter-click="to-templates-sister-{{ page.url | slugify }}">無料の請求台帳 →</a>
+    <a class="btn btn-primary" href="{{ jt.url }}{{ jt.invoice_path }}" data-goatcounter-click="to-tools-invoice-{{ ref }}">請求書を無料で作る</a>
+    <a class="btn-link" href="{{ jt.url }}{{ jt.templates_path }}" data-goatcounter-click="to-templates-sister-{{ ref }}">無料の請求台帳 →</a>
     {%- if jt.daicho_note_url %}
-    <a class="btn-link" href="{{ jt.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-{{ page.url | slugify }}">完全版の内容（note）→</a>
+    <a class="btn-link" href="{{ jt.daicho_note_url }}" rel="noopener" data-goatcounter-click="buy-note-daicho-{{ ref }}">完全版の内容（note）→</a>
     {%- endif %}
   </div>
 </aside>
